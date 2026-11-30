@@ -121,7 +121,9 @@
   });
 
   // ---- "share publicly" opens the name, job and company fields
-  $('fbShare').addEventListener('change', function () { $('fbPub').hidden = !this.checked; });
+  // the private note only once they want their feedback shared publicly, and always after "It didn't happen" (Anna, 30 Nov 2026)
+  function noteState() { $('fbNoteQ').hidden = !(didNotHappen || $('fbShare').checked); }
+  $('fbShare').addEventListener('change', function () { $('fbPub').hidden = !this.checked; noteState(); });
 
   // ---- 1. arriving: the form shows at once, the click is recorded in the background
   var firstName = '';
@@ -134,11 +136,11 @@
   $('fbScore').hidden = didNotHappen;
   $('fbDecQ').hidden = !november;
   $('fbNextQ').hidden = !december;
+  noteState();
 
   // What the backend sends back: the first name for the greeting, and the name, job and company for the "share publicly" box.
   function greet(res) {
     firstName = res.firstName || '';
-    if (res.other) $('fbKnewQ').textContent = 'Did you know ' + res.other + ' before?';
     if (res.round === 'november') { november = true; $('fbDecQ').hidden = false; }
     if (res.round === 'december') {
       december = true;
@@ -209,9 +211,8 @@
       answers = { token: token, step: 'form', reason: reason, note: $('fbNote').value, december: decPicked(), next: nextPicked() };
     } else {
       var picked = document.querySelector('input[name="nps"]:checked');
-      var knew = document.querySelector('input[name="knew"]:checked');
       var came = document.querySelector('input[name="came"]:checked');
-      answers = { token: token, step: 'form', nps: picked ? picked.value : '', why: $('fbWhy').value, knew: knew ? knew.value : '', share: $('fbShare').checked,
+      answers = { token: token, step: 'form', nps: picked ? picked.value : '', why: $('fbWhy').value, share: $('fbShare').checked,
         pubName: $('fbPubName').value, pubJob: $('fbPubJob').value, pubCompany: $('fbPubCompany').value, note: $('fbNote').value,
         came: came ? came.value : '', december: decPicked(), next: nextPicked() };
     }

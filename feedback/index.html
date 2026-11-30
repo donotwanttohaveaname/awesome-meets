@@ -9,7 +9,7 @@
        ("Sorry, unable to open the file at this time") to anyone signed into more than one Google account.
        On purpose this page has NO Google Analytics, NO Ahrefs and NO Buy Me a Coffee button: the address carries
        a personal link code, and that code should not travel to any other service. Not in the sitemap, not indexed. -->
-  <meta name="am-version" content="2.81">
+  <meta name="am-version" content="2.82">
   <title>How did it go? | Awesome Meets</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2.81">
-  <link rel="stylesheet" href="../assets/css/next.css?v=2.81">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.82">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.82">
 </head>
 <body class="fb-page nx nx-page nx-feedback">
 
@@ -71,16 +71,7 @@
               <textarea id="fbWhy" name="why" maxlength="2000"></textarea>
             </div>
 
-            <!-- Anna, 2 Oct 2026: "add a question in the feedback form if they knew the person beforehand". The match's first name replaces "your match" once it arrives. -->
-            <fieldset class="am-q">
-              <legend id="fbKnewQ">Did you know your match before?</legend>
-              <div class="am-list">
-                <label class="am-option"><input type="radio" name="knew" value="No, we'd never met"><span>No, we'd never met</span></label>
-                <label class="am-option"><input type="radio" name="knew" value="Only online, for example on LinkedIn"><span>Only online, for example on LinkedIn</span></label>
-                <label class="am-option"><input type="radio" name="knew" value="We'd met once or twice"><span>We'd met once or twice</span></label>
-                <label class="am-option"><input type="radio" name="knew" value="Yes, we already knew each other"><span>Yes, we already knew each other</span></label>
-              </div>
-            </fieldset>
+            <!-- "Did you know your match before?" was here (2 Oct 2026); dropped (Anna, 30 Nov 2026: "drop this question actually") -->
 
             <!-- November trios only (Claude's addition, 3 Nov 2026): shown once the backend says it is a trio -->
             <fieldset class="am-q" id="fbCameQ" hidden>
@@ -106,6 +97,14 @@
                 <input type="text" id="fbPubCompany" name="pubCompany" maxlength="120" placeholder="Company" autocomplete="organization">
               </div>
             </div>
+            </div>
+
+            <!-- Only once they tick "share publicly", so it opens right under that tick (Anna, 30 Nov 2026: "show this only if they want
+                 to have public feedback"); always after "It didn't happen", where there is no sharing tick. -->
+            <div class="am-q" id="fbNoteQ" hidden>
+              <label class="am-q__label" for="fbNote">Anything for Anna's eyes only?</label>
+              <p class="form__hint">Only Anna reads this: never shared with your match, never published. About your match, the format, anything.</p>
+              <textarea id="fbNote" name="note" maxlength="2000"></textarea>
             </div>
 
             <!-- November only (Anna, 3 Nov 2026: "ask them instead if they should be included in the december meet up" "yes / no / already signed up").
@@ -135,11 +134,6 @@
             </fieldset>
             <p class="form__hint fb-next-in" id="fbNextIn" hidden>You're already in for every round, since you said "keep me in" when you signed up&nbsp;🧡</p>
 
-            <div class="am-q">
-              <label class="am-q__label" for="fbNote">Anything for Anna's eyes only?</label>
-              <p class="form__hint">Only Anna reads this: never shared with your match, never published. About your match, the format, anything.</p>
-              <textarea id="fbNote" name="note" maxlength="2000"></textarea>
-            </div>
 
             <button class="btn btn--primary" type="submit" id="fbSend">Send feedback</button>
             <p class="form__hint fb__private">Only Anna can read this. Your match does not see your answers.</p>
@@ -173,8 +167,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=2.81"></script>
-<script src="../assets/js/feedback.js?v=2.81"></script>
-<script src="../assets/js/next.js?v=2.81"></script>
+<script src="../assets/js/config.js?v=2.82"></script>
+<script src="../assets/js/feedback.js?v=2.82"></script>
+<script src="../assets/js/next.js?v=2.82"></script>
 </body>
 </html>
