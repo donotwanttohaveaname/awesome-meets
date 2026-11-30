@@ -550,39 +550,57 @@ html[data-am-state="waitlist"] .nx .hero--join .am-live { display: none; }
 .nx #fbFormEl .fb-share__more { margin-top: 10px; padding: 0; background: none; }
 .nx #fbFormEl .fb-share__more .form__hint { margin: 0; }
 .nx #fbFormEl > .fb__private { margin-top: 6px; color: var(--gray-700); }
-/* ---------- the feedback form made airy (Anna, 30 Nov 2026, on the three columns with the new "join again" question: "i dont
-   like this screen, it's too crowded"; then "drop this question actually" on "Did you know … before?", and the private note
-   only with public sharing). Air over fitting one screen, as on the sign-up steps: one calm column in the middle, one
-   question after another with room between them, the page scrolls. Short answers stand two across. ---------- */
-.nx-feedback .fb { align-items: flex-start; padding-block: clamp(20px, 5vh, 64px) clamp(40px, 8vh, 96px); }
-.nx #fbForm { display: block; width: min(100%, 860px); margin-inline: auto; }
-.nx #fbForm > h1 { font-size: clamp(2.6rem, min(6.4vw, 10vh), 4.6rem); }
-.nx #fbForm > .fb__lead { max-width: none; margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(1.12rem, 1.6vw, 1.4rem); }
-.nx #fbFormEl { display: block; margin-top: clamp(40px, 7vh, 64px); }
+/* ---------- the feedback form on one screen, in two calm columns (Anna, 30 Nov 2026: three crowded columns were "too crowded",
+   one airy column was "too airy. Could you have it all on one page above fold unless they checkbox public review button?").
+   Left: the meetup (the score, the reason, for trios who came, the sharing tick). Right: the special "join again" card and
+   Send. Sizes follow the window height so it fits; only ticking "share publicly" (name, job, company and the private note
+   under the tick) makes the page longer. "Did you know … before?" is dropped. On a phone: one column. ---------- */
+.nx-feedback .fb { align-items: flex-start; padding-block: clamp(12px, 3.2vh, 44px) clamp(20px, 4vh, 56px); }
+.nx #fbForm { display: block; width: min(100%, 1240px); margin-inline: auto; }
+.nx #fbForm > h1 { font-size: clamp(2.1rem, min(5vw, 8vh), 4rem); }
+.nx #fbForm > .fb__lead { max-width: none; margin-top: clamp(4px, 1vh, 12px); font-size: clamp(1rem, min(1.5vw, 2.6vh), 1.3rem); }
+.nx #fbFormEl { display: block; margin-top: clamp(14px, 3.2vh, 36px); }
+.nx #fbFormEl .fb-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 4vw, 64px); }
 .nx #fbScore { display: block; }
-.nx #fbFormEl .am-q { margin: 0 0 clamp(40px, 6.5vh, 60px); padding: 0; border: 0; min-width: 0; }
-.nx #fbFormEl .am-q legend, .nx #fbFormEl .am-q__label { display: block; margin-bottom: 16px; padding: 0; font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.2; letter-spacing: -.025em; }
-.nx #fbFormEl .am-q .form__hint { margin: -8px 0 16px; font-size: .98rem; line-height: 1.5; }
-.nx #fbFormEl .am-list { gap: 10px; }
-.nx #fbFormEl .am-option { min-height: 60px; padding: 12px 20px; font-size: clamp(1rem, 1.2vw, 1.08rem); line-height: 1.3; }
-.nx #fbFormEl .fb-nps { gap: clamp(5px, .9vw, 10px); }
-.nx #fbFormEl .fb-nps .am-chip span { height: clamp(52px, 7.5vh, 68px); font-size: clamp(1.1rem, 1.7vw, 1.45rem); }
-.nx #fbFormEl textarea { width: 100%; min-height: 130px; padding: 16px 18px; }
+.nx #fbFormEl .am-q { margin: 0 0 clamp(14px, 2.8vh, 28px); padding: 0; border: 0; min-width: 0; }
+.nx #fbFormEl .am-q legend, .nx #fbFormEl .am-q__label { display: block; margin-bottom: clamp(6px, 1.3vh, 12px); padding: 0; font-size: clamp(1.02rem, min(1.5vw, 2.6vh), 1.3rem); line-height: 1.2; letter-spacing: -.02em; }
+.nx #fbFormEl .am-q .form__hint { margin: -2px 0 clamp(6px, 1.2vh, 10px); font-size: clamp(.86rem, 1.9vh, .95rem); line-height: 1.45; }
+.nx #fbFormEl .am-list { gap: clamp(6px, 1vh, 8px); }
+.nx #fbFormEl .am-option { min-height: clamp(42px, 6.2vh, 56px); padding: 6px 18px; font-size: clamp(.92rem, min(1.1vw, 2.2vh), 1.05rem); line-height: 1.3; }
+.nx #fbFormEl .fb-nps { gap: clamp(4px, .7vw, 9px); }
+.nx #fbFormEl .fb-nps .am-chip span { height: clamp(40px, 7vh, 64px); font-size: clamp(1rem, min(1.5vw, 2.6vh), 1.35rem); }
+.nx #fbFormEl .fb-nps__ends { font-size: clamp(.8rem, 1.8vh, .9rem); }
+.nx #fbFormEl textarea { width: 100%; min-height: clamp(64px, 13vh, 120px); padding: clamp(10px, 1.6vh, 14px) 18px; }
 .nx #fbFormEl #fbCameQ .am-list, .nx #fbFormEl #fbWhyNot .am-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.nx #fbFormEl > #fbDecQ .am-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .nx #fbFormEl .fb-share > .am-option { align-items: center; }
 .nx #fbFormEl .fb-share > .am-option input { margin-top: 0; }
-.nx #fbFormEl .fb-share__more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.nx #fbFormEl .fb-share__more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .nx #fbFormEl .fb-share__more .form__hint { grid-column: 1 / -1; }
-.nx #fbFormEl .fb-next-in { margin: 0 0 clamp(40px, 6.5vh, 60px); font-size: 1.05rem; color: var(--ink); }
-.nx #fbFormEl > .btn { width: 100%; min-height: 64px; font-size: clamp(1.08rem, 1.4vw, 1.25rem); }
-.nx #fbFormEl > .nx-slow, .nx #fbFormEl > .fb__private { margin-top: 12px; text-align: center; }
-@media (max-width: 640px) {
-  .nx #fbFormEl .am-q { margin-bottom: 40px; }
-  .nx #fbFormEl #fbCameQ .am-list, .nx #fbFormEl #fbWhyNot .am-list, .nx #fbFormEl > #fbDecQ .am-list, .nx #fbFormEl .fb-share__more { grid-template-columns: minmax(0, 1fr); }
-  .nx #fbFormEl .fb-nps { grid-template-columns: repeat(6, minmax(0, 1fr)); }   /* 0 to 5, then 6 to 10: big enough to tap */
-  .nx #fbFormEl .fb-nps .am-chip span { height: 52px; }
+.nx #fbFormEl .fb-col > :last-child { margin-bottom: 0; }
+.nx #fbFormEl .btn[type="submit"] { width: 100%; min-height: clamp(50px, 7.5vh, 64px); font-size: clamp(1.02rem, 1.3vw, 1.2rem); }
+.nx #fbFormEl .nx-slow, .nx #fbFormEl .fb__private { margin-top: 10px; text-align: center; font-size: clamp(.8rem, 1.8vh, .9rem); }
+@media (max-width: 900px) {
+  .nx #fbFormEl .fb-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nx #fbFormEl .am-q { margin-bottom: 28px; }
 }
+@media (max-width: 640px) {
+  .nx #fbFormEl #fbCameQ .am-list, .nx #fbFormEl #fbWhyNot .am-list, .nx #fbFormEl .fb-share__more { grid-template-columns: minmax(0, 1fr); }
+  .nx #fbFormEl .fb-nps { grid-template-columns: repeat(6, minmax(0, 1fr)); }   /* 0 to 5, then 6 to 10: big enough to tap */
+  .nx #fbFormEl .fb-nps .am-chip span { height: 50px; }
+}
+/* the special "join again" card (Anna, 30 Nov 2026: "make this a special question"): white, its own heading, the answers as
+   tinted tiles inside it; in for every round: a light tick box to skip January */
+.nx #fbFormEl .fb-next { margin: 0 0 clamp(14px, 2.6vh, 22px); padding: clamp(18px, min(2.4vw, 3.6vh), 32px); border-radius: 28px; background: #FFFFFF; box-shadow: 0 2px 0 rgba(23, 23, 23, .06), 0 24px 44px -28px rgba(120, 66, 0, .55); }
+.nx #fbFormEl .fb-next[hidden] { display: none; }
+.nx #fbFormEl .fb-next__title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.3rem, min(2.2vw, 3.6vh), 1.9rem); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.nx #fbFormEl .fb-next__lead { margin: 8px 0 0; font-size: clamp(.9rem, 2vh, 1.02rem); line-height: 1.5; color: var(--gray-700); text-wrap: pretty; }
+.nx #fbFormEl .fb-next__opts { margin-top: clamp(10px, 2vh, 18px); gap: clamp(6px, 1vh, 8px); }
+.nx #fbFormEl .fb-next__opts[hidden] { display: none; }
+.nx #fbFormEl .fb-next .am-option { background: #FFF5DA; box-shadow: none; }
+.nx #fbFormEl .fb-next .am-option:has(input:checked) { background: var(--ink); color: #FFFFFF; }
+.nx #fbFormEl .fb-next__skip { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(10px, 2vh, 16px); font-size: .97rem; color: var(--gray-700); cursor: pointer; }
+.nx #fbFormEl .fb-next__skip[hidden] { display: none; }
+.nx #fbFormEl .fb-next__skip input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 
 /* the note under every button that saves to the Sheet (Anna, 27 Nov 2026: "the button is really slow, have patience") */
 .nx .nx-slow { margin: 8px 0 0; font-size: .92rem; line-height: 1.4; color: var(--gray-700); }

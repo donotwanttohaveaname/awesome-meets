@@ -30,7 +30,7 @@
   var preview = isLocal ? params.get('preview') : '';
   if (preview === 'none' || preview === 'novnone') quick = 'none';
   if (preview === 'nov' || preview === 'novnone') november = true;
-  if (preview === 'dec' || preview === 'decnone' || preview === 'deckeep') december = true;
+  if (/^dec/.test(preview || '')) december = true;
   if (preview === 'decnone') quick = 'none';
 
   var states = ['fbForm', 'fbDone', 'fbError'];
@@ -50,7 +50,7 @@
           var none = preview === 'none' || preview === 'novnone' || preview === 'decnone', nov = preview === 'nov' || preview === 'novnone', dec = /^dec/.test(preview);
           resolve({ ok: true, firstName: 'Olivia', other: nov || dec ? 'George and Isla' : 'George', name: 'Olivia Bennett', jobTitle: 'Brand Manager', company: 'Example Oy',
             quick: none ? '❌ It didn\'t happen' : '🧡 Great', didNotHappen: none, round: dec ? 'december' : nov ? 'november' : 'october', trio: nov || dec,
-            keepIn: dec ? preview === 'deckeep' : undefined, jan: dec ? '' : undefined });
+            nextState: dec ? { state: preview === 'deckeep' ? 'keep' : preview === 'decjan' ? 'january' : '', skipJan: false } : undefined });
         }, preview === 'slow' ? 6000 : 1200);
       });
     }
@@ -135,19 +135,15 @@
   $('fbWhyNot').hidden = !didNotHappen;
   $('fbScore').hidden = didNotHappen;
   $('fbDecQ').hidden = !november;
-  $('fbNextQ').hidden = !december;
+  $('fbNext').hidden = !december;
+  drawNext({ state: '' });
   noteState();
 
   // What the backend sends back: the first name for the greeting, and the name, job and company for the "share publicly" box.
   function greet(res) {
     firstName = res.firstName || '';
     if (res.round === 'november') { november = true; $('fbDecQ').hidden = false; }
-    if (res.round === 'december') {
-      december = true;
-      $('fbNextQ').hidden = !!res.keepIn;   // already "keep me in": a line instead of the question
-      $('fbNextIn').hidden = !res.keepIn;
-      if (res.jan === 'yes' && !document.querySelector('input[name="next"]:checked')) document.querySelector('input[name="next"][value="January"]').checked = true;
-    }
+    if (res.round === 'december') { december = true; $('fbNext').hidden = false; drawNext(res.nextState || { state: '' }); }
     $('fbCameQ').hidden = !res.trio;   // inside the score block, so it stays hidden after "It didn't happen"
     if (!didNotHappen) $('fbTitle').textContent = thanks();
     $('fbDoneTitle').textContent = thanks();
@@ -199,7 +195,36 @@
   $('fbResend').addEventListener('click', save);
 
   function decPicked() { var d = document.querySelector('input[name="december"]:checked'); return november && d ? d.value : ''; }
-  function nextPicked() { var d = document.querySelector('input[name="next"]:checked'); return december && !$('fbNextQ').hidden && d ? d.value : ''; }
+  // ---- the special "join again" card (December): what it asks follows where they stand (Anna, 30 Nov 2026)
+  var nextNow = { state: '' };
+  function drawNext(ns) {
+    nextNow = ns || { state: '' };
+    var opts = $('fbNextOpts'), keep = nextNow.state === 'keep', jan = nextNow.state === 'january';
+    $('fbNextTitle').textContent = keep ? 'You\'re in for every round 🧡' : jan ? 'You\'re already in for January 🧡' : 'Would you like to join again?';
+    $('fbNextLead').textContent = keep ? 'You said "keep me in", so I\'ll match you again in January, with the answers you gave for\u00a0December.'
+      : jan ? 'Would you like to stay in for every round after that too? Then you won\'t need to sign up\u00a0again.'
+      : 'I\'ll match you using the answers you gave for\u00a0December.';
+    var list = keep ? [] : jan ? [['All rounds', 'Yes, keep me in for every round'], ['January', 'Just January for now']]
+      : [['January', 'Yes, count me in for January'], ['All rounds', 'Yes, keep me in for every round from now\u00a0on'], ['Not now', 'Not for now']];
+    opts.textContent = '';
+    list.forEach(function (o) {
+      var lab = document.createElement('label'), inp = document.createElement('input'), sp = document.createElement('span');
+      lab.className = 'am-option';
+      inp.type = 'radio'; inp.name = 'next'; inp.value = o[0];
+      sp.textContent = o[1];
+      lab.appendChild(inp); lab.appendChild(sp);
+      opts.appendChild(lab);
+    });
+    opts.hidden = !list.length;
+    $('fbSkipBox').hidden = !keep;
+    $('fbSkip').checked = !!nextNow.skipJan;
+  }
+  function nextPicked() {
+    if (!december || $('fbNext').hidden) return '';
+    if (nextNow.state === 'keep') return $('fbSkip').checked === !!nextNow.skipJan ? '' : $('fbSkip').checked ? 'Skip January' : 'Back in for January';
+    var d = document.querySelector('input[name="next"]:checked');
+    return d ? d.value : '';
+  }
 
   $('fbFormEl').addEventListener('submit', function (e) {
     e.preventDefault();
