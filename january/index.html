@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFD166">
+  <!-- The page behind "Count me in for January" in the December email (Anna, 30 Nov 2026: "also for everyone add an
+       optional button if they want to participate in january round").
+       The link only opens this page. Nothing is saved until the person presses the button here, so a mail scanner that
+       opens links cannot sign anyone up. Like the leave and unsubscribe pages it has NO Google Analytics, NO Ahrefs and
+       NO Buy Me a Coffee button: the address carries a personal link code, and that code should not travel to any other
+       service. Not in the sitemap, not indexed. -->
+  <meta name="am-version" content="2.75">
+  <title>January round | Awesome Meets</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/awesome-meets-logo-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.75">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.75">
+</head>
+<body class="fb-page nx nx-page nx-january">
+
+<header class="site-header nx-header">
+  <div class="container site-header__in">
+    <a class="logo" href="../" aria-label="Awesome Meets, home">
+      <img src="../assets/img/heart.png" alt="" width="30" height="30">
+      <span class="logo__word">Awesome <span>Meets</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="section fb" id="top">
+    <div class="container">
+      <div class="am-wrap fb__wrap">
+
+        <!-- 1. the question. Nothing is saved before the button is pressed -->
+        <div class="fb__state fb__state--center" id="jnAsk" hidden>
+          <h1>Join the January round&nbsp;too?</h1>
+          <p class="fb__lead">Same as December: I match you with someone new, and you meet in person. Matches come by Monday 11&nbsp;January.</p>
+          <div class="jn-go">
+            <button class="btn btn--primary" type="button" id="jnYes">Count me in for January</button>
+          </div>
+          <p class="form__hint fb__private">It's optional. If you change your mind later, just reply to my&nbsp;email.</p>
+        </div>
+
+        <!-- 2. shown the instant the button is pressed; the line under the heading reports the saving -->
+        <div class="fb__state fb__state--center" id="jnDone" hidden>
+          <h1 id="jnDoneTitle">You're in for January 🧡</h1>
+          <p class="fb__lead" id="jnDoneLead" aria-live="polite">Saving…</p>
+          <button class="btn btn--outline" type="button" id="jnRetry" hidden>Try again</button>
+          <button class="btn btn--outline" type="button" id="jnUndo" hidden>Undo</button>
+          <p class="fb__sign">See you out there ✨<br>Anna<br>Awesome Meets</p>
+        </div>
+
+        <!-- 3. the link is wrong -->
+        <div class="fb__state fb__state--center" id="jnError" hidden>
+          <h1>That link didn't work</h1>
+          <p class="fb__lead">Please reply to my email instead and I'll add you for January by&nbsp;hand.</p>
+          <p class="fb__sign">Anna</p>
+        </div>
+
+        <noscript><p class="fb__lead">This page needs JavaScript. If it does not open, please reply to my email instead and I'll add you by hand. Anna</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-version" style="margin-top:0">Made with ❤️ in Helsinki. © 2026 by <a href="https://awesomemarketer.fi/">Anna Pogrebniak</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js?v=2.75"></script>
+<script src="../assets/js/january.js?v=2.75"></script>
+<script src="../assets/js/next.js?v=2.75"></script>
+</body>
+</html>

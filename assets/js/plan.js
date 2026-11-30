@@ -1,11 +1,12 @@
-/* Awesome Meets: the November group planner (plan/index.html). Anna, 2 Nov 2026.
+/* Awesome Meets: the group planner (plan/index.html). Anna, 2 Nov 2026; redesigned from zero 30 Nov 2026.
 
    People land here from the "Pick your times" button in their own planner email:
        /plan/?g=<personal link code>
    The page asks the backend for the group ("load"): who they are matched with, what everyone has picked so far, the places
    on offer. The person picks the days and times they're free (at least 4 days and 6 times in total, the seven times
    below and no others) and a place (1 or 2 suggestions, a tap on one already suggested, or "Any place works for me"),
-   all in one visit, and saves ("save"). When everyone in the group has saved, the backend sets the earliest time they
+   all in one visit, and saves ("save"). The last one to answer may instead tap just one time that everyone else picked
+   (Anna, 30 Nov 2026: "if the third person chooses a common time, don't force them to select all the 6 times"). When everyone in the group has saved, the backend sets the earliest time they
    all picked and a place, and emails the whole group. "We've already agreed" ("agreed") and, after that, "Open the
    planner again" ("reopen") are the other two calls. Once a time is set there is no button: they reply all instead. All four go to the same Apps Script web app as the forms (AM.endpoint), never
    to the script's own address (Drive error for anyone signed into several Google accounts).
@@ -15,7 +16,9 @@
    saving. While the page is open it asks again every 30 seconds, so the others' picks show up without a reload.
 
    Check the look without sending anything, on this computer only:
-       http://localhost:<port>/plan/?preview=trio   (also: pair, need, set, none, agreed, bad, slow, offline) */
+       http://localhost:<port>/plan/?preview=trio   (also: last, first, clash, pair, need, set, none, agreed, bad, slow, offline)
+   trio: George answered, Isla not; last: both answered, you're the last (one shared time is enough); first: nobody
+   answered; clash: you and George answered and don't overlap, Isla not yet (as if you came from the "no match" email). */
 (function () {
   var AM = window.AM || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -31,8 +34,9 @@
   // The last day on offer. December's links (d1-…, d2-…) run to Friday 18 December (PLAN_DEC_LAST_DAY), November's
   // ended on 30 November (PLAN_LAST_DAY). The backend sends the real one with every load; if it differs, the days are
   // drawn again and the times already tapped stay tapped.
-  var LAST_DAY = /^d\d+-/.test(token) ? '2026-12-18' : '2026-11-30';
+  var LAST_DAY = /^d(\d+|test)-/.test(token) ? '2026-12-18' : '2026-11-30';
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   var states = ['plForm', 'plDone', 'plError', 'plAgree'];
@@ -88,140 +92,251 @@
   var picked = {};        // my times: { "2026-11-12 5PM": true }
   var dirty = false;      // I changed something since the last load
 
-  // ---- 1. the days, drawn at once
+  // ---- 1. the days, drawn at once: one calendar per week, the weeks side by side (Anna, 30 Nov 2026: "do the full
+  // redesign of it"). In a week: the days across, the seven times down, lunchtimes and after-work times a little apart.
+  // Every cell is a checkbox with the slot as its value ("2026-12-02 5PM"), so the rest of the page works as before.
+  function weekTitle(days) {
+    var a = dayOf(days[0]), b = dayOf(days[days.length - 1]);
+    if (a.getUTCDate() === b.getUTCDate()) return b.getUTCDate() + ' ' + MONTHS[b.getUTCMonth()];
+    return a.getUTCDate() + (a.getUTCMonth() === b.getUTCMonth() ? '' : ' ' + MONTHS[a.getUTCMonth()]) + ' to ' + b.getUTCDate() + ' ' + MONTHS[b.getUTCMonth()];
+  }
   function drawDays() {
-    var box = $('plDays'), week = '';
+    var box = $('plDays'), weeks = [];
     box.textContent = '';
     DAYS.forEach(function (day) {
-      var monday = addDays(day, 1 - dayOf(day).getUTCDay());
-      if (monday !== week) {
-        week = monday;
-        var friday = addDays(monday, 4), a = dayOf(monday < DAYS[0] ? DAYS[0] : monday), b = dayOf(friday > LAST_DAY ? LAST_DAY : friday);
-        box.appendChild(el('p', 'plan-week', a.getUTCDate() === b.getUTCDate() ? b.getUTCDate() + ' ' + MONTHS[b.getUTCMonth()] : a.getUTCDate() + ' to ' + b.getUTCDate() + ' ' + MONTHS[b.getUTCMonth()]));
-      }
-      var row = el('div', 'am-day plan-day');
-      row.appendChild(el('span', 'am-day__label', dayLabel(day)));
-      var chips = el('div', 'plan-day__chips');
-      [TIMES.slice(0, LUNCH), TIMES.slice(LUNCH)].forEach(function (part) {
-        var half = el('div', 'am-chips plan-times');
-        part.forEach(function (t) {
-          var slot = day + ' ' + t, label = el('label', 'am-chip plan-slot'), input = el('input');
+      var monday = addDays(day, 1 - dayOf(day).getUTCDay()), w = weeks[weeks.length - 1];
+      if (!w || w.monday !== monday) weeks.push(w = { monday: monday, days: [] });
+      w.days.push(day);
+    });
+    weeks.forEach(function (w) {
+      var sec = el('section', 'pl-week'), title = weekTitle(w.days);
+      sec.appendChild(el('h3', 'pl-week__title', title));
+      // always Monday to Friday, so every week has the same columns; a day that has passed (or is after the last
+      // day) is a faint placeholder you can't tap
+      var all = [0, 1, 2, 3, 4].map(function (n) { return addDays(w.monday, n); });
+      var grid = el('div', 'pl-grid');
+      grid.setAttribute('role', 'group');
+      grid.setAttribute('aria-label', title);
+      grid.appendChild(el('span', 'pl-grid__corner'));
+      all.forEach(function (day) {
+        var d = dayOf(day), head = el('span', 'pl-grid__day' + (w.days.indexOf(day) < 0 ? ' is-off' : ''));
+        head.appendChild(el('b', '', WD[d.getUTCDay()]));
+        head.appendChild(el('span', '', String(d.getUTCDate())));
+        grid.appendChild(head);
+      });
+      TIMES.forEach(function (t, ti) {
+        var gap = ti === LUNCH ? ' is-gap' : '';
+        grid.appendChild(el('span', 'pl-grid__time' + gap, t));
+        all.forEach(function (day) {
+          if (w.days.indexOf(day) < 0) { grid.appendChild(el('span', 'pl-off' + gap)); return; }
+          var slot = day + ' ' + t, label = el('label', 'plan-slot' + gap), input = el('input');
           input.type = 'checkbox'; input.value = slot; input.checked = !!picked[slot];
           input.setAttribute('aria-label', dayLabel(day) + ', ' + t);
-          var span = el('span', '', t);
-          span.appendChild(el('i', 'plan-dots'));
-          label.appendChild(input); label.appendChild(span);
-          half.appendChild(label);
+          label.appendChild(input); label.appendChild(el('span', 'pl-cell'));
+          grid.appendChild(label);
         });
-        chips.appendChild(half);
       });
-      row.appendChild(chips);
-      box.appendChild(row);
+      sec.appendChild(grid);
+      box.appendChild(sec);
     });
     count();
   }
-  $('plDays').addEventListener('change', function (e) {
+  // My times are one list (picked), shown in two places: the tiles at the top and the calendar. They stay in step.
+  function syncInputs() {
+    Array.prototype.forEach.call(document.querySelectorAll('#plDays input, #plBest input'), function (i) { i.checked = !!picked[i.value]; });
+    Array.prototype.forEach.call(document.querySelectorAll('#plBest .pl-tile__say'), function (say) {
+      say.textContent = picked[say.previousSibling.value] ? 'You\'re free then' : 'This works for me';
+    });
+  }
+  function onPick(e) {
     if (!e.target || e.target.type !== 'checkbox') return;
     if (e.target.checked) picked[e.target.value] = true; else delete picked[e.target.value];
     dirty = true;
+    syncInputs();
     count();
-  });
+  }
+  $('plDays').addEventListener('change', onPick);
+  $('plBest').addEventListener('change', onPick);
   $('plClear').addEventListener('click', function () {
     picked = {};
     dirty = true;
-    Array.prototype.forEach.call($('plDays').querySelectorAll('input'), function (i) { i.checked = false; });
+    syncInputs();
     count();
   });
 
-  // The counter and the Save button: Save only unlocks at 4 days and 6 times (Anna, 2 Nov 2026).
+  // The counter and the Save button: Save unlocks at 4 days and 6 times (Anna, 2 Nov 2026), or, for the last one to
+  // answer, at one time that everyone else picked (Anna, 30 Nov 2026). Same rule as the backend (planClean_).
   function mySlots() { return Object.keys(picked).filter(function (s) { return DAYS.indexOf(s.split(' ')[0]) > -1; }); }
+  function lastOne() { var o = others(); return o.length > 0 && o.every(function (p) { return p.answered; }); }
+  function sharedPicks() {
+    if (!lastOne()) return [];
+    var o = others();
+    return mySlots().filter(function (s) { return o.every(function (p) { return p.times.indexOf(s) > -1; }); });
+  }
   function count() {
     var slots = mySlots(), days = {};
     slots.forEach(function (s) { days[s.split(' ')[0]] = 1; });
     var nd = Object.keys(days).length, needD = Math.max(0, MIN_DAYS - nd), needS = Math.max(0, MIN_SLOTS - slots.length);
-    var c = $('plCount');
-    if (!needD && !needS) {
-      c.textContent = slots.length + ' times on ' + nd + ' days';
-      c.classList.add('is-ready');
-    } else {
+    var full = !needD && !needS, shared = full ? [] : sharedPicks(), c = $('plCount');
+    if (full) c.textContent = slots.length + ' times on ' + nd + ' days';
+    else if (shared.length) c.textContent = shared.length === 1 ? dayLabel(shared[0].split(' ')[0]) + ' at ' + shared[0].split(' ')[1] + ' works for everyone' : shared.length + ' times work for everyone';
+    else {
       var bits = [];
       if (needD) bits.push(needD + ' more day' + (needD === 1 ? '' : 's'));
       if (needS) bits.push(needS + ' more time' + (needS === 1 ? '' : 's'));
-      c.textContent = slots.length ? and(bits) + ' to go' : 'Pick ' + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
-      c.classList.remove('is-ready');
+      c.textContent = slots.length ? and(bits) + ' to go' : (lastOne() && bestSlots().length ? 'Tap a time above, or pick ' : 'Pick ') + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
     }
-    $('plSave').disabled = !!(needD || needS);
-    $('plSave').textContent = needD || needS ? 'Save' : 'Save my answers';
+    c.classList.toggle('is-ready', full || shared.length > 0);
+    $('plSave').disabled = !(full || shared.length);
+    $('plSave').textContent = full || shared.length ? 'Save my answers' : 'Save';
   }
 
   // ---- 2. the group, once it arrives
   function others() { return st ? st.people.filter(function (p) { return !p.me; }) : []; }
+  // the last two words of a line stay together (Anna's rule: never one word alone on a line)
+  function tie(text) { return String(text || '').replace(/ (\S+)$/, '\u00a0$1'); }
+  function initials(name) {
+    var w = String(name || '').replace(/\(.*?\)/g, ' ').trim().split(/\s+/).filter(Boolean);
+    return ((w[0] || '?').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase();
+  }
   function drawGroup() {
-    var o = others(), trio = st.size === 3;
+    var o = others();
     $('plTest').hidden = !st.test;
-    $('plTitle').textContent = 'Hi ' + st.me.first + '!';
-    var lead = $('plLead');
-    lead.textContent = '';
-    lead.appendChild(document.createTextNode(trio ? 'Your matches are ' : 'Your match is '));
-    o.forEach(function (p, i) {
-      if (i) lead.appendChild(document.createTextNode(' and '));
-      lead.appendChild(el('strong', '', p.first));
-    });
-    lead.appendChild(document.createTextNode('. Pick the times you\'re free, and the page finds one that works for ' + (trio ? 'all three of you.' : 'you both.')));
     var box = $('plPeople');
     box.textContent = '';
-    o.forEach(function (p) {
-      var card = el('div', 'plan-person');
-      card.appendChild(el('strong', '', p.name));
-      if (p.work) card.appendChild(el('span', '', p.work));
+    o.forEach(function (p, i) {
+      var card = el('article', 'pl-person');
+      card.appendChild(el('span', 'pl-person__face pl-person__face--' + i, initials(p.name)));
+      var txt = el('div', 'pl-person__txt');
+      txt.appendChild(el('h2', 'pl-person__name', p.name));
+      if (p.work) txt.appendChild(el('p', 'pl-person__work', tie(p.work)));
+      var links = el('p', 'pl-person__links');
       if (p.linkedin) {
-        var a = el('a', '', 'LinkedIn profile');
+        var a = el('a', '', 'LinkedIn');
         a.href = p.linkedin; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        card.appendChild(a);
+        links.appendChild(a);
+      }
+      if (p.email) {
+        var m = el('a', '', p.email);
+        m.href = 'mailto:' + p.email;
+        links.appendChild(m);
       }
       if (p.phone) {   // only when they chose to share it (Anna, 30 Nov 2026)
         var tel = el('a', 'plan-person__tel', p.phone);
         tel.href = 'tel:' + p.phone.replace(/[^0-9+]/g, '');
-        card.appendChild(tel);
+        links.appendChild(tel);
       }
+      if (links.childNodes.length) txt.appendChild(links);
+      card.appendChild(txt);
       box.appendChild(card);
     });
-    var meta = $('plMeta');
-    meta.textContent = (trio ? 'You all picked ' : 'You both picked ') + (st.activity || 'a meetup') + (st.areas ? ', in ' + st.areas : '') + '.';
-    meta.hidden = false;
+    $('plMeta').hidden = true;   // what and where are in the line above now
   }
 
-  // the others' picks: a coloured dot on every time they're free, and who has answered
-  function drawDots() {
-    var o = others(), key = $('plKey');
-    key.textContent = '';
-    o.forEach(function (p, i) {
-      var item = el('span', 'plan-key__item');
-      item.appendChild(el('b', 'plan-dot plan-dot--' + i));
-      item.appendChild(document.createTextNode(p.first + (p.answered ? ' is free' : ' hasn\'t answered yet')));
-      key.appendChild(item);
+  // ---- best times first (Anna picked this concept, 30 Nov 2026: "I like C most"). Once the others have answered, the
+  // page opens on the times they can all make, as calendar tiles: "George and Isla can both make these. Can you?"
+  function firstName(p) { return p.first; }
+  function answeredOthers() { return others().filter(function (p) { return p.answered; }); }
+  function bestSlots() {
+    var a = answeredOthers(), out = [];
+    if (!a.length) return out;
+    DAYS.forEach(function (day) {
+      TIMES.forEach(function (t) { var s = day + ' ' + t; if (a.every(function (p) { return p.times.indexOf(s) > -1; })) out.push(s); });
     });
-    var answered = o.filter(function (p) { return p.answered; });
-    if (answered.length) {
-      var all = el('span', 'plan-key__item');
-      all.appendChild(el('b', 'plan-key__all'));
-      all.appendChild(document.createTextNode(answered.length === o.length ? 'Works for ' + (o.length > 1 ? 'both of them' : o[0].first) : 'Works for everyone who has answered'));
-      key.appendChild(all);
-    }
-    key.hidden = !o.length;
-    Array.prototype.forEach.call($('plDays').querySelectorAll('.plan-slot'), function (label) {
-      var slot = label.querySelector('input').value, dots = label.querySelector('.plan-dots'), names = [];
-      dots.textContent = '';
+    return out;
+  }
+  var BEST_MAX = 3, bestDrawn = '';
+  function drawHead() {
+    var o = others(), a = answeredOthers(), best = bestSlots(), last = lastOne(), names = a.map(firstName);
+    $('plTitle').textContent = best.length ? tie(and(names) + (a.length > 1 ? ' can both make ' : ' can make ') + (best.length > 1 ? 'these' : 'this') + '. Can you?') : 'Hi ' + st.me.first + '!';
+    // "You're meeting George and Isla for an after-work coffee, in Helsinki centre." Under the title before anyone has
+    // answered; once there are tiles, it moves down to the people cards and the line under the title stays short
+    // (Anna, 30 Nov 2026, on the phone version: "not looking good").
+    function meeting(box) {
+      box.textContent = '';
+      box.appendChild(document.createTextNode('You\'re meeting '));
       o.forEach(function (p, i) {
-        if (p.times.indexOf(slot) < 0) return;
-        dots.appendChild(el('b', 'plan-dot plan-dot--' + i));
-        names.push(p.first);
+        if (i) box.appendChild(document.createTextNode(' and '));
+        box.appendChild(el('strong', '', p.first));
       });
-      label.title = names.length ? and(names) + (names.length > 1 ? ' are' : ' is') + ' free' : '';
-      var answeredN = o.filter(function (p) { return p.answered; }).length;
-      label.classList.toggle('is-all', answeredN > 0 && names.length === answeredN);
-      label.classList.toggle('is-some', names.length > 0 && names.length < answeredN);
+      // "after-work" never breaks at its hyphen (U+2011), and the last two words stay together
+      box.appendChild(document.createTextNode(tie(st.activity ? ' for ' + st.activity.replace(/-/g, '\u2011') + (st.areas ? ', in ' + st.areas : '') + '.' : '.')));
+    }
+    var lead = $('plLead'), due = st.deadline ? ' Please answer by ' + st.deadline + '.' : '';
+    if (best.length) {
+      lead.textContent = tie('Hi ' + st.me.first + '! ' + (last ? 'One tap on a time that suits you is enough.' : 'Tap each time that suits you, then add a few more below.') + due);
+      meeting($('plWho'));
+      $('plWho').hidden = false;
+    } else {
+      meeting(lead);
+      if (due) lead.appendChild(document.createTextNode(tie(due)));
+      $('plWho').hidden = true;
+    }
+
+    var shown = best.slice(0, BEST_MAX), drawn = shown.join('|') + '#' + names.join(',');
+    if (drawn !== bestDrawn) {   // drawn again only when it changes, so a tap is never lost to the 30-second refresh
+      bestDrawn = drawn;
+      var box = $('plBest');
+      box.textContent = '';
+      shown.forEach(function (s) {
+        var day = s.split(' ')[0], t = s.split(' ')[1], d = dayOf(day);
+        var tile = el('article', 'pl-tile'), top = el('div', 'pl-tile__top'), date = el('div', 'pl-tile__date'), when = el('div', 'pl-tile__when');
+        date.appendChild(el('small', '', MONTHS[d.getUTCMonth()].slice(0, 3)));
+        date.appendChild(el('b', '', String(d.getUTCDate())));
+        when.appendChild(el('h2', 'pl-tile__day', WDL[d.getUTCDay()] + ' at ' + t));
+        var who = el('p', 'pl-tile__who');
+        a.forEach(function (p) { who.appendChild(el('i', 'pl-tile__face pl-tile__face--' + o.indexOf(p), initials(p.name).charAt(0))); });
+        who.appendChild(document.createTextNode(a.length === 2 ? 'both free' : a.length > 2 ? 'all free' : a[0].first + ' is free'));
+        when.appendChild(who);
+        top.appendChild(date); top.appendChild(when);
+        var yes = el('label', 'pl-tile__yes'), input = el('input');
+        input.type = 'checkbox'; input.value = s;
+        input.setAttribute('aria-label', WDL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' at ' + t + ' works for me');
+        yes.appendChild(input); yes.appendChild(el('span', 'pl-tile__say'));
+        tile.appendChild(top); tile.appendChild(yes);
+        box.appendChild(tile);
+      });
+      box.hidden = !shown.length;
+    }
+    var more = best.length - shown.length;
+    $('plBestMore').hidden = more < 1;
+    if (more > 0) $('plBestMore').textContent = tie(more + (more === 1 ? ' more time suits ' : ' more times suit ') + (a.length > 1 ? 'both of them' : names[0]) + ': the orange squares in the calendar below.');
+
+    $('plWhenTitle').textContent = !best.length ? 'When are you free?' : last ? 'Or pick other times' : 'Add more times';
+    $('plWhenHint').textContent = (best.length && last ? 'If none of those suits you, pick' : 'Pick') + ' at least 4 different days and 6 times in total.' +
+      (a.length ? ' The darker the square, the more of your group is free then.' : ' The more you pick, the easier it is to find a time that suits everyone.');
+    syncInputs();
+    count();
+  }
+
+  // the others' picks in the calendar: a light square where some of them are free, orange where all who answered are
+  function drawDots() {
+    var o = others(), a = answeredOthers(), key = $('plKey');
+    key.textContent = '';
+    function swatch(kind, text) {
+      var item = el('span', 'plan-key__item');
+      item.appendChild(el('b', 'plan-key__sw plan-key__sw--' + kind));
+      item.appendChild(document.createTextNode(text));
+      key.appendChild(item);
+    }
+    if (a.length) {
+      swatch('none', 'nobody yet');
+      if (a.length > 1) { swatch('some', and(a.map(firstName), 'or')); swatch('all', a.length === 2 ? 'both of them' : 'all of them'); }
+      else swatch('all', a[0].first + ' is free');
+      swatch('mine', 'your times');
+    }
+    o.forEach(function (p) { if (!p.answered) key.appendChild(el('span', 'plan-key__item plan-key__wait', p.first + ' hasn\'t answered yet')); });
+    key.hidden = !key.childNodes.length;
+    Array.prototype.forEach.call($('plDays').querySelectorAll('.plan-slot'), function (label) {
+      var input = label.querySelector('input'), slot = input.value, t = slot.split(' ')[1];
+      var names = a.filter(function (p) { return p.times.indexOf(slot) > -1; }).map(firstName);
+      var free = names.length ? and(names) + (names.length > 1 ? ' are' : ' is') + ' free' : '';
+      label.title = free;
+      input.setAttribute('aria-label', dayLabel(slot.split(' ')[0]) + ', ' + t + (free ? ', ' + free : ''));
+      label.classList.toggle('is-all', a.length > 0 && names.length === a.length);
+      label.classList.toggle('is-some', names.length > 0 && names.length < a.length);
     });
+    drawHead();
   }
 
   // ---- places: what's on offer (Kamppi where it applies, then what the others suggested), my own, or any place
@@ -234,8 +349,8 @@
       var label = el('label', 'am-option plan-offer'), input = el('input');
       input.type = 'checkbox'; input.value = o.name; input.checked = works.indexOf(o.name) > -1;
       label.appendChild(input);
-      var span = el('span', '', o.name);
-      span.appendChild(el('small', 'plan-offer__by', isDefault(o.by) ? 'Default' : o.by + '\'s suggestion'));
+      var span = el('span', '', tie(o.name));
+      span.appendChild(el('small', 'plan-offer__by', isDefault(o.by) ? 'one of the standard places' : o.by + '\'s suggestion'));
       label.appendChild(span);
       box.appendChild(label);
     });
@@ -283,10 +398,17 @@
     $('plWhere').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // a line above the form when no time fits everyone yet
+  // a line above the form when no time fits everyone yet, or when my times and the others' don't overlap so far
+  function apostrophes(names) { return and(names.map(function (n) { return n + '\'s'; })); }
+  function clashWithMe() { return !!(st.status.clash && st.mine && st.mine.answered && st.status.state === 'open'); }
   function drawNote() {
     var n = $('plNote'), s = st.status;
-    if (s.state === 'none') {
+    if (clashWithMe()) {
+      var names = answeredOthers().map(firstName);
+      n.textContent = tie('Your times and ' + apostrophes(names) + ' don\'t overlap yet. Could you add a few more? ' +
+        (names.length === 1 ? names[0] + '\'s are' : 'Theirs are') + ' the tiles just below and the orange squares in the calendar.');
+      n.hidden = false;
+    } else if (s.state === 'none') {
       n.textContent = (st.size === 3 ? 'You\'ve all' : 'You\'ve both') + ' answered, but no time fits ' + (st.size === 3 ? 'all three of you' : 'you both') + ' yet. Could you add a few more?' +
         (s.near && s.near.length ? ' Closest: ' + s.near.map(function (x) { return x.when + ' (' + x.who.join(' and ') + ')'; }).join(', ') + '.' : '');
       n.hidden = false;
@@ -296,7 +418,7 @@
   function fillMine() {
     picked = {};
     if (st.mine) st.mine.times.forEach(function (s) { picked[s] = true; });
-    Array.prototype.forEach.call($('plDays').querySelectorAll('input'), function (i) { i.checked = !!picked[i.value]; });
+    syncInputs();
     count();
   }
 
@@ -314,7 +436,7 @@
       var place = el('p', '', '📍 ');
       if (s.place) {
         place.appendChild(el('strong', '', s.place));
-        place.appendChild(document.createTextNode(' (' + (isDefault(s.by) ? 'the default' : s.by + '\'s suggestion') + ')'));
+        place.appendChild(document.createTextNode(' (' + (isDefault(s.by) ? 'one of the standard places' : s.by + '\'s suggestion') + ')'));
       } else place.appendChild(document.createTextNode('No place yet: reply all to the email and agree on a spot.'));
       set.appendChild(place);
       set.hidden = false;
@@ -324,6 +446,13 @@
       lead.textContent = (s.by && s.by !== st.me.first ? s.by + ' let me know your group has agreed on a day. ' : '') + 'Enjoy your meetup!';
       $('plReopen').textContent = 'Open the planner again';
       $('plReopen').hidden = false;
+    } else if (clashWithMe()) {   // saved, but my times and the other answer don't overlap (Anna, 30 Nov 2026)
+      var names = answeredOthers().map(firstName), told = st.notified && st.notified.length ? st.notified : [];
+      $('plDoneTitle').textContent = 'Saved, but no match yet';
+      lead.textContent = tie('Your times and ' + apostrophes(names) + ' don\'t overlap yet.' +
+        (told.length ? ' I\'ve emailed ' + and(told) + ' to add a few more.' : '') + ' Could you add a few too?');
+      $('plChange').textContent = 'Add more times';
+      $('plChange').hidden = false;
     } else if (s.state === 'none') {
       $('plDoneTitle').textContent = 'No time fits everyone yet';
       lead.textContent = (trio ? 'You\'ve all' : 'You\'ve both') + ' answered, but there isn\'t a time that works for ' + (trio ? 'all three of you' : 'you both') + '. Could you add a few more times?' +
@@ -361,7 +490,8 @@
       if (first) {
         if (closed && !$('plAgree').hidden) { show('plDone'); outcome(); return; }   // already set or agreed: nothing to confirm
         if (!$('plAgree').hidden) { drawGroup(); drawDots(); drawPlaces(dirty); drawNote(); if (!dirty) fillMine(); return; }   // ready for "No, take me to the planner"
-        if (closed || (st.mine && st.mine.answered)) { show('plDone'); outcome(); }
+        var again = st.mine && st.mine.answered && (st.status.state === 'none' || clashWithMe());   // "add more times": straight to the calendar
+        if (closed || (st.mine && st.mine.answered && !again)) { show('plDone'); outcome(); }
         else { drawGroup(); drawDots(); drawPlaces(dirty); drawNote(); if (!dirty) fillMine(); }   // times tapped while the group was loading stay picked
         return;
       }
@@ -395,12 +525,12 @@
       $('plWait').hidden = true;
       if (res && res.error === 'bad_link') return badLink();
       if (res && res.people) st = res;
-      if (res && res.ok) return outcome();
+      if (res && res.ok) return outcome();   // st.notified: who I've just emailed about the times not matching
       if (res && res.error === 'need_place') { toForm(); restore(); return placeError(and(others().map(function (p) { return p.first; })) + ' picked "Any place", so please suggest one.'); }
       if (res && res.error === 'already_set') return outcome();
       if (res && res.error === 'place') { toForm(); restore(); return placeError('Suggest a place, tap one, or tick "Any place works for me".'); }
       if (res && res.error === 'phone') { toForm(); restore(); return phoneError(); }
-      if (res && res.error === 'times') { toForm(); restore(); $('plCount').textContent = 'Some of those days have passed: please pick at least 4 days and 6 times again.'; return; }
+      if (res && res.error === 'times') { toForm(); restore(); $('plCount').textContent = 'Some of those times have gone: please pick at least 4 days and 6 times again.'; return; }
       throw new Error((res && res.error) || 'server');
     }).catch(function () {
       saving = false;
@@ -413,7 +543,7 @@
   function restore() {
     picked = {};
     payload.times.forEach(function (s) { picked[s] = true; });
-    Array.prototype.forEach.call($('plDays').querySelectorAll('input'), function (i) { i.checked = !!picked[i.value]; });
+    syncInputs();
     $('plPlace1').value = payload.places[0] || ''; $('plPlace2').value = payload.places[1] || '';
     $('plAny').checked = payload.any && !st.needPlace;
     $('plPhone').value = payload.phone || '';
@@ -496,18 +626,25 @@
       setTimeout(function () {
         if (preview === 'offline') return reject(new Error('offline'));
         if (preview === 'bad') return resolve({ ok: false, error: 'bad_link' });
-        var trio = preview !== 'pair', d1 = DAYS[0], d2 = DAYS[1], d3 = DAYS[2], d4 = DAYS[3], d5 = DAYS[4];
+        var trio = preview !== 'pair', d1 = DAYS[0], d2 = DAYS[1], d3 = DAYS[2], d4 = DAYS[3], d5 = DAYS[4], d6 = DAYS[5] || DAYS[4];
+        var isla = preview === 'trio' || preview === 'first' || preview === 'clash' ? false : true;
         var s = {
           ok: true, test: false, size: trio ? 3 : 2, me: { first: 'Olivia', idx: 0 },
           people: [{ first: 'Olivia', name: 'Olivia Bennett', me: true, answered: false, times: [], any: false },
-            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', phone: '+358 40 123 4567', answered: true, times: [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
-            .concat(trio ? [{ first: 'Isla', name: 'Isla Morgan', work: 'Content Marketing Manager at Example Oy', linkedin: 'https://www.linkedin.com/', answered: preview !== 'trio', times: preview === 'trio' ? [] : [d1 + ' 5PM', d3 + ' 5PM', d4 + ' 5PM', d4 + ' 6PM', d5 + ' 12PM', d5 + ' 1PM'], any: preview === 'need' }] : []),
-          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre',
-          offer: preview === 'need' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor (next to Jungle Juice Bar)', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
+            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', email: 'george@example.com', phone: '+358 40 123 4567', answered: preview !== 'first', times: preview === 'first' ? [] : [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
+            .concat(trio ? [{ first: 'Isla', name: 'Isla Morgan', work: 'Content Marketing Manager at Example Oy', linkedin: 'https://www.linkedin.com/', email: 'isla@example.com', answered: isla, times: !isla ? [] : [d1 + ' 5PM', d3 + ' 5PM', d4 + ' 5PM', d4 + ' 6PM', d5 + ' 12PM', d5 + ' 1PM'], any: preview === 'need' }] : []),
+          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre', deadline: /^d/.test(token) ? 'Monday 7 December' : '',
+          offer: preview === 'need' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor, next to Jungle Juice Bar', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
           defaultPlace: preview === 'need' ? '' : 'Kamppi, 5th floor', needPlace: preview === 'need',
-          status: { state: 'open', waiting: trio && preview === 'trio' ? ['Isla'] : [], near: [] }
+          status: { state: 'open', waiting: trio && !isla ? ['Isla'] : [], near: [] }
         };
-        if (preview === 'set') s.status = { state: 'set', when: 'Thursday 12 November at 5PM', place: 'Kamppi, 5th floor', by: 'default' };
+        if (preview === 'clash') {   // you and George answered, no time in common, Isla hasn't answered
+          var mineT = [d1 + ' 11AM', d2 + ' 3PM', d2 + ' 4PM', d3 + ' 1PM', d4 + ' 12PM', d6 + ' 3PM'];
+          s.people[0].answered = true; s.people[0].times = mineT;
+          s.mine = { times: mineT, places: [], works: ['Kamppi, 5th floor'], any: false, answered: true, phone: '' };
+          s.status.clash = ['Olivia', 'George'];
+        }
+        if (preview === 'set') s.status = { state: 'set', when: 'Thursday 3 December at 5PM', place: 'Kamppi, 5th floor', by: 'default' };
         if (preview === 'agreed') s.status = { state: 'agreed', by: 'George' };
         if (preview === 'none') s.status = { state: 'none', waiting: [], near: [{ when: dayLabel(d1) + ', 5PM', who: ['George', 'Isla'] }] };
         if (p.step === 'save') {
@@ -515,7 +652,17 @@
           s.saved = true;
           s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true, phone: p.phone || '' };
           s.people[0].answered = true; s.people[0].times = p.times;
-          if (preview === 'pair') s.status = { state: 'set', when: 'Thursday 12 November at 5PM', place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'George' : (p.places[0] ? 'Olivia' : 'default') };
+          if (preview === 'pair') s.status = { state: 'set', when: 'Thursday 3 December at 5PM', place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'George' : (p.places[0] ? 'Olivia' : 'default') };
+          // like the backend: everyone answered and a time fits, so it's set; two answered and nothing fits: "no match yet"
+          var ao = s.people.slice(1).filter(function (x) { return x.answered; });
+          var fits = p.times.filter(function (t) { return ao.every(function (x) { return x.times.indexOf(t) > -1; }); });
+          if (ao.length === s.people.length - 1 && fits.length && preview !== 'pair') {
+            var fd = dayOf(fits[0].split(' ')[0]);
+            s.status = { state: 'set', when: WDL[fd.getUTCDay()] + ' ' + fd.getUTCDate() + ' ' + MONTHS[fd.getUTCMonth()] + ' at ' + fits[0].split(' ')[1], place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'default' : 'Olivia' };
+          } else if (ao.length && ao.length < s.people.length - 1 && !fits.length) {
+            s.status.clash = ['Olivia'].concat(ao.map(function (x) { return x.first; }));
+            if (preview !== 'clash') s.notified = ao.map(function (x) { return x.first; });
+          }
         } else if (fakeSaved) s.mine = { times: fakeSaved.times, places: fakeSaved.places, works: fakeSaved.works, any: fakeSaved.any, answered: true };
         if (p.step === 'reopen') s.status = { state: 'open', waiting: ['Olivia'], near: [] };
         if (p.step === 'agreed') s.status = { state: 'agreed', by: 'Olivia' };

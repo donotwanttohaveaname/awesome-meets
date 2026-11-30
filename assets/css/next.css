@@ -382,7 +382,7 @@ html.nx-past .nx-about .nx-header .logo__word span { color: var(--pink-deep); }
    On a phone the order is title, form, letter, feedback. ---------- */
 .nx-join main { min-height: calc(100vh - var(--head)); min-height: calc(100svh - var(--head)); }
 .nx-join main > .section { background: var(--yellow); }
-.nx-join main, .nx-feedback main, .nx-plan main, .nx-unsub main, .nx-leave main, .nx-404 main { background: var(--hero); }   /* the whole first screen is one colour */
+.nx-join main, .nx-feedback main, .nx-plan main, .nx-unsub main, .nx-leave main, .nx-january main, .nx-404 main { background: var(--hero); }   /* the whole first screen is one colour */
 .nx .hero--join { border: 0; background: var(--yellow); text-align: left; }
 html[data-am-state="open"] .nx .hero--join { padding-block: clamp(8px, 2vh, 24px) clamp(8px, 1.6vh, 16px); }
 .nx .hero--join h1 { margin: 0; max-width: none; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
@@ -960,6 +960,15 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
 .nx .lv__choices .btn:active { transform: scale(.985); }
 @media (hover: hover) { .nx .lv__choices .btn:hover { transform: translateX(10px); background: #FFFFFF; color: var(--ink); } }
 .nx-leave .fb__private { max-width: 56ch; }
+/* the January yes page: one big gradient button (Anna, 30 Nov 2026) */
+.nx .jn-go { display: flex; justify-content: flex-start; margin: clamp(20px, 4vh, 36px) 0 clamp(12px, 2.4vh, 22px); }
+.nx .jn-go .btn { min-height: clamp(58px, 8vh, 72px); padding: 14px clamp(30px, 4vw, 48px); font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.4rem); letter-spacing: -.01em; }
+.nx-january .fb__private { max-width: 52ch; }
+@media (max-width: 760px) {   /* a phone: still one full yellow screen, no white band in the middle */
+  .nx-january .fb { display: flex; min-height: calc(100vh - var(--head)); min-height: calc(100svh - var(--head)); }
+  .nx .jn-go .btn { width: 100%; }
+}
+.nx-january #jnDone .btn { margin-top: 14px; }
 
 /* ---------- the coffee button (Anna's own embed) steps up above the docked button on a phone, as it did on the old homepage ---------- */
 @media (max-width: 760px) {
@@ -974,4 +983,197 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
 /* on a phone the coffee button sits bottom right of the first screen too: the round's line stays above it */
 @media (max-width: 760px) {
   .nx-ask__in { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- THE PLANNER, designed again from zero (Anna, 30 Nov 2026: "i dont like that it's like this and not centered
+   and weird design", "who they are meeting should be on the planner also", "dont put it on half screen like it is now, do
+   the full redesign of it"). Of three concepts Anna picked "best times first" (30 Nov 2026: "I like C most"): once the
+   others have answered, the page opens on the times they can all make, as calendar tiles you say yes to with one tap.
+   Two full-width bands, everything centred on the same 1240px line:
+     1. yellow: "Hi Anna!", "You're meeting Celia for lunch, in Hakaniemi.", a white card per person (initials in the
+        colour of their dots on the calendar, name, job, LinkedIn, email, phone if shared);
+     2. white: "When are you free?" with every week as a small calendar, side by side (days across, the seven times
+        down, lunch and after work a little apart), then where to meet and the optional phone number side by side;
+        Save stays pinned to the bottom of the window, across the whole width.
+   A cell is a calm tinted square; a picked one turns dark with a tick, as everywhere on the site. The darker the square,
+   the more of the group is free then: light orange where some of them are, orange where everyone who has answered is.
+   The short states (already agreed, saved, set, wrong link) sit in the middle of the yellow screen. ---------- */
+.nx-plan main { background: var(--hero); }
+.nx-plan .pl-wrap { width: min(100% - 2 * var(--pad), max(1240px, 76%)); margin-inline: auto; }   /* centred, never under about 76% of the window (Anna, 30 Nov 2026: "centered and take 70% of the page at least") */
+.nx-plan .plan-test { display: table; margin: 0 auto 14px; padding: 6px 12px; border-radius: 10px; background: #FFFFFF; font-size: .85rem; color: var(--gray-700); }
+
+/* 1. hello, and who you're meeting */
+.nx-plan .pl-intro { padding: clamp(28px, 6vh, 72px) 0 clamp(36px, 7vh, 72px); text-align: center; }
+.nx-plan .pl-intro h1 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.4rem, min(6vw, 9vh), 4.4rem); line-height: 1; letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+.nx-plan .pl-lead { max-width: 52ch; margin: clamp(12px, 2vh, 20px) auto 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.15rem, min(1.9vw, 3.2vh), 1.6rem); line-height: 1.25; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.nx-plan .pl-lead strong { font-weight: 700; }
+.nx-plan .pl-people { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(22px, 4vh, 40px); }
+.nx-plan .pl-people:empty { display: none; }
+.nx-plan .pl-person { display: flex; align-items: center; gap: 18px; width: min(100%, 440px); padding: 20px 24px; border-radius: 24px; background: #FFFFFF; text-align: left; box-shadow: 0 14px 32px -22px rgba(23, 23, 23, .45); }
+.nx-plan .pl-person__face { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); font-family: var(--font-heading); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; color: var(--ink); }
+.nx-plan .pl-person__face--1 { background: #E0A100; }   /* the same two colours as their dots on the calendar */
+.nx-plan .pl-person__txt { min-width: 0; }
+.nx-plan .pl-person__name { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.nx-plan .pl-person__work { margin-top: 4px; font-size: .97rem; line-height: 1.35; color: var(--gray-700); }
+.nx-plan .pl-person__links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: .93rem; font-weight: 600; line-height: 1.35; }
+.nx-plan .pl-person__links a { display: inline; margin: 0; color: var(--pink-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.nx-plan .pl-person__links a:hover { text-decoration-thickness: 2px; }
+.nx-plan .plan-note { max-width: 640px; margin: 22px auto 0; padding: 14px 20px; border-radius: 16px; background: #FFFFFF; color: var(--ink); text-align: center; }
+
+/* 1b. best times first: the times everyone who has answered can make, one tap each */
+.nx-plan .pl-best { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 330px)); justify-content: center; gap: clamp(12px, 1.8vw, 24px); margin-top: clamp(22px, 4vh, 36px); text-align: left; }
+.nx-plan .pl-best[hidden] { display: none; }
+.nx-plan .pl-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #FFFFFF; box-shadow: 0 18px 40px -28px rgba(23, 23, 23, .5); }
+.nx-plan .pl-tile__top { display: flex; align-items: stretch; gap: 16px; padding: 18px 18px 16px; }
+.nx-plan .pl-tile__date { flex: none; width: 74px; overflow: hidden; border-radius: 16px; background: #FFF5DA; text-align: center; }
+.nx-plan .pl-tile__date small { display: block; padding: 5px 0; background: var(--gradient-btn); color: #FFFFFF; font-size: .78rem; font-weight: 600; }
+.nx-plan .pl-tile__date b { display: block; padding: 6px 0 8px; font-family: var(--font-heading); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--ink); }
+.nx-plan .pl-tile__when { min-width: 0; align-self: center; }
+.nx-plan .pl-tile__day { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.nx-plan .pl-tile__who { display: flex; align-items: center; margin-top: 8px; font-size: .92rem; color: var(--gray-700); }
+.nx-plan .pl-tile__face { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: -6px; border: 2px solid #FFFFFF; border-radius: 50%; background: var(--orange); font-style: normal; font-family: var(--font-heading); font-weight: 700; font-size: .68rem; color: var(--ink); }
+.nx-plan .pl-tile__face--1 { background: #E0A100; }   /* the same two colours as the faces on the people cards */
+.nx-plan .pl-tile__face:last-of-type { margin-right: 8px; }
+.nx-plan .pl-tile__yes { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: auto 18px 18px; border-radius: 14px; background: #FFF5DA; font-weight: 600; color: var(--ink); cursor: pointer; transition: background .15s ease, transform .1s ease; }
+.nx-plan .pl-tile__yes input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+@media (hover: hover) and (min-width: 761px) {
+  .nx-plan .pl-tile__yes:not(:has(input:checked)):hover { background: #FFE7A6; }
+}
+.nx-plan .pl-tile__yes:active { transform: scale(.97); }
+.nx-plan .pl-tile__yes:has(input:checked) { background: var(--ink); color: #FFFFFF; }
+.nx-plan .pl-tile__yes:has(input:checked)::before { content: ""; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD166' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.nx-plan .pl-tile__yes:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.nx-plan .pl-who { max-width: 52ch; margin: clamp(30px, 5vh, 48px) auto 0; font-size: 1.08rem; line-height: 1.45; color: var(--ink); text-wrap: balance; }
+.nx-plan .pl-who strong { font-weight: 600; }
+.nx-plan .pl-who + .pl-people { margin-top: 16px; }
+.nx-plan .pl-best__more { max-width: 52ch; margin: 16px auto 0; font-size: .97rem; line-height: 1.45; color: var(--ink); text-wrap: balance; }
+
+/* 2. the planner itself, on white across the whole width */
+.nx-plan .pl-sheet { background: #FFFFFF; }
+.nx-plan .pl-sheet > .pl-wrap { padding: clamp(36px, 7vh, 72px) 0 clamp(28px, 5vh, 48px); }
+.nx-plan .pl-block { min-width: 0; margin: 0; padding: 0; border: 0; }
+.nx-plan .pl-block legend { padding: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.55rem, 2.5vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); }
+.nx-plan .pl-block .am-q__opt { font-family: var(--font-body); font-weight: 400; font-size: 1rem; letter-spacing: 0; color: var(--gray-500); }
+.nx-plan .pl-hint { max-width: 62ch; margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: var(--gray-700); text-wrap: pretty; }
+.nx-plan .pl-when { text-align: center; }
+.nx-plan .pl-when legend { width: 100%; }
+.nx-plan .pl-when .pl-hint { margin-inline: auto; }
+.nx-plan .plan-key { justify-content: center; gap: 8px 22px; margin: 18px 0 0; font-size: .93rem; color: var(--gray-700); }
+.nx-plan .plan-key__sw { flex: none; width: 22px; height: 16px; border-radius: 5px; }
+.nx-plan .plan-key__sw--none { background: #FFF5DA; box-shadow: inset 0 0 0 1px #EFDDA8; }
+.nx-plan .plan-key__sw--some { background: #FFD9B5; }
+.nx-plan .plan-key__sw--all { background: var(--orange); }
+.nx-plan .plan-key__sw--mine { background: var(--ink); }
+.nx-plan .plan-key__wait { color: var(--gray-600); }
+
+/* the weeks */
+.nx-plan .pl-weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(22px, 2.8vw, 44px); margin-top: clamp(24px, 4.5vh, 40px); text-align: left; }
+.nx-plan .pl-week__title { margin: 0 0 12px; font-family: var(--font-heading); font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ink); }
+.nx-plan .pl-grid { display: grid; grid-template-columns: 3.2rem repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.nx-plan .pl-grid__day.is-off { opacity: .35; }
+.nx-plan .pl-off { display: block; height: 42px; border-radius: 12px; background: var(--gray-100); }   /* a day that has passed */
+.nx-plan .pl-grid__day { display: flex; flex-direction: column; align-items: center; gap: 1px; padding-bottom: 4px; font-family: var(--font-heading); line-height: 1.1; color: var(--ink); }
+.nx-plan .pl-grid__day b { font-weight: 500; font-size: .8rem; color: var(--gray-600); }
+.nx-plan .pl-grid__day span { font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; }
+.nx-plan .pl-grid__time { font-size: .84rem; font-weight: 500; color: var(--gray-600); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nx-plan .pl-grid > .is-gap { margin-top: 12px; }   /* lunchtimes, then after work */
+.nx-plan .plan-slot { position: relative; display: block; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nx-plan .plan-slot input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nx-plan .plan-slot span.pl-cell { position: relative; display: block; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 12px; background: #FFF5DA; background: color-mix(in srgb, var(--yellow) 26%, #FFFFFF); transition: background-color .16s var(--out), box-shadow .16s var(--out), transform .12s var(--out); }
+@media (hover: hover) {
+  .nx-plan .plan-slot:not(.is-some):not(.is-all):hover span.pl-cell { background: #FFE7A6; background: color-mix(in srgb, var(--yellow) 55%, #FFFFFF); }
+  .nx-plan .plan-slot.is-some:hover span.pl-cell, .nx-plan .plan-slot.is-all:hover span.pl-cell { filter: brightness(.94); }
+}
+.nx-plan .plan-slot:active span.pl-cell { transform: scale(.94); }
+.nx-plan .plan-slot.is-some span.pl-cell { background: #FFD9B5; }   /* some of them are free */
+.nx-plan .plan-slot.is-all span.pl-cell { background: var(--orange); }   /* everyone who has answered is free */
+.nx-plan .plan-slot input:checked + span.pl-cell { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: none; }
+.nx-plan .plan-slot.is-all input:checked + span.pl-cell { box-shadow: 0 0 0 3px var(--orange); }
+.nx-plan .plan-slot input:focus-visible + span.pl-cell { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
+.nx-plan .pl-clear { margin-top: 20px; }
+
+/* where, and the phone number */
+.nx-plan .pl-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(36px, 4.5vw, 72px); margin-top: clamp(40px, 7vh, 72px); padding-top: clamp(36px, 6vh, 56px); border-top: 1px solid var(--gray-200); }   /* where and the phone number side by side */
+.nx-plan .pl-row legend { width: 100%; }
+.nx-plan .pl-row .pl-hint { margin: 8px 0 18px; }
+.nx-plan .pl-offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }   /* auto-fit: two places share the width, no empty slot */
+.nx-plan .pl-offer:empty, .nx-plan .pl-offer[hidden] { display: none; }
+.nx-plan .pl-offer .am-option, .nx-plan .plan-any { display: flex; align-items: center; gap: 14px; min-height: 62px; margin: 0; padding: 12px 18px; border: 0; border-radius: 16px; background: #FFF5DA; background: color-mix(in srgb, var(--yellow) 26%, #FFFFFF); font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--ink); cursor: pointer; transition: background-color .16s var(--out); }
+@media (hover: hover) {
+  .nx-plan .pl-offer .am-option:not(:has(input:checked)):hover, .nx-plan .plan-any:not(:has(input:checked)):hover { background: #FFE7A6; background: color-mix(in srgb, var(--yellow) 55%, #FFFFFF); }
+}
+.nx-plan .pl-offer .am-option:has(input:checked), .nx-plan .plan-any:has(input:checked) { background: var(--ink); color: #FFFFFF; }
+.nx-plan .pl-offer .am-option input, .nx-plan .plan-any input { -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--ink); border-radius: 7px; background: #FFFFFF; cursor: pointer; }
+.nx-plan .pl-offer .am-option input:checked, .nx-plan .plan-any input:checked { border-color: var(--yellow); background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.nx-plan .pl-offer .am-option input:focus-visible, .nx-plan .plan-any input:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
+.nx-plan .pl-offer .am-option input:disabled { opacity: .45; }
+.nx-plan .pl-offer .plan-offer__by { display: block; margin-top: 2px; font-size: .84rem; font-weight: 500; color: var(--gray-600); }
+.nx-plan .pl-offer .am-option:has(input:checked) .plan-offer__by { color: rgba(255, 255, 255, .72); }
+.nx-plan .plan-new { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.nx-plan .plan-new.is-off { opacity: .45; }
+.nx-plan .plan-any { margin-top: 10px; }
+.nx-plan .plan-new input, .nx-plan .pl-phone input { width: 100%; min-height: 58px; padding: 12px 18px; border: 1.5px solid var(--gray-300); border-radius: 16px; background: #FFFFFF; font: inherit; font-size: 1rem; color: var(--ink); caret-color: var(--pink-deep); }
+.nx-plan .plan-new input:focus, .nx-plan .pl-phone input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(23, 23, 23, .1); }
+.nx-plan .plan-new input::placeholder, .nx-plan .pl-phone input::placeholder { color: var(--gray-500); }
+.nx-plan .plan-err { margin-top: 12px; }
+.nx-plan .plan-agreed { margin-top: clamp(36px, 6vh, 56px); text-align: center; }
+.nx-plan .plan-link { color: var(--gray-700); }
+
+/* Save, pinned to the bottom of the window across the whole width */
+.nx-plan .pl-bar { position: sticky; bottom: 0; z-index: 5; margin: 0; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--gray-200); border-radius: 0; background: #FFFFFF; box-shadow: 0 -14px 30px -26px rgba(23, 23, 23, .5); }
+.nx-plan .pl-bar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nx-plan .plan-count { flex: 1; min-width: 0; font-size: 1rem; line-height: 1.35; color: var(--gray-700); }
+.nx-plan .plan-count.is-ready { color: var(--ink); font-weight: 600; }
+.nx-plan .pl-bar .btn { flex-shrink: 0; min-width: 200px; }
+
+/* the short states, in the middle of the yellow screen */
+.nx-plan .pl-msg { padding-inline: var(--pad); }
+.nx-plan .pl-msg > .fb__state:not([hidden]) { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 760px; min-height: calc(100vh - var(--head)); min-height: calc(100svh - var(--head)); margin-inline: auto; padding-block: clamp(32px, 8vh, 96px); text-align: center; }
+.nx-plan .pl-msg h1 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.2rem, min(5.6vw, 9vh), 4.2rem); line-height: 1.02; letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+.nx-plan .pl-msg .fb__lead { max-width: 40ch; margin: clamp(12px, 2vh, 20px) auto 0; text-wrap: balance; }
+.nx-plan .pl-msg .plan-set { width: min(100%, 460px); margin: 26px auto 0; background: #FFFFFF; }
+.nx-plan .pl-msg .plan-rate { width: min(100%, 460px); margin: 26px auto 0; background: #FFFFFF; }
+.nx-plan .pl-msg .plan-done-btns { justify-content: center; }
+.nx-plan .pl-msg .fb__sign { margin-top: 26px; }
+.nx-plan .pl-msg .plan-wait { margin-inline: auto; }
+
+/* smaller screens: the row stacks, the weeks stack, the cards fill the width */
+@media (max-width: 860px) {
+  .nx-plan .pl-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {   /* a phone: the tiles become a short list, each row one tap, a tick box on the right
+     (Anna, 30 Nov 2026: the swipe row "not looking good") */
+  .nx-plan .pl-intro h1 { font-size: clamp(2rem, 9vw, 2.4rem); }
+  .nx-plan .pl-lead { font-size: 1.08rem; }
+  .nx-plan .pl-best { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 22px; }
+  .nx-plan .pl-tile { position: relative; flex-direction: row; border-radius: 20px; box-shadow: 0 12px 28px -22px rgba(23, 23, 23, .55); transition: background .15s ease; }
+  .nx-plan .pl-tile__top { flex: 1; min-width: 0; align-items: center; gap: 14px; padding: 12px 64px 12px 12px; }
+  .nx-plan .pl-tile__date { width: 54px; border-radius: 12px; }
+  .nx-plan .pl-tile__date small { padding: 3px 0; font-size: .7rem; }
+  .nx-plan .pl-tile__date b { padding: 4px 0 6px; font-size: 1.5rem; }
+  .nx-plan .pl-tile__day { font-size: 1.1rem; }
+  .nx-plan .pl-tile__who { margin-top: 4px; font-size: .86rem; }
+  .nx-plan .pl-tile__yes, .nx-plan .pl-tile__yes:has(input:checked) { position: absolute; inset: 0; justify-content: flex-end; min-height: 0; margin: 0; padding-right: 16px; border-radius: 20px; background: transparent; }
+  .nx-plan .pl-tile__yes:has(input:checked)::before { display: none; }
+  .nx-plan .pl-tile__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nx-plan .pl-tile__yes::after { content: ""; width: 30px; height: 30px; border-radius: 9px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .nx-plan .pl-tile__yes:has(input:checked)::after { background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: none; }
+  .nx-plan .pl-tile:has(input:checked) { background: var(--ink); }
+  .nx-plan .pl-tile:has(input:checked) .pl-tile__day, .nx-plan .pl-tile:has(input:checked) .pl-tile__who { color: #FFFFFF; }
+  .nx-plan .pl-tile:has(input:checked) .pl-tile__face { border-color: var(--ink); }
+  .nx-plan .pl-tile:active { transform: scale(.98); }
+  .nx-plan .pl-who { margin-top: 30px; font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  .nx-plan .pl-person { padding: 16px 18px; gap: 14px; }
+  .nx-plan .pl-person__face { width: 52px; height: 52px; font-size: 1.15rem; }
+  .nx-plan .pl-grid { grid-template-columns: 2.9rem repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .nx-plan .plan-slot span.pl-cell, .nx-plan .pl-off { height: 40px; border-radius: 10px; }
+  .nx-plan .plan-new { grid-template-columns: minmax(0, 1fr); }
+  .nx-plan .pl-bar .btn { min-width: 0; }
+  .nx-plan .plan-count { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-plan .plan-slot span.pl-cell, .nx-plan .pl-offer .am-option, .nx-plan .plan-any, .nx-plan .pl-tile__yes { transition: none; }
+  .nx-plan .plan-slot:active span.pl-cell, .nx-plan .pl-tile__yes:active { transform: none; }
 }

@@ -9,7 +9,7 @@
        earliest shared time and a place and emails the group. Same rules as feedback/: lives here and not on the Google
        script's own address (Drive error for anyone signed into several Google accounts), and on purpose NO Google
        Analytics, NO Ahrefs and NO Buy Me a Coffee: the address carries a personal link code. Not in the sitemap, not indexed. -->
-  <meta name="am-version" content="2.74">
+  <meta name="am-version" content="2.75">
   <title>Plan your meetup | Awesome Meets</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2.74">
-  <link rel="stylesheet" href="../assets/css/next.css?v=2.74">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.75">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.75">
 </head>
 <body class="fb-page plan-page nx nx-page nx-plan">
 
@@ -36,60 +36,84 @@
 </header>
 
 <main>
-  <section class="section fb plan" id="top">
-    <div class="container">
-      <div class="am-wrap fb__wrap">
+  <!-- The planner, designed again from zero (Anna, 30 Nov 2026: "i dont like that it's like this and not centered and weird
+       design", "who they are meeting should be on the planner also", "dont put it on half screen like it is now, do the
+       full redesign of it"). Out of three concepts Anna picked "best times first" (30 Nov 2026: "I like C most").
+       Two full-width bands, everything centred:
+         1. yellow: once the others have answered, the question "George and Isla can both make these. Can you?" with
+            the times they share as calendar tiles, one tap each; before that just "Hi Anna!". Then who you're meeting
+            (a card per person: initials, name, job, LinkedIn, email, phone if shared);
+         2. white: "Add more times", every week as a small calendar where a darker square means more of your group is
+            free then, then where to meet and the optional phone number side by side, with Save pinned to the bottom.
+       The short states (already agreed, saved, set, wrong link) sit in the middle of the yellow screen. -->
+  <section class="pl" id="top">
 
         <!-- 1. the planner. Shown at once: the days are drawn here, the group arrives a moment later (see plan.js) -->
-        <div class="fb__state" id="plForm" hidden>
-          <p class="plan-test" id="plTest" hidden>Test planner: nothing here counts for your real meetup.</p>
-          <h1 id="plTitle">Let's find a time</h1>
-          <p class="fb__lead" id="plLead">Loading your group…</p>
-          <div class="plan-people" id="plPeople"></div>
-          <p class="plan-meta" id="plMeta" hidden></p>
-          <div class="plan-note" id="plNote" hidden></div>
+        <div class="pl-form" id="plForm" hidden>
+          <header class="pl-intro">
+            <div class="pl-wrap">
+              <p class="plan-test" id="plTest" hidden>Test planner: nothing here counts for your real meetup.</p>
+              <h1 id="plTitle">Let's find a time</h1>
+              <p class="pl-lead" id="plLead">Loading your group…</p>
+              <div class="plan-note" id="plNote" hidden></div>
+              <!-- the times everyone who has answered can make, as calendar tiles: one tap says "this works for me" -->
+              <div class="pl-best" id="plBest" hidden></div>
+              <p class="pl-best__more" id="plBestMore" hidden></p>
+              <p class="pl-who" id="plWho" hidden></p>
+              <div class="pl-people" id="plPeople"></div>
+              <p class="plan-meta" id="plMeta" hidden></p>
+            </div>
+          </header>
 
-          <form class="am-card fb__card plan__card" id="plFormEl" novalidate>
-            <fieldset class="am-q">
-              <legend>When are you free?</legend>
-              <p class="form__hint">Pick at least 4 different days and 6 times in total. The more you pick, the easier it is to find a time that suits everyone.</p>
-              <p class="plan-key" id="plKey" hidden></p>
-              <div id="plDays"></div>
-              <button class="btn btn--outline btn--sm plan-clear" type="button" id="plClear">Clear all times</button>
-            </fieldset>
+          <form class="pl-sheet" id="plFormEl" novalidate>
+            <div class="pl-wrap">
+              <fieldset class="pl-block pl-when">
+                <legend id="plWhenTitle">When are you free?</legend>
+                <p class="pl-hint" id="plWhenHint">Pick at least 4 different days and 6 times in total. The more you pick, the easier it is to find a time that suits everyone.</p>
+                <p class="plan-key" id="plKey" hidden></p>
+                <div class="pl-weeks" id="plDays"></div>
+                <button class="plan-link pl-clear" type="button" id="plClear">Clear all times</button>
+              </fieldset>
 
-            <fieldset class="am-q" id="plWhere">
-              <legend>Where shall we meet?</legend>
-              <p class="form__hint" id="plWhereHint">Suggest one or two places, or tap one that's already suggested.</p>
-              <div class="am-list" id="plOffer"></div>
-              <div class="plan-new" id="plNew">
-                <label class="sr-only" for="plPlace1">Suggest a place</label>
-                <input type="text" id="plPlace1" maxlength="80" placeholder="Suggest a place" autocomplete="off">
-                <label class="sr-only" for="plPlace2">Another place (optional)</label>
-                <input type="text" id="plPlace2" maxlength="80" placeholder="Another place (optional)" autocomplete="off">
+              <div class="pl-row">
+                <fieldset class="pl-block pl-where" id="plWhere">
+                  <legend>Where shall we meet?</legend>
+                  <p class="pl-hint" id="plWhereHint">Suggest one or two places, or tap one that's already suggested.</p>
+                  <div class="am-list pl-offer" id="plOffer"></div>
+                  <div class="plan-new" id="plNew">
+                    <label class="sr-only" for="plPlace1">Suggest a place</label>
+                    <input type="text" id="plPlace1" maxlength="80" placeholder="Suggest a place" autocomplete="off">
+                    <label class="sr-only" for="plPlace2">Another place (optional)</label>
+                    <input type="text" id="plPlace2" maxlength="80" placeholder="Another place (optional)" autocomplete="off">
+                  </div>
+                  <label class="am-option plan-any" id="plAnyBox"><input type="checkbox" id="plAny"><span>Any place works for me</span></label>
+                  <p class="plan-err" id="plPlaceErr" role="alert" hidden></p>
+                </fieldset>
+
+                <!-- Anna, 30 Nov 2026: "add an option to add+share phone number in the planner (absolutely optional)" -->
+                <fieldset class="pl-block pl-phone am-q" id="plPhoneQ">
+                  <legend>Your phone number <span class="am-q__opt">(optional)</span></legend>
+                  <p class="pl-hint" id="plPhoneHint">Totally optional. If you add it, only your group sees it, so you can reach each other on the day.</p>
+                  <label class="sr-only" for="plPhone">Your phone number (optional)</label>
+                  <input type="tel" id="plPhone" maxlength="24" placeholder="+358 40 123 4567" autocomplete="tel" inputmode="tel">
+                  <p class="plan-err" id="plPhoneErr" role="alert" hidden></p>
+                </fieldset>
               </div>
-              <label class="am-option plan-any" id="plAnyBox"><input type="checkbox" id="plAny"><span>Any place works for me</span></label>
-              <p class="plan-err" id="plPlaceErr" role="alert" hidden></p>
-            </fieldset>
 
-            <!-- Anna, 30 Nov 2026: "add an option to add+share phone number in the planner (absolutely optional)" -->
-            <fieldset class="am-q" id="plPhoneQ">
-              <legend>Your phone number <span class="am-q__opt">(optional)</span></legend>
-              <p class="form__hint" id="plPhoneHint">Totally optional. If you add it, only your group sees it, so you can reach each other on the day.</p>
-              <label class="sr-only" for="plPhone">Your phone number (optional)</label>
-              <input type="tel" id="plPhone" maxlength="24" placeholder="+358 40 123 4567" autocomplete="tel" inputmode="tel">
-              <p class="plan-err" id="plPhoneErr" role="alert" hidden></p>
-            </fieldset>
+              <p class="plan-agreed"><button class="plan-link" type="button" id="plAgreed">We've already agreed outside the planner</button></p>
+            </div>
 
-            <div class="plan-bar">
-              <p class="plan-count" id="plCount" aria-live="polite"></p>
-              <button class="btn btn--primary" type="submit" id="plSave" disabled>Save my answers</button>
+            <div class="plan-bar pl-bar">
+              <div class="pl-wrap pl-bar__in">
+                <p class="plan-count" id="plCount" aria-live="polite"></p>
+                <button class="btn btn--primary" type="submit" id="plSave" disabled>Save my answers</button>
+              </div>
             </div>
           </form>
-
-          <p class="plan-agreed"><button class="plan-link" type="button" id="plAgreed">We've already agreed outside the planner</button></p>
         </div>
 
+        <!-- the short states, in the middle of the yellow screen -->
+        <div class="pl-msg">
         <!-- 1b. from the "We've already agreed outside the planner" button in the reminder email (Anna, 3 Nov 2026). One more
              tap on purpose: a mail scanner that opens the link must not close the planner for the whole group. -->
         <div class="fb__state fb__state--center" id="plAgree" hidden>
@@ -136,8 +160,7 @@
         </div>
 
         <noscript><p class="fb__lead">This page needs JavaScript. If it does not open, please reply to my email instead. Anna</p></noscript>
-      </div>
-    </div>
+        </div>
   </section>
 </main>
 
@@ -147,8 +170,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=2.74"></script>
-<script src="../assets/js/plan.js?v=2.74"></script>
-<script src="../assets/js/next.js?v=2.74"></script>
+<script src="../assets/js/config.js?v=2.75"></script>
+<script src="../assets/js/plan.js?v=2.75"></script>
+<script src="../assets/js/next.js?v=2.75"></script>
 </body>
 </html>
