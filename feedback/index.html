@@ -9,7 +9,7 @@
        ("Sorry, unable to open the file at this time") to anyone signed into more than one Google account.
        On purpose this page has NO Google Analytics, NO Ahrefs and NO Buy Me a Coffee button: the address carries
        a personal link code, and that code should not travel to any other service. Not in the sitemap, not indexed. -->
-  <meta name="am-version" content="2.80">
+  <meta name="am-version" content="2.81">
   <title>How did it go? | Awesome Meets</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2.80">
-  <link rel="stylesheet" href="../assets/css/next.css?v=2.80">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.81">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.81">
 </head>
 <body class="fb-page nx nx-page nx-feedback">
 
@@ -121,6 +121,20 @@
               </div>
             </fieldset>
 
+            <!-- December only (Anna, 30 Nov 2026: "in the feedback form again ask them if they want to participate in january and/or
+                 keep them in all future rounds"). January = a January yes; every round = "Keep me in" on their December sign-up row.
+                 Someone who already said "keep me in" sees a line instead. Shown after "It didn't happen" too. -->
+            <fieldset class="am-q" id="fbNextQ" hidden>
+              <legend>Would you like to join again?</legend>
+              <p class="form__hint">I'll match you using the answers you gave for&nbsp;December.</p>
+              <div class="am-list">
+                <label class="am-option"><input type="radio" name="next" value="January"><span>Yes, count me in for January</span></label>
+                <label class="am-option"><input type="radio" name="next" value="All rounds"><span>Yes, keep me in for every round from now&nbsp;on</span></label>
+                <label class="am-option"><input type="radio" name="next" value="Not now"><span>Not for now</span></label>
+              </div>
+            </fieldset>
+            <p class="form__hint fb-next-in" id="fbNextIn" hidden>You're already in for every round, since you said "keep me in" when you signed up&nbsp;🧡</p>
+
             <div class="am-q">
               <label class="am-q__label" for="fbNote">Anything for Anna's eyes only?</label>
               <p class="form__hint">Only Anna reads this: never shared with your match, never published. About your match, the format, anything.</p>
@@ -137,7 +151,7 @@
           <h1 id="fbDoneTitle">Thank you!</h1>
           <p class="fb__lead" id="fbDoneLead" aria-live="polite">Saving your answers…</p>
           <button class="btn btn--outline" type="button" id="fbResend" hidden>Try again</button>
-          <p class="fb__sign">See you out there ✨<br>Anna<br>Awesome Meets</p>
+          <p class="fb__sign">All the best ✨<br>Anna<br>Awesome Meets</p>
         </div>
 
         <!-- 3. the link is wrong -->
@@ -159,8 +173,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=2.80"></script>
-<script src="../assets/js/feedback.js?v=2.80"></script>
-<script src="../assets/js/next.js?v=2.80"></script>
+<script src="../assets/js/config.js?v=2.81"></script>
+<script src="../assets/js/feedback.js?v=2.81"></script>
+<script src="../assets/js/next.js?v=2.81"></script>
 </body>
 </html>

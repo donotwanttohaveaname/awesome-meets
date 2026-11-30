@@ -9,7 +9,7 @@
        earliest shared time and a place and emails the group. Same rules as feedback/: lives here and not on the Google
        script's own address (Drive error for anyone signed into several Google accounts), and on purpose NO Google
        Analytics, NO Ahrefs and NO Buy Me a Coffee: the address carries a personal link code. Not in the sitemap, not indexed. -->
-  <meta name="am-version" content="2.80">
+  <meta name="am-version" content="2.81">
   <title>Plan your meetup | Awesome Meets</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2.80">
-  <link rel="stylesheet" href="../assets/css/next.css?v=2.80">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.81">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.81">
 </head>
 <body class="fb-page plan-page nx nx-page nx-plan">
 
@@ -54,11 +54,12 @@
             <div class="pl-wrap">
               <p class="plan-test" id="plTest" hidden>Test planner: nothing here counts for your real meetup.</p>
               <h1 id="plTitle">Let's find a time</h1>
-              <p class="pl-lead" id="plLead">Loading your group… It's a bit slow, sometimes up to half a minute, so please be patient&nbsp;:)</p>
+              <p class="pl-lead" id="plLead">Loading your group…</p>
               <!-- while the group loads, the planner below is locked (Anna, 30 Nov 2026: "make all other actions unaccessible
                    while one is waiting") -->
               <div class="pl-loading" id="plLoading" aria-hidden="true"><i></i><i></i><i></i></div>
-              <p class="pl-loading__sign" id="plLoadingSign">Anna</p>
+              <!-- Anna, 30 Nov 2026: "Loading your group… / ● ● ● / It's a bit slow, sometimes up to half a minute, so please be patient :) Anna" -->
+              <p class="pl-loading__note" id="plLoadingNote"><span id="plLoadingText">It's a bit slow, sometimes up to half a minute, so please be patient&nbsp;:)</span><br><b>Anna</b></p>
               <p class="pl-reload" id="plReloadWrap" hidden><button class="btn btn--primary" type="button" id="plReload">Try again</button></p>
               <div class="plan-note" id="plNote" hidden></div>
               <!-- the times everyone who has answered can make, as calendar tiles: one tap says "this works for me" -->
@@ -137,7 +138,7 @@
             <button class="btn btn--primary" type="button" id="plAgreeYes">Yes, we've agreed</button>
             <button class="btn btn--outline" type="button" id="plAgreeNo">No, take me to the planner</button>
           </div>
-          <p class="fb__sign">See you out there ✨<br>Anna<br>Awesome Meets</p>
+          <p class="fb__sign">Have a lovely meetup ✨<br>Anna<br>Awesome Meets</p>
         </div>
 
         <!-- 2. after saving, or when the time is already set: the line under the heading follows the saving -->
@@ -166,7 +167,7 @@
             <button class="btn btn--outline btn--sm" type="submit" id="plRateSend" disabled>Send</button>
           </form>
           <p class="plan-rate__done" id="plRateDone" hidden>Thank you for the feedback 🧡</p>
-          <p class="fb__sign">See you out there ✨<br>Anna<br>Awesome Meets</p>
+          <p class="fb__sign">Have a lovely meetup ✨<br>Anna<br>Awesome Meets</p>
         </div>
 
         <!-- 3. the link is wrong -->
@@ -187,8 +188,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=2.80"></script>
-<script src="../assets/js/plan.js?v=2.80"></script>
-<script src="../assets/js/next.js?v=2.80"></script>
+<script src="../assets/js/config.js?v=2.81"></script>
+<script src="../assets/js/plan.js?v=2.81"></script>
+<script src="../assets/js/next.js?v=2.81"></script>
 </body>
 </html>

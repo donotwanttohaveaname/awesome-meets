@@ -513,21 +513,23 @@
   // ---- while the group loads, nothing on the page can be used (Anna, 30 Nov 2026: "loading my group takes crazy long time
   // and it's very very important to load it. could you make all other actions unucessible while one is waiting?")
   // Anna, 30 Nov 2026: "do mention that loading time is slow and sign it off as Anna. Please be patient:)"
-  var LOADING = 'Loading your group… It\'s a bit slow, sometimes up to half a minute, so please be patient\u00a0:)';
+  var LOADING = 'Loading your group…', LOADING_NOTE = 'It\'s a bit slow, sometimes up to half a minute, so please be patient\u00a0:)';
   var slowTimer = null;
   function setLoading(on) {
     $('plForm').classList.toggle('is-loading', on);
     $('plFormEl').inert = on;
     $('plLoading').hidden = !on;
-    $('plLoadingSign').hidden = !on;
+    $('plLoadingNote').hidden = !on;
+    $('plLoadingText').textContent = LOADING_NOTE;
     clearTimeout(slowTimer);
     if (on) slowTimer = setTimeout(function () {
-      if ($('plForm').classList.contains('is-loading') && $('plReloadWrap').hidden) $('plLead').textContent = 'Still loading… Thank you for being patient\u00a0:) Please keep this page\u00a0open.';
+      if ($('plForm').classList.contains('is-loading') && $('plReloadWrap').hidden) $('plLoadingText').textContent = 'Still loading… Thank you for being patient\u00a0:) Please keep this page\u00a0open.';
     }, 12000);
   }
   function loadFailed() {
     clearTimeout(slowTimer);
     $('plLoading').hidden = true;
+    $('plLoadingNote').hidden = true;
     $('plLead').textContent = 'Your group didn\'t load. Please try again, or reply to my email.';
     $('plReloadWrap').hidden = false;
   }
