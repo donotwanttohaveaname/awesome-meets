@@ -21,7 +21,7 @@
  *   (months count from 0: 9 = October, 10 = November)
  */
 window.AM = {
-  version: 'v2.83 · 30 Nov 2026',
+  version: 'v2.84 · 30 Nov 2026',
 
   // Same Apps Script web app as the sign-up page on awesomemarketers.fi. Saves to the private Sheet.
   endpoint: 'https://script.google.com/macros/s/AKfycbxtaKFKri4vSEVKIYB3x26mPwqlUhfttJb2140a12CwglzSUaJkGkIJ9X_Kt9nRFGAW/exec',
@@ -76,7 +76,8 @@ window.AM = {
     matchedByLong: 'Monday 11 January',
     meetWindow: 'January',
     weeks: [],
-    extraActivities: ['Museum visit']            // Anna: "the new form should have a new activity as an option - museum visit"
+    extraActivities: ['Museum visit'],           // Anna: "the new form should have a new activity as an option - museum visit"
+    notAlone: ['Museum visit']                   // Anna, 30 Nov 2026: "museum visit in january should never be picked up alone, there has to be another option chosen too"
   },
 
   // Recorded with every sign-up. Bump it whenever the data note on the form changes.

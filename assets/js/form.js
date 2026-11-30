@@ -87,6 +87,19 @@
   function value(id) { return (document.getElementById(id).value || '').trim(); }
   function q(name) { return form.querySelector('[data-q="' + name + '"]'); }
   function setError(name, bad) { var n = q(name); if (n) n.classList.toggle('has-error', bad); return bad; }
+  // An activity that can't be someone's only pick (Anna, 30 Nov 2026: "museum visit in january should never be picked up
+  // alone, there has to be another option chosen too"): the hint says so up front, and the error says what to do.
+  var NOT_ALONE = (AM.round && AM.round.notAlone) || [];
+  function activitiesBad() {
+    var a = checked('activities'), err = q('activities') && q('activities').querySelector('.am-error');
+    var alone = a.length > 0 && a.every(function (x) { return NOT_ALONE.indexOf(x) > -1; });
+    if (err) err.textContent = alone ? 'Please pick one more: a ' + a[0].toLowerCase() + ' can\'t be your only\u00a0choice.' : 'Pick at least\u00a0one.';
+    return !a.length || alone;
+  }
+  if (NOT_ALONE.length && q('activities')) {
+    var actHint = q('activities').querySelector('.form__hint');
+    if (actHint) actHint.textContent = 'Pick everything that sounds good. A ' + NOT_ALONE[0].toLowerCase() + ' goes with at least one other\u00a0option.';
+  }
 
   // TEST RUN (Anna, 27 Nov 2026: "these are obligatory but can you make it so if i type "1" in each of these, it would take
   // me to the next screen (and the answer won't be recorded)?"). With 1 as the name, the email and the LinkedIn profile,
@@ -122,7 +135,7 @@
     if (t.name === 'city') { syncCity(); setError('city', false); }
     if (t.name === 'industry') syncIndustry();
     if (t.name && t.type === 'radio') setError(t.name, false);
-    if (t.name === 'activities') setError('activities', !checked('activities').length);
+    if (t.name === 'activities') setError('activities', activitiesBad());
     if (t.name === 'areas') setError('areas', !checked('areas').length);
     if (t.name === 'meetingCriteria' && t.checked) {
       var boxes = [].slice.call(form.querySelectorAll('input[name="meetingCriteria"]'));
@@ -182,7 +195,7 @@
       bad = setError('travelHelsinki', needsHelsinki() && !checked('travelHelsinki').length) || bad;
       bad = setError('travelTampere', needsTampere() && !checked('travelTampere').length) || bad;
       bad = setError('format', !checked('format').length) || bad;
-      bad = setError('activities', !checked('activities').length) || bad;
+      bad = setError('activities', activitiesBad()) || bad;
       return !bad;
     },
     4: function () {
