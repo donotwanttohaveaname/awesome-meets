@@ -1142,6 +1142,7 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
 .nx-plan .pl-msg .fb__lead { max-width: 40ch; margin: clamp(12px, 2vh, 20px) auto 0; text-wrap: balance; }
 .nx-plan .pl-msg .plan-set { width: min(100%, 460px); margin: 26px auto 0; background: #FFFFFF; }
 .nx-plan .pl-msg .plan-rate { width: min(100%, 460px); margin: 26px auto 0; background: #FFFFFF; }
+.nx-plan .plan-rate__note { margin: 6px 0 10px; font-size: .95rem; line-height: 1.45; color: var(--gray-700); text-align: left; text-wrap: pretty; }
 .nx-plan .pl-msg .plan-done-btns { justify-content: center; }
 .nx-plan .pl-msg .fb__sign { margin-top: 26px; }
 .nx-plan .pl-msg .plan-wait { margin-inline: auto; }
