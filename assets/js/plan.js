@@ -51,8 +51,9 @@
     if (text !== undefined) e.textContent = text;
     return e;
   }
-  // Kamppi, 5th floor is "Default", not Anna's suggestion (Anna, 2 Nov 2026). 'Anna' is what the backend sent before that.
-  function isDefault(by) { return by === 'default' || by === 'Anna'; }
+  // A standard place comes with by = 'default'. (It once came as 'Anna'; that rule is gone: a person called Anna suggested
+  // "My kitchen table" and the page called it a standard place. Anna, 30 Nov 2026.)
+  function isDefault(by) { return by === 'default'; }
   function and(list, word) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' ' + (word || 'and') + ' ' + list[list.length - 1]; }
 
   // ---- days: weekdays from tomorrow (Helsinki) to the end of November
@@ -509,9 +510,35 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(res.lastDay || '') && res.lastDay !== LAST_DAY) { LAST_DAY = res.lastDay; buildDays(); drawDays(); }
     return true;
   }
+  // ---- while the group loads, nothing on the page can be used (Anna, 30 Nov 2026: "loading my group takes crazy long time
+  // and it's very very important to load it. could you make all other actions unucessible while one is waiting?")
+  var slowTimer = null;
+  function setLoading(on) {
+    $('plForm').classList.toggle('is-loading', on);
+    $('plFormEl').inert = on;
+    $('plLoading').hidden = !on;
+    clearTimeout(slowTimer);
+    if (on) slowTimer = setTimeout(function () {
+      if ($('plForm').classList.contains('is-loading') && $('plReloadWrap').hidden) $('plLead').textContent = 'Still loading your group… It can take up to half a minute. Please keep this page open.';
+    }, 8000);
+  }
+  function loadFailed() {
+    clearTimeout(slowTimer);
+    $('plLoading').hidden = true;
+    $('plLead').textContent = 'Your group didn\'t load. Please try again, or reply to my email.';
+    $('plReloadWrap').hidden = false;
+  }
+  $('plReload').addEventListener('click', function () {
+    $('plReloadWrap').hidden = true;
+    $('plLead').textContent = 'Loading your group…';
+    setLoading(true);
+    load(true);
+  });
+
   function load(first) {
     return call({ token: token, step: 'load' }).then(function (res) {
-      if (!take(res)) return;
+      if (!take(res)) { if (first && !linkBad) loadFailed(); return; }
+      if (first) setLoading(false);
       var closed = st.status.state === 'set' || st.status.state === 'agreed';
       if (first) {
         if (closed && !$('plAgree').hidden) { show('plDone'); outcome(); return; }   // already set or agreed: nothing to confirm
@@ -527,7 +554,7 @@
         if (!dirty) fillMine();
       } else if (!$('plDone').hidden && !saving) outcome();
     }).catch(function () {
-      if (first) $('plLead').textContent = 'Your group is taking a moment to load. You can already pick your times.';
+      if (first) loadFailed();
     });
   }
   var polls = 0;
@@ -703,5 +730,6 @@
   if (!preview && (!token || !AM.endpoint)) return badLink();
   show(wantAgreed ? 'plAgree' : 'plForm');
   drawDays();
+  setLoading(true);
   load(true);
 })();
