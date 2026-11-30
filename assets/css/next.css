@@ -356,7 +356,7 @@ html.nx-past .nx-about .nx-header .logo__word span { color: var(--pink-deep); }
 .nx .am-step__title { font-size: clamp(1.45rem, min(2.4vw, 4.4vh), 2rem); font-weight: 700; letter-spacing: -.035em; }
 .nx .am-step__intro { color: var(--gray-600); }
 .nx .form__hint { color: var(--gray-600); }
-.nx .am-q input[type="text"], .nx .am-q input[type="email"], .nx .am-q input[type="url"], .nx .am-q textarea { border: 1.5px solid var(--gray-300); border-radius: 14px; caret-color: var(--pink-deep); }
+.nx .am-q input[type="text"], .nx .am-q input[type="email"], .nx .am-q input[type="url"], .nx .am-q input[type="tel"], .nx .am-q textarea { border: 1.5px solid var(--gray-300); border-radius: 14px; caret-color: var(--pink-deep); }
 .nx .am-q input:focus, .nx .am-q textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(23, 23, 23, .12); }
 /* an answer you picked looks like the bar you pressed on the homepage: dark, white text */
 .nx .am-option { border: 1.5px solid var(--gray-300); border-radius: 16px; }

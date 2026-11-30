@@ -27,7 +27,11 @@
   // Same as PLAN_TIMES, PLAN_MIN_DAYS, PLAN_MIN_SLOTS and PLAN_LAST_DAY in the backend (section 10d).
   var TIMES = ['11AM', '12PM', '1PM', '3PM', '4PM', '5PM', '6PM'];
   var LUNCH = 3;   // the first three are lunchtimes: drawn as their own little row on a phone
-  var MIN_DAYS = 4, MIN_SLOTS = 6, LAST_DAY = '2026-11-30';
+  var MIN_DAYS = 4, MIN_SLOTS = 6;
+  // The last day on offer. December's links (d1-…, d2-…) run to Friday 18 December (PLAN_DEC_LAST_DAY), November's
+  // ended on 30 November (PLAN_LAST_DAY). The backend sends the real one with every load; if it differs, the days are
+  // drawn again and the times already tapped stay tapped.
+  var LAST_DAY = /^d\d+-/.test(token) ? '2026-12-18' : '2026-11-30';
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -56,7 +60,11 @@
   function dayOf(ymd) { return new Date(ymd + 'T12:00:00Z'); }
   function dayLabel(ymd) { var d = dayOf(ymd); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3); }
   var DAYS = [];
-  for (var d = addDays(today(), 1); d <= LAST_DAY; d = addDays(d, 1)) { var w = dayOf(d).getUTCDay(); if (w > 0 && w < 6) DAYS.push(d); }
+  function buildDays() {
+    DAYS = [];
+    for (var d = addDays(today(), 1); d <= LAST_DAY; d = addDays(d, 1)) { var w = dayOf(d).getUTCDay(); if (w > 0 && w < 6) DAYS.push(d); }
+  }
+  buildDays();
 
   // ---- talking to the backend (three tries: Google sometimes answers with an error page for a few minutes)
   function call(payload) {
@@ -171,6 +179,11 @@
         a.href = p.linkedin; a.target = '_blank'; a.rel = 'noopener noreferrer';
         card.appendChild(a);
       }
+      if (p.phone) {   // only when they chose to share it (Anna, 30 Nov 2026)
+        var tel = el('a', 'plan-person__tel', p.phone);
+        tel.href = 'tel:' + p.phone.replace(/[^0-9+]/g, '');
+        card.appendChild(tel);
+      }
       box.appendChild(card);
     });
     var meta = $('plMeta');
@@ -231,7 +244,9 @@
       $('plPlace1').value = st.mine.places[0] || '';
       $('plPlace2').value = st.mine.places[1] || '';
       $('plAny').checked = !!st.mine.any;
+      $('plPhone').value = st.mine.phone || '';
     }
+    $('plPhoneHint').textContent = 'Totally optional. If you add it, only ' + and(others().map(function (p) { return p.first; })) + ' ' + (others().length > 1 ? 'see' : 'sees') + ' it, so you can reach each other on the day.';
     var o = others(), hint = $('plWhereHint'), area = st.areas ? ' You ' + (st.size === 3 ? 'all' : 'both') + ' picked ' + st.areas + '.' : '';
     $('plAnyBox').hidden = !!st.needPlace;
     if (st.needPlace) {
@@ -251,6 +266,16 @@
   $('plAny').addEventListener('change', function () { dirty = true; if (this.checked) { $('plPlace1').value = ''; $('plPlace2').value = ''; } anyState(); $('plPlaceErr').hidden = true; });
   $('plOffer').addEventListener('change', function () { dirty = true; $('plPlaceErr').hidden = true; });
   ['plPlace1', 'plPlace2'].forEach(function (id) { $(id).addEventListener('input', function () { dirty = true; $('plPlaceErr').hidden = true; }); });
+  $('plPhone').addEventListener('input', function () { dirty = true; $('plPhoneErr').hidden = true; $('plPhoneQ').classList.remove('has-error'); });
+  // Same check as the backend (planClean_): optional; digits, spaces, +, brackets and dashes; 6 to 15 digits.
+  function phoneOk(v) { var d = v.replace(/\D/g, '').length; return !v || (v.length <= 24 && /^\+?[0-9 ()\-]+$/.test(v) && d >= 6 && d <= 15); }
+  function phoneError() {
+    var e = $('plPhoneErr');
+    e.textContent = 'That number doesn\'t look quite right. Mind checking it? Or leave it empty: it\'s optional.';
+    e.hidden = false;
+    $('plPhoneQ').classList.add('has-error');
+    $('plPhoneQ').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   function placeError(text) {
     var e = $('plPlaceErr');
     e.textContent = text;
@@ -326,6 +351,7 @@
     if (res && res.error === 'bad_link') { badLink(); return false; }
     if (!res || !res.people) return false;
     st = res;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(res.lastDay || '') && res.lastDay !== LAST_DAY) { LAST_DAY = res.lastDay; buildDays(); drawDays(); }
     return true;
   }
   function load(first) {
@@ -373,6 +399,7 @@
       if (res && res.error === 'need_place') { toForm(); restore(); return placeError(and(others().map(function (p) { return p.first; })) + ' picked "Any place", so please suggest one.'); }
       if (res && res.error === 'already_set') return outcome();
       if (res && res.error === 'place') { toForm(); restore(); return placeError('Suggest a place, tap one, or tick "Any place works for me".'); }
+      if (res && res.error === 'phone') { toForm(); restore(); return phoneError(); }
       if (res && res.error === 'times') { toForm(); restore(); $('plCount').textContent = 'Some of those days have passed: please pick at least 4 days and 6 times again.'; return; }
       throw new Error((res && res.error) || 'server');
     }).catch(function () {
@@ -389,6 +416,7 @@
     Array.prototype.forEach.call($('plDays').querySelectorAll('input'), function (i) { i.checked = !!picked[i.value]; });
     $('plPlace1').value = payload.places[0] || ''; $('plPlace2').value = payload.places[1] || '';
     $('plAny').checked = payload.any && !st.needPlace;
+    $('plPhone').value = payload.phone || '';
     Array.prototype.forEach.call($('plOffer').querySelectorAll('input'), function (i) { i.checked = payload.works.indexOf(i.value) > -1; });
     anyState(); count();
   }
@@ -402,7 +430,9 @@
     if (!any && !places.length && !works.length) {
       return placeError(st && st.needPlace ? 'Please suggest a place: the others are happy with any.' : 'Suggest a place, tap one, or tick "Any place works for me".');
     }
-    payload = { token: token, step: 'save', times: mySlots(), places: any ? [] : places, works: works, any: any };
+    var phone = $('plPhone').value.replace(/\s+/g, ' ').trim();
+    if (!phoneOk(phone)) return phoneError();
+    payload = { token: token, step: 'save', times: mySlots(), places: any ? [] : places, works: works, any: any, phone: phone };
     show('plDone');
     save();
   });
@@ -470,10 +500,10 @@
         var s = {
           ok: true, test: false, size: trio ? 3 : 2, me: { first: 'Olivia', idx: 0 },
           people: [{ first: 'Olivia', name: 'Olivia Bennett', me: true, answered: false, times: [], any: false },
-            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', answered: true, times: [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
+            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', phone: '+358 40 123 4567', answered: true, times: [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
             .concat(trio ? [{ first: 'Isla', name: 'Isla Morgan', work: 'Content Marketing Manager at Example Oy', linkedin: 'https://www.linkedin.com/', answered: preview !== 'trio', times: preview === 'trio' ? [] : [d1 + ' 5PM', d3 + ' 5PM', d4 + ' 5PM', d4 + ' 6PM', d5 + ' 12PM', d5 + ' 1PM'], any: preview === 'need' }] : []),
           mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre',
-          offer: preview === 'need' ? [] : [{ name: 'Kamppi, 5th floor', by: 'default' }].concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
+          offer: preview === 'need' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor (next to Jungle Juice Bar)', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
           defaultPlace: preview === 'need' ? '' : 'Kamppi, 5th floor', needPlace: preview === 'need',
           status: { state: 'open', waiting: trio && preview === 'trio' ? ['Isla'] : [], near: [] }
         };
@@ -483,7 +513,7 @@
         if (p.step === 'save') {
           fakeSaved = p;
           s.saved = true;
-          s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true };
+          s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true, phone: p.phone || '' };
           s.people[0].answered = true; s.people[0].times = p.times;
           if (preview === 'pair') s.status = { state: 'set', when: 'Thursday 12 November at 5PM', place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'George' : (p.places[0] ? 'Olivia' : 'default') };
         } else if (fakeSaved) s.mine = { times: fakeSaved.times, places: fakeSaved.places, works: fakeSaved.works, any: fakeSaved.any, answered: true };
