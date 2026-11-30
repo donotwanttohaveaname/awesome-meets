@@ -371,6 +371,14 @@
       hint.textContent = (st.offer.length ? 'Tap a place that works for you, suggest one or two of your own, or tick "Any place works for me".' : 'Suggest one or two places, or tick "Any place works for me".') + area;
     }
     anyState();
+    drawJan(keep);
+  }
+  // "Count me in for the January round too" (Anna, 30 Nov 2026): December only ('jan' comes with December groups)
+  function drawJan(keep) {
+    var j = st.jan, has = typeof j === 'string';
+    $('plJanBox').hidden = !has || j === 'keep';
+    $('plJanIn').hidden = j !== 'keep';
+    if (has && !keep) $('plJan').checked = j === 'yes';
   }
   function anyState() {
     var any = $('plAny').checked;
@@ -382,6 +390,7 @@
   $('plOffer').addEventListener('change', function () { dirty = true; $('plPlaceErr').hidden = true; });
   ['plPlace1', 'plPlace2'].forEach(function (id) { $(id).addEventListener('input', function () { dirty = true; $('plPlaceErr').hidden = true; }); });
   $('plPhone').addEventListener('input', function () { dirty = true; $('plPhoneErr').hidden = true; $('plPhoneQ').classList.remove('has-error'); });
+  $('plJan').addEventListener('change', function () { dirty = true; });
   // Same check as the backend (planClean_): optional; digits, spaces, +, brackets and dashes; 6 to 15 digits.
   function phoneOk(v) { var d = v.replace(/\D/g, '').length; return !v || (v.length <= 24 && /^\+?[0-9 ()\-]+$/.test(v) && d >= 6 && d <= 15); }
   function phoneError() {
@@ -425,13 +434,14 @@
   // ---- 3. after saving, or when it's already set
   function outcome() {
     var s = st.status, set = $('plSet'), lead = $('plDoneLead');
+    var janLine = payload && payload.january === true && st.jan === 'yes' ? ' You\'re in for January too.' : '';
     $('plRate').hidden = rated || !!st.rated || !(st.mine && st.mine.answered);
     set.hidden = true; set.textContent = '';
     $('plChange').hidden = true; $('plReopen').hidden = true; $('plResend').hidden = true;
     var trio = st.size === 3;
     if (s.state === 'set') {
       $('plDoneTitle').textContent = s.two ? 'It\'s set 🧡' : 'You all decided on a time to meet 🧡';
-      lead.textContent = 'I\'ve emailed ' + (trio ? 'all of you' : 'you both') + ' the details.';
+      lead.textContent = 'I\'ve emailed ' + (trio ? 'all of you' : 'you both') + ' the details.' + janLine;
       set.appendChild(el('p', '', '🗓️ ')).appendChild(el('strong', '', s.when));
       var place = el('p', '', '📍 ');
       if (s.place) {
@@ -461,7 +471,7 @@
       $('plChange').hidden = false;
     } else {
       $('plDoneTitle').textContent = 'Your answers are in 🧡';
-      lead.textContent = (s.waiting && s.waiting.length ? 'Waiting for ' + and(s.waiting) + '. ' : '') + 'As soon as everyone has answered, I\'ll email ' + (trio ? 'you all' : 'you both') + ' the time and the place.';
+      lead.textContent = (s.waiting && s.waiting.length ? 'Waiting for ' + and(s.waiting) + '. ' : '') + 'As soon as everyone has answered, I\'ll email ' + (trio ? 'you all' : 'you both') + ' the time and the place.' + janLine;
       $('plChange').textContent = 'Change my answers';
       $('plChange').hidden = false;
     }
@@ -547,6 +557,7 @@
     $('plPlace1').value = payload.places[0] || ''; $('plPlace2').value = payload.places[1] || '';
     $('plAny').checked = payload.any && !st.needPlace;
     $('plPhone').value = payload.phone || '';
+    if (typeof payload.january === 'boolean') $('plJan').checked = payload.january;
     Array.prototype.forEach.call($('plOffer').querySelectorAll('input'), function (i) { i.checked = payload.works.indexOf(i.value) > -1; });
     anyState(); count();
   }
@@ -563,6 +574,7 @@
     var phone = $('plPhone').value.replace(/\s+/g, ' ').trim();
     if (!phoneOk(phone)) return phoneError();
     payload = { token: token, step: 'save', times: mySlots(), places: any ? [] : places, works: works, any: any, phone: phone };
+    if (!$('plJanBox').hidden) payload.january = $('plJan').checked;
     show('plDone');
     save();
   });
@@ -633,7 +645,7 @@
           people: [{ first: 'Olivia', name: 'Olivia Bennett', me: true, answered: false, times: [], any: false },
             { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', email: 'george@example.com', phone: '+358 40 123 4567', answered: preview !== 'first', times: preview === 'first' ? [] : [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
             .concat(trio ? [{ first: 'Isla', name: 'Isla Morgan', work: 'Content Marketing Manager at Example Oy', linkedin: 'https://www.linkedin.com/', email: 'isla@example.com', answered: isla, times: !isla ? [] : [d1 + ' 5PM', d3 + ' 5PM', d4 + ' 5PM', d4 + ' 6PM', d5 + ' 12PM', d5 + ' 1PM'], any: preview === 'need' }] : []),
-          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre', deadline: /^d/.test(token) ? 'Monday 7 December' : '',
+          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre', deadline: /^d/.test(token) ? 'Monday 7 December' : '', jan: /^d/.test(token) ? (preview === 'keep' ? 'keep' : '') : undefined,
           offer: preview === 'need' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor, next to Jungle Juice Bar', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
           defaultPlace: preview === 'need' ? '' : 'Kamppi, 5th floor', needPlace: preview === 'need',
           status: { state: 'open', waiting: trio && !isla ? ['Isla'] : [], near: [] }
@@ -649,6 +661,7 @@
         if (preview === 'none') s.status = { state: 'none', waiting: [], near: [{ when: dayLabel(d1) + ', 5PM', who: ['George', 'Isla'] }] };
         if (p.step === 'save') {
           fakeSaved = p;
+          if (p.january === true && s.jan === '') s.jan = 'yes';
           s.saved = true;
           s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true, phone: p.phone || '' };
           s.people[0].answered = true; s.people[0].times = p.times;

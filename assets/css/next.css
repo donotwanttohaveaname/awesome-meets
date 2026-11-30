@@ -1116,6 +1116,12 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
 .nx-plan .plan-new input:focus, .nx-plan .pl-phone input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(23, 23, 23, .1); }
 .nx-plan .plan-new input::placeholder, .nx-plan .pl-phone input::placeholder { color: var(--gray-500); }
 .nx-plan .plan-err { margin-top: 12px; }
+/* the January tick box, just above Save (Anna, 30 Nov 2026) */
+.nx-plan .pl-jan { width: min(100%, 640px); margin: clamp(36px, 6vh, 56px) auto 0; }
+.nx-plan .pl-jan__opt { margin: 0; }
+.nx-plan .pl-jan__opt small { display: block; margin-top: 3px; font-size: .86rem; font-weight: 500; line-height: 1.4; color: var(--gray-600); }
+.nx-plan .pl-jan__opt:has(input:checked) small { color: rgba(255, 255, 255, .75); }
+.nx-plan .pl-jan__in { width: min(100%, 640px); margin: clamp(36px, 6vh, 56px) auto 0; font-size: 1rem; color: var(--ink); text-align: center; }
 .nx-plan .plan-agreed { margin-top: clamp(36px, 6vh, 56px); text-align: center; }
 .nx-plan .plan-link { color: var(--gray-700); }
 
