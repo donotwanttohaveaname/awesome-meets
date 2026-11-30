@@ -184,7 +184,7 @@
       var bits = [];
       if (needD) bits.push(needD + ' more day' + (needD === 1 ? '' : 's'));
       if (needS) bits.push(needS + ' more time' + (needS === 1 ? '' : 's'));
-      c.textContent = slots.length ? and(bits) + ' to go' : (lastOne() && bestSlots().length ? 'Tap a time above, or pick ' : 'Pick ') + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
+      c.textContent = slots.length ? and(bits) + ' to go' : (lastOne() && bestSlots().length && !noneOfThese ? 'Tap a time above, or pick ' : 'Pick ') + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
     }
     c.classList.toggle('is-ready', full || shared.length > 0);
     $('plSave').disabled = !(full || shared.length);
@@ -245,7 +245,8 @@
     });
     return out;
   }
-  var BEST_MAX = 3, bestDrawn = '';
+  // All of them, up to 12 (Anna, 30 Nov 2026: "if they are a couple, do all 6 times show for the second person?")
+  var BEST_MAX = 12, bestDrawn = '', noneOfThese = false;
   function drawHead() {
     var o = others(), a = answeredOthers(), best = bestSlots(), last = lastOne(), names = a.map(firstName);
     $('plTitle').textContent = best.length ? tie(and(names) + (a.length > 1 ? ' can both make ' : ' can make ') + (best.length > 1 ? 'these' : 'this') + '. Can you?') : 'Hi ' + st.me.first + '!';
@@ -302,12 +303,22 @@
     $('plBestMore').hidden = more < 1;
     if (more > 0) $('plBestMore').textContent = tie(more + (more === 1 ? ' more time suits ' : ' more times suit ') + (a.length > 1 ? 'both of them' : names[0]) + ': the orange squares in the calendar below.');
 
-    $('plWhenTitle').textContent = !best.length ? 'When are you free?' : last ? 'Or pick other times' : 'Add more times';
-    $('plWhenHint').textContent = (best.length && last ? 'If none of those suits you, pick' : 'Pick') + ' at least 4 different days and 6 times in total.' +
-      (a.length ? ' The darker the square, the more of your group is free then.' : ' The more you pick, the easier it is to find a time that suits everyone.');
+    $('plNoneWrap').hidden = !best.length;
+    $('plWhenTitle').textContent = !best.length ? 'When are you free?' : noneOfThese ? 'Pick the times that suit you' : last ? 'Or pick other times' : 'Add more times';
+    $('plWhenHint').textContent = (best.length && last && !noneOfThese ? 'If none of those suits you, pick' : 'Pick') + ' at least 4 different days and 6 times in total.' +
+      (best.length && noneOfThese ? ' When you save, I\'ll email ' + and(names) + ' your times.' :
+        a.length ? ' The darker the square, the more of your group is free then.' : ' The more you pick, the easier it is to find a time that suits everyone.');
     syncInputs();
     count();
   }
+
+  // "None of these work for me": straight to the calendar, which now says the others will get your times
+  $('plNone').addEventListener('click', function () {
+    noneOfThese = true;
+    drawHead();
+    count();
+    document.querySelector('.pl-when').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // the others' picks in the calendar: a light square where some of them are free, orange where all who answered are
   function drawDots() {
@@ -409,7 +420,12 @@
 
   // a line above the form when no time fits everyone yet, or when my times and the others' don't overlap so far
   function apostrophes(names) { return and(names.map(function (n) { return n + '\'s'; })); }
-  function clashWithMe() { return !!(st.status.clash && st.mine && st.mine.answered && st.status.state === 'open'); }
+  // a trio's first two don't overlap, or a December pair answered with nothing in common: "no match yet", with the other's
+  // times as tiles on top (a pair counts only in December, where the other one gets the "no match yet" email)
+  function clashWithMe() {
+    var s = st.status;
+    return !!(st.mine && st.mine.answered && ((s.clash && s.state === 'open') || (s.state === 'none' && st.size === 2 && typeof st.jan === 'string')));
+  }
   function drawNote() {
     var n = $('plNote'), s = st.status;
     if (clashWithMe()) {
