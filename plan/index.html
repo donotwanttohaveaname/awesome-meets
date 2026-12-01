@@ -9,7 +9,7 @@
        earliest shared time and a place and emails the group. Same rules as feedback/: lives here and not on the Google
        script's own address (Drive error for anyone signed into several Google accounts), and on purpose NO Google
        Analytics, NO Ahrefs and NO Buy Me a Coffee: the address carries a personal link code. Not in the sitemap, not indexed. -->
-  <meta name="am-version" content="2.84">
+  <meta name="am-version" content="2.85">
   <title>Plan your meetup | Awesome Meets</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=2.84">
-  <link rel="stylesheet" href="../assets/css/next.css?v=2.84">
+  <link rel="stylesheet" href="../assets/css/site.css?v=2.85">
+  <link rel="stylesheet" href="../assets/css/next.css?v=2.85">
 </head>
 <body class="fb-page plan-page nx nx-page nx-plan">
 
@@ -80,6 +80,10 @@
                 <p class="pl-hint" id="plWhenHint">Pick at least 4 different days and 6 times in total. The more you pick, the easier it is to find a time that suits everyone.</p>
                 <p class="plan-key" id="plKey" hidden></p>
                 <div class="pl-weeks" id="plDays"></div>
+                <!-- Anna, 1 Dec 2026: "add a button if they can't select 4 days like this is genuinely all days and max that i could
+                     say. make this button only for non-helsinki meetups". Shown only when the backend says few (a group outside the
+                     Helsinki region); ticked, Save unlocks from one time. -->
+                <label class="am-option plan-any pl-few" id="plFewBox" hidden><input type="checkbox" id="plFew"><span>These are all the times I can make<small>Can't make 4 days and 6 times? Tick this, and you can save just the ones you&nbsp;picked.</small></span></label>
                 <button class="plan-link pl-clear" type="button" id="plClear">Clear all times</button>
               </fieldset>
 
@@ -188,8 +192,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=2.84"></script>
-<script src="../assets/js/plan.js?v=2.84"></script>
-<script src="../assets/js/next.js?v=2.84"></script>
+<script src="../assets/js/config.js?v=2.85"></script>
+<script src="../assets/js/plan.js?v=2.85"></script>
+<script src="../assets/js/next.js?v=2.85"></script>
 </body>
 </html>

@@ -16,9 +16,10 @@
    saving. While the page is open it asks again every 30 seconds, so the others' picks show up without a reload.
 
    Check the look without sending anything, on this computer only:
-       http://localhost:<port>/plan/?preview=trio   (also: last, first, clash, pair, need, set, none, agreed, bad, slow, offline)
+       http://localhost:<port>/plan/?preview=trio   (also: last, first, far, clash, pair, need, set, none, agreed, bad, slow, offline)
    trio: George answered, Isla not; last: both answered, you're the last (one shared time is enough); first: nobody
-   answered; clash: you and George answered and don't overlap, Isla not yet (as if you came from the "no match" email). */
+   answered; far: nobody answered, a Tampere group, so the "These are all the times I can make" box shows; clash: you and
+   George answered and don't overlap, Isla not yet (as if you came from the "no match" email). */
 (function () {
   var AM = window.AM || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -174,18 +175,21 @@
     var o = others();
     return mySlots().filter(function (s) { return o.every(function (p) { return p.times.indexOf(s) > -1; }); });
   }
+  // Outside the Helsinki region, "These are all the times I can make" unlocks Save from one time (Anna, 1 Dec 2026; the
+  // backend's planFewOk_). The box only shows when the backend says so (st.few).
+  function fewOn() { return !!(st && st.few) && $('plFew').checked; }
   function count() {
     var slots = mySlots(), days = {};
     slots.forEach(function (s) { days[s.split(' ')[0]] = 1; });
     var nd = Object.keys(days).length, needD = Math.max(0, MIN_DAYS - nd), needS = Math.max(0, MIN_SLOTS - slots.length);
-    var full = !needD && !needS, shared = full ? [] : sharedPicks(), c = $('plCount');
-    if (full) c.textContent = slots.length + ' times on ' + nd + ' days';
+    var full = (!needD && !needS) || (fewOn() && slots.length > 0), shared = full ? [] : sharedPicks(), c = $('plCount');
+    if (full) c.textContent = slots.length + (slots.length === 1 ? ' time' : ' times') + ' on ' + nd + (nd === 1 ? ' day' : ' days') + (needD || needS ? ', all you can make' : '');
     else if (shared.length) c.textContent = shared.length === 1 ? dayLabel(shared[0].split(' ')[0]) + ' at ' + shared[0].split(' ')[1] + ' works for everyone' : shared.length + ' times work for everyone';
     else {
       var bits = [];
       if (needD) bits.push(needD + ' more day' + (needD === 1 ? '' : 's'));
       if (needS) bits.push(needS + ' more time' + (needS === 1 ? '' : 's'));
-      c.textContent = slots.length ? and(bits) + ' to go' : (lastOne() && bestSlots().length && !noneOfThese ? 'Tap a time above, or pick ' : 'Pick ') + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
+      c.textContent = slots.length ? and(bits) + ' to go' : fewOn() ? 'Pick the times you can make' : (lastOne() && bestSlots().length && !noneOfThese ? 'Tap a time above, or pick ' : 'Pick ') + MIN_DAYS + ' days and ' + MIN_SLOTS + ' times';
     }
     c.classList.toggle('is-ready', full || shared.length > 0);
     $('plSave').disabled = !(full || shared.length);
@@ -203,6 +207,7 @@
   function drawGroup() {
     var o = others();
     $('plTest').hidden = !st.test;
+    $('plFewBox').hidden = !st.few;
     var box = $('plPeople');
     box.textContent = '';
     o.forEach(function (p, i) {
@@ -306,9 +311,10 @@
 
     $('plNoneWrap').hidden = !best.length;
     $('plWhenTitle').textContent = !best.length ? 'When are you free?' : noneOfThese ? 'Pick the times that suit you' : last ? 'Or pick other times' : 'Add more times';
-    $('plWhenHint').textContent = (best.length && last && !noneOfThese ? 'If none of those suits you, pick' : 'Pick') + ' at least 4 different days and 6 times in total.' +
+    $('plWhenHint').textContent = tie((best.length && last && !noneOfThese ? 'If none of those suits you, pick' : 'Pick') + ' at least 4 different days and 6 times in total.' +
+      (st.few ? ' Can\'t make that many? Tick the box under the calendar.' : '') +
       (best.length && noneOfThese ? ' When you save, I\'ll email ' + and(names) + ' your times.' :
-        a.length ? ' The darker the square, the more of your group is free then.' : ' The more you pick, the easier it is to find a time that suits everyone.');
+        a.length ? ' The darker the square, the more of your group is free then.' : st.few ? '' : ' The more you pick, the easier it is to find a time that suits everyone.'));
     syncInputs();
     count();
   }
@@ -403,6 +409,7 @@
   ['plPlace1', 'plPlace2'].forEach(function (id) { $(id).addEventListener('input', function () { dirty = true; $('plPlaceErr').hidden = true; }); });
   $('plPhone').addEventListener('input', function () { dirty = true; $('plPhoneErr').hidden = true; $('plPhoneQ').classList.remove('has-error'); });
   $('plJan').addEventListener('change', function () { dirty = true; });
+  $('plFew').addEventListener('change', function () { dirty = true; count(); });
   // Same check as the backend (planClean_): optional; digits, spaces, +, brackets and dashes; 6 to 15 digits.
   function phoneOk(v) { var d = v.replace(/\D/g, '').length; return !v || (v.length <= 24 && /^\+?[0-9 ()\-]+$/.test(v) && d >= 6 && d <= 15); }
   function phoneError() {
@@ -444,6 +451,7 @@
   function fillMine() {
     picked = {};
     if (st.mine) st.mine.times.forEach(function (s) { picked[s] = true; });
+    $('plFew').checked = !!(st.mine && st.mine.few);
     syncInputs();
     count();
   }
@@ -606,6 +614,7 @@
     $('plAny').checked = payload.any && !st.needPlace;
     $('plPhone').value = payload.phone || '';
     if (typeof payload.january === 'boolean') $('plJan').checked = payload.january;
+    $('plFew').checked = payload.few === true;
     Array.prototype.forEach.call($('plOffer').querySelectorAll('input'), function (i) { i.checked = payload.works.indexOf(i.value) > -1; });
     anyState(); count();
   }
@@ -623,6 +632,7 @@
     if (!phoneOk(phone)) return phoneError();
     payload = { token: token, step: 'save', times: mySlots(), places: any ? [] : places, works: works, any: any, phone: phone };
     if (!$('plJanBox').hidden) payload.january = $('plJan').checked;
+    if (st && st.few) payload.few = $('plFew').checked;
     show('plDone');
     save();
   });
@@ -687,15 +697,15 @@
         if (preview === 'offline') return reject(new Error('offline'));
         if (preview === 'bad') return resolve({ ok: false, error: 'bad_link' });
         var trio = preview !== 'pair', d1 = DAYS[0], d2 = DAYS[1], d3 = DAYS[2], d4 = DAYS[3], d5 = DAYS[4], d6 = DAYS[5] || DAYS[4];
-        var isla = preview === 'trio' || preview === 'first' || preview === 'clash' ? false : true;
+        var isla = preview === 'trio' || preview === 'first' || preview === 'far' || preview === 'clash' ? false : true;
         var s = {
           ok: true, test: false, size: trio ? 3 : 2, me: { first: 'Olivia', idx: 0 },
           people: [{ first: 'Olivia', name: 'Olivia Bennett', me: true, answered: false, times: [], any: false },
-            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', email: 'george@example.com', phone: '+358 40 123 4567', answered: preview !== 'first', times: preview === 'first' ? [] : [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
+            { first: 'George', name: 'George Hartley', work: 'Growth Lead at Northwind', linkedin: 'https://www.linkedin.com/', email: 'george@example.com', phone: '+358 40 123 4567', answered: preview !== 'first' && preview !== 'far', times: preview === 'first' || preview === 'far' ? [] : [d1 + ' 5PM', d1 + ' 6PM', d2 + ' 12PM', d3 + ' 5PM', d4 + ' 4PM', d4 + ' 5PM', d5 + ' 11AM'], any: preview === 'need' }]
             .concat(trio ? [{ first: 'Isla', name: 'Isla Morgan', work: 'Content Marketing Manager at Example Oy', linkedin: 'https://www.linkedin.com/', email: 'isla@example.com', answered: isla, times: !isla ? [] : [d1 + ' 5PM', d3 + ' 5PM', d4 + ' 5PM', d4 + ' 6PM', d5 + ' 12PM', d5 + ' 1PM'], any: preview === 'need' }] : []),
-          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : 'Helsinki centre', deadline: /^d/.test(token) ? 'Monday 7 December' : '', jan: /^d/.test(token) ? (preview === 'keep' ? 'keep' : '') : undefined,
-          offer: preview === 'need' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor, next to Jungle Juice Bar', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
-          defaultPlace: preview === 'need' ? '' : 'Kamppi, 5th floor', needPlace: preview === 'need',
+          mine: null, activity: 'an after-work coffee', areas: preview === 'need' ? 'Espoo Keilaniemi' : preview === 'far' ? 'Tampere' : 'Helsinki centre', few: preview === 'far', deadline: /^d/.test(token) ? 'Monday 7 December' : '', jan: /^d/.test(token) ? (preview === 'keep' ? 'keep' : '') : undefined,
+          offer: preview === 'need' || preview === 'far' ? [] : (/^d\d+-/.test(token) ? [{ name: 'Mall of Tripla, 4th floor, next to Jungle Juice Bar', by: 'default' }] : []).concat([{ name: 'Kamppi, 5th floor', by: 'default' }]).concat(preview === 'trio' ? [] : [{ name: 'Café Regatta', by: 'George' }]),
+          defaultPlace: preview === 'need' || preview === 'far' ? '' : 'Kamppi, 5th floor', needPlace: preview === 'need',
           status: { state: 'open', waiting: trio && !isla ? ['Isla'] : [], near: [] }
         };
         if (preview === 'clash') {   // you and George answered, no time in common, Isla hasn't answered
@@ -711,7 +721,7 @@
           fakeSaved = p;
           if (p.january === true && s.jan === '') s.jan = 'yes';
           s.saved = true;
-          s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true, phone: p.phone || '' };
+          s.mine = { times: p.times, places: p.places, works: p.works, any: p.any, answered: true, phone: p.phone || '', few: p.few === true };
           s.people[0].answered = true; s.people[0].times = p.times;
           if (preview === 'pair') s.status = { state: 'set', when: 'Thursday 3 December at 5PM', place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'George' : (p.places[0] ? 'Olivia' : 'default') };
           // like the backend: everyone answered and a time fits, so it's set; two answered and nothing fits: "no match yet"
