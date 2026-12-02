@@ -16,7 +16,7 @@
    saving. While the page is open it asks again every 30 seconds, so the others' picks show up without a reload.
 
    Check the look without sending anything, on this computer only:
-       http://localhost:<port>/plan/?preview=trio   (also: last, first, far, clash, pair, need, set, none, agreed, bad, slow, offline)
+       http://localhost:<port>/plan/?preview=trio   (also: last, first, far, clash, pair, need, set, none, none&a=pairs, agreed, bad, slow, offline)
    trio: George answered, Isla not; last: both answered, you're the last (one shared time is enough); first: nobody
    answered; far: nobody answered, a Tampere group, so the "These are all the times I can make" box shows; clash: you and
    George answered and don't overlap, Isla not yet (as if you came from the "no match" email). */
@@ -40,8 +40,11 @@
   var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-  var states = ['plForm', 'plDone', 'plError', 'plAgree'];
+  var states = ['plForm', 'plDone', 'plError', 'plAgree', 'plPairs'];
   var wantAgreed = params.get('a') === 'agreed';   // came from the reminder's "We've already agreed outside the planner" button
+  var wantPairs = params.get('a') === 'pairs';     // came from the "Let's meet in pairs" button (Anna, 2 Dec 2026)
+  function confirming() { return !$('plAgree').hidden || !$('plPairs').hidden; }
+  function pairsChosen() { return !!(st && st.pairs && st.pairs.chosen); }
   function show(id) {
     states.forEach(function (s) { $(s).hidden = s !== id; });
     window.scrollTo(0, 0);
@@ -481,6 +484,9 @@
       lead.textContent = (s.by && s.by !== st.me.first ? s.by + ' let me know your group has agreed on a day. ' : '') + 'Enjoy your meetup!';
       $('plReopen').textContent = 'Open the planner again';
       $('plReopen').hidden = false;
+    } else if (pairsChosen()) {   // she tapped "Yes, let's meet in pairs" (Anna, 2 Dec 2026)
+      $('plDoneTitle').textContent = 'Pairs it is 🧡';
+      lead.textContent = tie('Thank you! I\'ll set up the pairs and email you the details soon.');   // no "Add more times": she chose
     } else if (clashWithMe()) {   // saved, but my times and the other answer don't overlap (Anna, 30 Nov 2026)
       var names = answeredOthers().map(firstName), told = st.notified && st.notified.length ? st.notified : [];
       $('plDoneTitle').textContent = 'Saved, but no match yet';
@@ -554,8 +560,13 @@
       if (first) setLoading(false);
       var closed = st.status.state === 'set' || st.status.state === 'agreed';
       if (first) {
-        if (closed && !$('plAgree').hidden) { show('plDone'); outcome(); return; }   // already set or agreed: nothing to confirm
-        if (!$('plAgree').hidden) { drawGroup(); drawDots(); drawPlaces(dirty); drawNote(); if (!dirty) fillMine(); return; }   // ready for "No, take me to the planner"
+        if (closed && confirming()) { show('plDone'); outcome(); return; }   // already set or agreed: nothing to confirm
+        if (!$('plPairs').hidden) {   // the pairs question: only for the person it was offered to, and only once
+          if (pairsChosen()) { show('plDone'); outcome(); return; }
+          if (!st.pairs) { toForm(); return; }
+          $('plPairsLead').textContent = tie('Tap below and I\'ll set it up: you and ' + st.pairs.pal + ' meet on one of the days you both picked, and ' + st.pairs.pal + ' and ' + st.pairs.other + ' meet on one of theirs.');
+        }
+        if (confirming()) { drawGroup(); drawDots(); drawPlaces(dirty); drawNote(); if (!dirty) fillMine(); return; }   // ready for "No, take me to the planner"
         var again = st.mine && st.mine.answered && (st.status.state === 'none' || clashWithMe());   // "add more times": straight to the calendar
         if (closed || (st.mine && st.mine.answered && !again)) { show('plDone'); outcome(); }
         else { drawGroup(); drawDots(); drawPlaces(dirty); drawNote(); if (!dirty) fillMine(); }   // times tapped while the group was loading stay picked
@@ -668,14 +679,14 @@
   function simple(step, question) {
     if (question && !window.confirm(question)) return;
     show('plDone');
-    $('plDoneTitle').textContent = step === 'agreed' ? 'Thank you 🧡' : 'Opening the planner again…';
+    $('plDoneTitle').textContent = step === 'agreed' || step === 'pairs' ? 'Thank you 🧡' : 'Opening the planner again…';
     $('plDoneLead').textContent = 'One moment…';
     $('plSet').hidden = true; $('plChange').hidden = true; $('plReopen').hidden = true; $('plResend').hidden = true; $('plRate').hidden = true;
     $('plWait').hidden = false;
     call({ token: token, step: step }).then(function (res) {
       $('plWait').hidden = true;
       if (!take(res)) throw new Error('server');
-      if (st.status.state === 'set' || st.status.state === 'agreed') outcome(); else toForm();
+      if (st.status.state === 'set' || st.status.state === 'agreed' || (step === 'pairs' && pairsChosen())) outcome(); else toForm();
     }).catch(function () {
       $('plWait').hidden = true;
       $('plDoneLead').textContent = 'That didn\'t go through. Please try again, or reply to my email instead.';
@@ -686,11 +697,13 @@
   });
   $('plAgreeYes').addEventListener('click', function () { simple('agreed', null); });   // this screen is the confirmation
   $('plAgreeNo').addEventListener('click', function () { if (st) toForm(); else show('plForm'); });
+  $('plPairsYes').addEventListener('click', function () { simple('pairs', null); });   // this screen is the confirmation
+  $('plPairsNo').addEventListener('click', function () { if (st) toForm(); else show('plForm'); });
   // only shown after "We've already agreed", so a tap by mistake can be undone
   $('plReopen').addEventListener('click', function () { simple('reopen', 'Open the planner again for your group?'); });
 
   // ---- made-up groups for checking the look on this computer (never on the live site)
-  var fakeSaved = null;
+  var fakeSaved = null, fakePairs = false;
   function fake(p) {
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
@@ -717,6 +730,8 @@
         if (preview === 'set') s.status = { state: 'set', when: 'Thursday 3 December at 5PM', place: 'Kamppi, 5th floor', by: 'default' };
         if (preview === 'agreed') s.status = { state: 'agreed', by: 'George' };
         if (preview === 'none') s.status = { state: 'none', waiting: [], near: [{ when: dayLabel(d1) + ', 5PM', who: ['George', 'Isla'] }] };
+        if (preview === 'none' && wantPairs) s.pairs = { chosen: fakePairs, pal: 'George', other: 'Isla' };   // /plan/?preview=none&a=pairs
+        if (p.step === 'pairs' && s.pairs) { fakePairs = true; s.pairs.chosen = true; }
         if (p.step === 'save') {
           fakeSaved = p;
           if (p.january === true && s.jan === '') s.jan = 'yes';
@@ -743,7 +758,7 @@
   }
 
   if (!preview && (!token || !AM.endpoint)) return badLink();
-  show(wantAgreed ? 'plAgree' : 'plForm');
+  show(wantAgreed ? 'plAgree' : wantPairs ? 'plPairs' : 'plForm');
   drawDays();
   setLoading(true);
   load(true);
