@@ -949,9 +949,9 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   /* step 3: the same, in the order the questions are asked. What follows from the city (areas, the typed city and
      country, the travel questions) opens under it. */
   .nx-later .am-step[data-step="3"] > * { grid-column: 1 / -1; }
-  .nx-later .am-step[data-step="3"] > [data-q="city"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="areas"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="activities"] .am-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nx-later .am-step[data-step="3"] > [data-q="where"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="city"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="citySE"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="cityBE"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="travelBE"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="areas"] .am-list, .nx-later .am-step[data-step="3"] > [data-q="activities"] .am-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .nx-later .am-step[data-step="3"] > [data-q="format"] .am-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nx-later .am-step[data-step="3"] > [data-q="cityOther"], .nx-later .am-step[data-step="3"] > [data-q="travelHelsinki"] { grid-column: 1; }
+  .nx-later .am-step[data-step="3"] > [data-q="cityOther"], .nx-later .am-step[data-step="3"] > [data-q="travelHelsinki"], .nx-later .am-step[data-step="3"] > [data-q="travelSE"] { grid-column: 1; }
   .nx-later .am-step[data-step="3"] > [data-q="country"], .nx-later .am-step[data-step="3"] > [data-q="travelTampere"] { grid-column: 2; }
   /* "Somewhere else in Finland": the note about the Helsinki region stands beside the typed city instead of under it */
   .nx-later .am-step[data-step="3"] > [data-q="cityOther"]:not([hidden]) + [data-q="country"][hidden] + [data-q="cityNote"] { grid-column: 2; align-self: end; }
