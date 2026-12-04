@@ -14,7 +14,7 @@
     gtag('config', 'G-60GBR73KYC');
   </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="cfnnZfeMKl9oOXrEyxjwuw" async></script>
-  <meta name="am-version" content="2.98">
+  <meta name="am-version" content="3.1">
   <title>One-to-one networking in Helsinki and beyond | Awesome Meets</title>
   <meta name="description" content="Awesome Meets is monthly one-to-one networking in Helsinki and beyond. We introduce you to someone new, and you meet over lunch, coffee or a walk.">
   <link rel="canonical" href="https://awesomemeets.com/">
@@ -39,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=2.98">
-  <link rel="stylesheet" href="assets/css/next.css?v=2.98">
+  <link rel="stylesheet" href="assets/css/site.css?v=3.1">
+  <link rel="stylesheet" href="assets/css/next.css?v=3.1">
 </head>
 <body class="nx no-topbar">
 
@@ -114,12 +114,12 @@
        shared; Charlotte wrote her match's name where this says "my match"). Added 4 Dec 2026 on Anna's word ("could you add this to
        the reviews too, it's me, Anna who built whole career on networking + also add new public reviews"): her own photo, and
        Dorottya Peltola's message (Feedback tab, "OK to share publicly" = yes, 4 Dec, word for word).
-       Both photos are always shown, Ava's on the left and Anna's on the right (Anna, 4 Dec 2026, on the two photos taking
-       turns in one place: "i want both to be shown"). Between them there is room for two messages, so on a computer the
-       messages take turns (next.js, "the messages take turns"): nx-msg--a (the NEWEST, on top) and nx-msg--b show at first,
-       the others wait. On a phone all seven are in the swipe row, where nx-msg--a to nx-msg--d only decide the colours.
-       A new public review: give it nx-msg--a and first place in this list, and take nx-msg--a off the one that had it
-       (give that one any free class of b, c, d, or nx-msg--extra).
+       Both photos are always shown, Ava's on the left and Anna's on the right, with two messages between them (nx-msg--a,
+       the NEWEST, and nx-msg--b), and all the other messages are listed in rows of three under them (Anna, 4 Dec 2026:
+       "i want both to be shown", then "i want all the reviews also listed"). Nothing takes turns. On a phone all seven
+       are in the swipe row. nx-msg--c and nx-msg--d only decide the colours.
+       A new public review: give it nx-msg--a and first place in this list, and give the one that had nx-msg--a another
+       class (c, d or nx-msg--extra) further down the list.
        93% = 27 of 29 meetup ratings were a 9 or a 10 (4 Dec 2026). Counted in the sign-up Sheet on 29 Nov 2026 (totals only):
        100+ sign-ups = 115 (40 October, 42 November, 32 December, 1 January) from 86 people, so say "sign-ups", never "100+ people".
        "From juniors to founders" = 12 junior, 27 mid, 21 senior, 8 lead, 6 head or director, 3 C-level or VP, 9 founders. -->
@@ -234,6 +234,19 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
+      <!-- Where the sign-ups are, as bubbles under the bar (Anna, 4 Dec 2026: "maybe under add bubbles of where our sign ups are for
+           all cities, like Helsinki, Finland, Jyvaskyla, Finland, add Ghent, Belgium too"). Written by hand: the cities people
+           have signed up from as far as HANDOFF.md records them on 4 Dec 2026 (Helsinki region, Tampere, Turku, Jyväskylä,
+           Hyvinkää, Stockholm), plus Ghent on Anna's word. Never a name and never a number. A new city: one more <li>. -->
+      <ul class="nx-places" aria-label="Cities">
+        <li>Helsinki, Finland 🇫🇮</li>
+        <li>Tampere, Finland 🇫🇮</li>
+        <li>Turku, Finland 🇫🇮</li>
+        <li>Jyväskylä, Finland 🇫🇮</li>
+        <li>Hyvinkää, Finland 🇫🇮</li>
+        <li>Stockholm, Sweden 🇸🇪</li>
+        <li>Ghent, Belgium 🇧🇪</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -256,7 +269,7 @@
         <a href="mailto:anna@awesomemarketers.fi">Email Anna</a>
       </nav>
     </div>
-    <p class="site-version">Made with ❤️ in Helsinki. © 2026 by <a href="https://awesomemarketer.fi/">Anna Pogrebniak</a></p>
+    <p class="site-version">Made with ❤️ in between Helsinki and Ghent. © 2026 by <a href="https://awesomemarketer.fi/">Anna Pogrebniak</a></p>
   </div>
 </footer>
 
@@ -266,9 +279,9 @@
   <a class="btn btn--primary" href="#reply" data-show="waitlist">Join the waitlist</a>
 </div>
 
-<script src="assets/js/config.js?v=2.98"></script>
-<script src="assets/js/site.js?v=2.98"></script>
-<script src="assets/js/next.js?v=2.98"></script>
+<script src="assets/js/config.js?v=3.1"></script>
+<script src="assets/js/site.js?v=3.1"></script>
+<script src="assets/js/next.js?v=3.1"></script>
 <!-- Buy Me a Coffee button (Anna's own embed code, 30 Sep 2026). Its phone position and message style are adjusted in site.css. -->
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awesomemeets" data-description="Support me on Buy me a coffee!" data-message="Support Awesome Meets, one coffee at a time ☕️" data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </body>

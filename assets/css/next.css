@@ -111,9 +111,10 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-chat:focus-visible { outline-offset: 8px; }
 .nx-msg { display: grid; gap: 12px; margin: 0; }
 .nx-msg--a { grid-area: a; } .nx-msg--b { grid-area: b; } .nx-msg--photo { grid-area: photo; } .nx-msg--photo.nx-msg--extra { grid-area: photo2; }
-/* both photos are always shown, one on each side, and the messages stand between them (Anna, 4 Dec 2026: "i want both to be shown").
-   A message without one of the two places (when nothing takes turns: less motion asked for, or no script) goes under them, in the middle. */
-.nx-msg:not(.nx-msg--photo):not(.nx-msg--a):not(.nx-msg--b) { grid-column: 2; }
+/* Both photos are always shown, one on each side, with two messages between them, and every other message is listed in
+   rows of three under them (Anna, 4 Dec 2026: "i want both to be shown", then "i want all the reviews also listed"). The
+   messages without a place of their own simply follow in the order they are in the page. This view is taller than one
+   window on purpose. */
 .nx-msg blockquote { margin: 0; padding: clamp(14px, 2.6vh, 26px) clamp(18px, 1.9vw, 28px); border-radius: 26px 26px 26px 8px; background: var(--orange); font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, min(1.85vw, 3.2vh), 1.7rem); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
 .nx-msg--a blockquote, .nx-msg--d blockquote { background: var(--yellow); }
 .nx-msg--b blockquote { background: var(--orange); }
@@ -129,6 +130,7 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-face--y { background: var(--yellow); } .nx-face--o { background: var(--orange); } .nx-face--p { background: var(--pink); }
 /* a message's place decides its colour, and its face follows: messages change places on a computer (see "the messages take turns") */
 .nx-msg--a .nx-face, .nx-msg--d .nx-face { background: var(--yellow); } .nx-msg--b .nx-face { background: var(--orange); } .nx-msg--c .nx-face { background: var(--pink); }
+.nx-msg--extra:not(.nx-msg--photo) .nx-face { background: var(--orange); }   /* a message without a place of its own is orange, and so is its face */
 .nx-photo { position: relative; overflow: hidden; border-radius: 28px; background: var(--gray-100); }
 .nx-photo img { width: 100%; aspect-ratio: 4 / 3; max-height: 52vh; object-fit: cover; }
 .nx-photo p { position: absolute; left: 14px; bottom: 14px; margin-right: 14px; padding: 9px 16px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
@@ -161,6 +163,9 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 /* ---------- 6. where are you: the same bars as the first screen ---------- */
 .nx-where { background: var(--yellow); }
 .nx-bars--where { margin-top: clamp(18px, 5vh, 56px); }
+/* the cities people are in, as bubbles under the bar (Anna, 4 Dec 2026) */
+.nx-places { display: flex; flex-wrap: wrap; gap: clamp(8px, 1vw, 12px); margin: clamp(16px, 3.6vh, 34px) 0 0; padding: 0; list-style: none; }
+.nx-places li { padding: .52em 1.05em .58em; border-radius: 999px; background: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: clamp(.95rem, min(1.5vw, 2.6vh), 1.25rem); line-height: 1.2; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 0 rgba(23, 23, 23, .06), 0 10px 18px -14px rgba(120, 66, 0, .6); }
 .nx-bar--tall { min-height: clamp(92px, 20vh, 180px); padding-block: clamp(14px, 2.4vh, 24px); }
 .nx-bar--tall b { display: block; font-weight: 700; }
 .nx-bar--tall small { display: block; max-width: 62ch; margin-top: 6px; font-family: var(--font-body); font-weight: 500; font-size: clamp(.95rem, min(1.3vw, 2.5vh), 1.2rem); line-height: 1.4; letter-spacing: 0; color: var(--gray-700); text-wrap: balance; }
@@ -801,6 +806,11 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   /* where are you: the same bars as the first screen, dealt in the same way */
   .nx-go .nx-bars--where > * { animation: nxDeal .75s var(--out) .25s backwards; }
   .nx-go .nx-bars--where > details { animation-delay: .37s; }
+  .nx-wait .nx-places li { opacity: 0; }
+  .nx-go .nx-places li { transform-origin: 0 100%; animation: nxPop .5s var(--pop) backwards; }
+  .nx-go .nx-places li:nth-child(1) { animation-delay: .5s; } .nx-go .nx-places li:nth-child(2) { animation-delay: .56s; } .nx-go .nx-places li:nth-child(3) { animation-delay: .62s; }
+  .nx-go .nx-places li:nth-child(4) { animation-delay: .68s; } .nx-go .nx-places li:nth-child(5) { animation-delay: .74s; } .nx-go .nx-places li:nth-child(6) { animation-delay: .8s; }
+  .nx-go .nx-places li:nth-child(n+7) { animation-delay: .86s; }
   /* the reading pages: a ruled row is drawn when it is reached */
   .nx .prose > h2.nx-go { animation: nxWipe .6s var(--out) backwards; }
   .nx .prose > h2.nx-go + * { animation: nxWipe .7s var(--out) .12s backwards; }
@@ -1227,20 +1237,6 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx-plan .plan-slot:active span.pl-cell, .nx-plan .pl-tile__yes:active { transform: none; }
 }
 
-/* ---------- the messages take turns (Anna, 4 Dec 2026: her own photo and the new public reviews join the others) ----------
-   Both photos are always shown. Between them there is room for two messages and there are more, and the screen must still
-   fit one window. So on a computer the ones that do not fit wait, and one of the two places changes every few seconds,
-   like a new message arriving. next.js puts .is-wall on the row and .is-off on whoever is waiting. Without it (no script,
-   or less motion asked for) every message is shown, one under the other. On a phone nobody waits: every message is in the
-   swipe row. */
-.nx-msg.is-off { display: none; }
-.nx-chat.is-wall .nx-msg blockquote { display: flex; align-items: center; min-height: var(--say-h, 0); }
-.nx-chat.is-wall .nx-msg blockquote > p { flex: 1 1 auto; min-width: 0; }
 /* a longer message is set a little smaller, so it takes the same number of lines as the others */
 .nx-msg--long blockquote > p { font-size: .92em; }
-@media (prefers-reduced-motion: no-preference) {
-  .nx-chat.is-wall .nx-msg.is-in { transform-origin: 0 100%; animation: nxPop .55s var(--pop) .05s backwards; }
-  .nx-chat.is-wall .nx-msg--b.is-in, .nx-chat.is-wall .nx-msg--d.is-in { transform-origin: 100% 100%; }
-  .nx-chat.is-wall .nx-msg--photo.is-in { transform-origin: 50% 100%; }
-  .nx-chat.is-wall .nx-msg.is-in mark { animation: nxMark .7s var(--out) .4s backwards; }
 }
