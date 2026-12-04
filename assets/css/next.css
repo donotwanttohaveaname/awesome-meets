@@ -111,7 +111,7 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-chat:focus-visible { outline-offset: 8px; }
 .nx-msg { display: grid; gap: 12px; margin: 0; }
 .nx-msg--a { grid-area: a; } .nx-msg--b { grid-area: b; } .nx-msg--c { grid-area: c; } .nx-msg--d { grid-area: d; } .nx-msg--photo { grid-area: photo; }
-.nx-msg blockquote { margin: 0; padding: clamp(14px, 2.6vh, 26px) clamp(18px, 1.9vw, 28px); border-radius: 26px 26px 26px 8px; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, min(1.85vw, 3.2vh), 1.7rem); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
+.nx-msg blockquote { margin: 0; padding: clamp(14px, 2.6vh, 26px) clamp(18px, 1.9vw, 28px); border-radius: 26px 26px 26px 8px; background: var(--orange); font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, min(1.85vw, 3.2vh), 1.7rem); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
 .nx-msg--a blockquote, .nx-msg--d blockquote { background: var(--yellow); }
 .nx-msg--b blockquote { background: var(--orange); }
 .nx-msg--c blockquote { background: var(--pink); }
@@ -124,6 +124,8 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-who strong, .nx-who span { display: block; text-wrap: balance; }
 .nx-face { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-family: var(--font-heading); font-weight: 700; font-size: .88rem; letter-spacing: -.01em; color: var(--ink); }
 .nx-face--y { background: var(--yellow); } .nx-face--o { background: var(--orange); } .nx-face--p { background: var(--pink); }
+/* a message's place decides its colour, and its face follows: messages change places on a computer (see "the messages take turns") */
+.nx-msg--a .nx-face, .nx-msg--d .nx-face { background: var(--yellow); } .nx-msg--b .nx-face { background: var(--orange); } .nx-msg--c .nx-face { background: var(--pink); }
 .nx-photo { position: relative; overflow: hidden; border-radius: 28px; background: var(--gray-100); }
 .nx-photo img { width: 100%; aspect-ratio: 4 / 3; max-height: 52vh; object-fit: cover; }
 .nx-photo p { position: absolute; left: 14px; bottom: 14px; margin-right: 14px; padding: 9px 16px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
@@ -226,6 +228,7 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
   .nx-chat::-webkit-scrollbar { display: none; }
   .nx-msg { flex: 0 0 min(84%, 400px); scroll-snap-align: start; }
   .nx-msg--photo { order: -1; }
+  .nx-msg--photo.nx-msg--extra { order: 0; }   /* the second photo comes later in the row, not straight after the first */
   .nx-msg blockquote, .nx-msg--b blockquote, .nx-msg--d blockquote { padding: 20px; border-radius: 24px 24px 24px 8px; font-size: clamp(1.25rem, 5.8vw, 1.55rem); }
   .nx-msg--b figcaption, .nx-msg--d figcaption { flex-direction: row; text-align: left; }
   .nx-photo { border-radius: 24px; }
@@ -1219,4 +1222,27 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
 @media (prefers-reduced-motion: reduce) {
   .nx-plan .plan-slot span.pl-cell, .nx-plan .pl-offer .am-option, .nx-plan .plan-any, .nx-plan .pl-tile__yes { transition: none; }
   .nx-plan .plan-slot:active span.pl-cell, .nx-plan .pl-tile__yes:active { transform: none; }
+}
+
+/* ---------- the messages take turns (Anna, 4 Dec 2026: her own photo and the new public reviews join the others) ----------
+   Four places for messages and one for a photo, and the screen must still fit one window. So on a computer the ones that
+   do not fit wait, and one place changes every few seconds, like a new message arriving; the arrow on the photo does it by
+   hand. next.js puts .is-wall on the row and .is-off on whoever is waiting. Without it, the page shows the first five. On
+   a phone nobody waits: every message is in the swipe row. */
+.nx-msg.is-off { display: none; }
+.nx-chat.is-wall .nx-msg blockquote { display: flex; align-items: center; min-height: var(--say-h, 0); }
+.nx-chat.is-wall .nx-msg blockquote > p { flex: 1 1 auto; min-width: 0; }
+/* a longer message is set a little smaller, so it takes the same three lines as the others */
+.nx-msg--long blockquote > p { font-size: .92em; }
+@media (min-width: 901px) { .nx-chat:not(.is-wall) .nx-msg--extra { display: none; } }
+.nx-next { grid-area: 1 / 1; z-index: 1; align-self: start; justify-self: end; display: grid; place-items: center; width: 40px; height: 40px; margin: 12px 12px 0 0; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 0 rgba(23, 23, 23, .06), 0 8px 16px -8px rgba(23, 23, 23, .55); cursor: pointer; touch-action: manipulation; }
+.nx-next svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--pop); }
+.nx-next:active svg { transform: translateX(3px) scale(.9); transition-duration: .08s; }
+@media (hover: hover) { .nx-next:hover svg { transform: translateX(3px); } }
+@media (max-width: 900px) { .nx-next { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nx-chat.is-wall .nx-msg.is-in { transform-origin: 0 100%; animation: nxPop .55s var(--pop) .05s backwards; }
+  .nx-chat.is-wall .nx-msg--b.is-in, .nx-chat.is-wall .nx-msg--d.is-in { transform-origin: 100% 100%; }
+  .nx-chat.is-wall .nx-msg--photo.is-in { transform-origin: 50% 100%; }
+  .nx-chat.is-wall .nx-msg.is-in mark { animation: nxMark .7s var(--out) .4s backwards; }
 }

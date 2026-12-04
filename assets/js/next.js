@@ -126,6 +126,7 @@
       var order = msgs.slice().sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
       var at = 0, best = Infinity, left = chat.scrollLeft + chat.getBoundingClientRect().left;
       order.forEach(function (m, i) { var d = Math.abs(m.getBoundingClientRect().left + chat.scrollLeft - left); if (d < best) { best = d; at = i; } });
+      if (chat.scrollLeft + chat.clientWidth >= chat.scrollWidth - 4) at = order.length - 1;   // swiped to the end: the last message, even when it cannot reach the left edge
       [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === at); });
     };
     var waiting = false;
@@ -195,6 +196,122 @@
       if (bubble && canMove) bubble.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     });
   });
+  // ---- the messages take turns (Anna, 4 Dec 2026: her own photo and the new public reviews "to the reviews too").
+  //      The screen has four places for messages and one for a photo. With more of either, on a computer one place
+  //      changes every few seconds, like a new message arriving, and the arrow on the photo does the same by hand (the
+  //      only way when the visitor asked for less motion). It waits while the pointer or the keyboard is on the
+  //      messages, while they are off screen and while the tab is hidden. On a phone every message is in the swipe row.
+  (function () {
+    var row = document.querySelector('.nx-chat');
+    if (!row || !window.matchMedia) return;
+    var SLOTS = ['a', 'b', 'c', 'd'];
+    var figs = [].slice.call(row.children).filter(function (n) { return n.classList && n.classList.contains('nx-msg'); });
+    var photos = figs.filter(function (f) { return f.classList.contains('nx-msg--photo'); });
+    var says = figs.filter(function (f) { return !f.classList.contains('nx-msg--photo'); });
+    if (says.length <= SLOTS.length && photos.length < 2) return;
+    function slotOf(f) { for (var i = 0; i < SLOTS.length; i++) if (f.classList.contains('nx-msg--' + SLOTS[i])) return SLOTS[i]; return ''; }
+    var home = says.map(slotOf);   // the place each message has in the page itself; a phone gets these back
+    var wide = window.matchMedia('(min-width: 901px)');
+    var shown = {}, queue = [], photoAt = 0, slotAt = 0, turn = 0, on = false, hold = false, seen = !canWatch, timer = 0;
+    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
+
+    function change(out, inc, move) {
+      if (out._leaving || inc === out) return;
+      out._leaving = true;
+      var focused = out.contains(document.activeElement);
+      var done = function () {
+        if (!out._leaving) return;
+        out._leaving = false;
+        move();
+        out.classList.add('is-off'); out.classList.remove('is-in');
+        inc.classList.remove('is-off'); inc.classList.add('is-in');
+        if (focused) { var b = inc.querySelector('.nx-next') || inc.querySelector('button'); if (b) b.focus(); }
+      };
+      if (!canMove) return done();
+      var run = out.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      run.onfinish = function () { done(); run.cancel(); };
+      run.oncancel = done;
+    }
+    function nextSay() {
+      if (!queue.length) return;
+      var slot = SLOTS[slotAt++ % SLOTS.length], out = shown[slot], inc = queue[0];
+      if (!out || out._leaving) return;
+      queue.shift();
+      change(out, inc, function () { out.classList.remove('nx-msg--' + slot); inc.classList.add('nx-msg--' + slot); shown[slot] = inc; queue.push(out); });
+    }
+    function nextPhoto() {
+      if (photos.length < 2 || photos[photoAt]._leaving) return;
+      var out = photos[photoAt];
+      photoAt = (photoAt + 1) % photos.length;
+      change(out, photos[photoAt], function () {});
+    }
+    // every message's bubble gets the height of the tallest one (the waiting ones measured too), so nothing on the
+    // screen moves up or down when a longer message takes a shorter one's place
+    function level() {
+      if (!on) return;
+      row.style.removeProperty('--say-h');
+      var first = shown.a || says[0], w = first.getBoundingClientRect().width, max = 0;
+      if (!w) return;
+      says.forEach(function (f) {
+        var off = f.classList.contains('is-off');
+        if (off) f.style.cssText = 'display:grid;position:absolute;visibility:hidden;width:' + w + 'px';
+        max = Math.max(max, f.querySelector('blockquote').getBoundingClientRect().height);
+        if (off) f.style.cssText = '';
+      });
+      if (max) row.style.setProperty('--say-h', Math.ceil(max) + 'px');
+    }
+    function tick() {
+      if (!on || hold || !seen || document.hidden) return;
+      turn++;
+      if (photos.length > 1 && (turn % 3 === 0 || !queue.length)) nextPhoto(); else nextSay();
+    }
+    function start() {
+      on = true; shown = {}; queue = []; photoAt = 0; slotAt = 0; turn = 0;
+      row.classList.add('is-wall');
+      says.forEach(function (f, i) {
+        SLOTS.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
+        f.classList.remove('is-in');
+        if (home[i]) { f.classList.add('nx-msg--' + home[i]); f.classList.remove('is-off'); shown[home[i]] = f; }
+        else { f.classList.add('is-off'); queue.push(f); }
+      });
+      photos.forEach(function (f, i) { f.classList.remove('is-in'); f.classList.toggle('is-off', i !== 0); });
+      level();
+      if (!calm) timer = setInterval(tick, 6500);
+    }
+    function stop() {
+      on = false; clearInterval(timer);
+      row.classList.remove('is-wall');
+      row.style.removeProperty('--say-h');
+      says.forEach(function (f, i) {
+        SLOTS.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
+        if (home[i]) f.classList.add('nx-msg--' + home[i]);
+        f.classList.remove('is-off'); f.classList.remove('is-in'); f._leaving = false;
+      });
+      photos.forEach(function (f) { f.classList.remove('is-off'); f.classList.remove('is-in'); f._leaving = false; });
+    }
+    photos.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nx-next';
+      b.setAttribute('aria-label', 'Show the next photo and message');
+      b.innerHTML = ARROW;
+      f.appendChild(b);
+      b.addEventListener('click', function () { if (!on) return; nextPhoto(); nextSay(); });
+    });
+    row.addEventListener('mouseenter', function () { hold = true; });
+    row.addEventListener('mouseleave', function () { hold = false; });
+    row.addEventListener('focusin', function () { hold = true; });
+    row.addEventListener('focusout', function () { hold = false; });
+    if (canWatch) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .35 }).observe(row);
+    var sync = function () { if (wide.matches && !on) start(); else if (!wide.matches && on) stop(); };
+    if (wide.addEventListener) wide.addEventListener('change', sync); else if (wide.addListener) wide.addListener(sync);
+    sync();
+    var levelSoon = 0;
+    window.addEventListener('resize', function () { clearTimeout(levelSoon); levelSoon = setTimeout(level, 160); });
+    window.addEventListener('load', level);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+  })();
+
   // ... and the last line of "Why bother?" answers a press too
   var happy = document.querySelector('.nx-why__last mark');
   if (happy) happy.addEventListener('click', function (e) { hearts(e.clientX, e.clientY, 9); });
