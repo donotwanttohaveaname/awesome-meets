@@ -199,12 +199,15 @@
   // ---- the messages take turns (Anna, 4 Dec 2026: her own photo and the new public reviews "to the reviews too").
   //      The screen has four places for messages and one for a photo. With more of either, on a computer one place
   //      changes every few seconds, like a new message arriving, and the arrow on the photo does the same by hand (the
-  //      only way when the visitor asked for less motion). It waits while the pointer or the keyboard is on the
-  //      messages, while they are off screen and while the tab is hidden. On a phone every message is in the swipe row.
+  //      only way when the visitor asked for less motion). The newest message stands in the first place and is the last
+  //      to give it up; the second photo comes a few seconds after the screen arrives. A message or photo the pointer is
+  //      on is never taken away (it used to wait whenever the pointer was anywhere on the messages, which is most of the
+  //      screen: Anna, 4 Dec 2026, never saw it change, "so what's with the reviews?"). It waits while the keyboard is
+  //      on the messages, while they are off screen and while the tab is hidden. On a phone every message is in the swipe row.
   (function () {
     var row = document.querySelector('.nx-chat');
     if (!row || !window.matchMedia) return;
-    var SLOTS = ['a', 'b', 'c', 'd'];
+    var SLOTS = ['a', 'b', 'c', 'd'], TURNS = ['d', 'c', 'b', 'a'];   // the places, and the order they change in: the first place (the newest message) last
     var figs = [].slice.call(row.children).filter(function (n) { return n.classList && n.classList.contains('nx-msg'); });
     var photos = figs.filter(function (f) { return f.classList.contains('nx-msg--photo'); });
     var says = figs.filter(function (f) { return !f.classList.contains('nx-msg--photo'); });
@@ -212,7 +215,7 @@
     function slotOf(f) { for (var i = 0; i < SLOTS.length; i++) if (f.classList.contains('nx-msg--' + SLOTS[i])) return SLOTS[i]; return ''; }
     var home = says.map(slotOf);   // the place each message has in the page itself; a phone gets these back
     var wide = window.matchMedia('(min-width: 901px)');
-    var shown = {}, queue = [], photoAt = 0, slotAt = 0, turn = 0, on = false, hold = false, seen = !canWatch, timer = 0;
+    var shown = {}, queue = [], photoAt = 0, slotAt = 0, turn = 0, on = false, hold = false, seen = !canWatch, timer = 0, under = null, greeted = false;
     var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
 
     function change(out, inc, move) {
@@ -234,13 +237,17 @@
     }
     function nextSay() {
       if (!queue.length) return;
-      var slot = SLOTS[slotAt++ % SLOTS.length], out = shown[slot], inc = queue[0];
-      if (!out || out._leaving) return;
+      var slot = '', out = null, inc = queue[0];
+      for (var tries = 0; tries < TURNS.length && !out; tries++) {   // the next place in turn, but not the one being read
+        slot = TURNS[slotAt++ % TURNS.length];
+        if (shown[slot] && shown[slot] !== under && !shown[slot]._leaving) out = shown[slot];
+      }
+      if (!out) return;
       queue.shift();
       change(out, inc, function () { out.classList.remove('nx-msg--' + slot); inc.classList.add('nx-msg--' + slot); shown[slot] = inc; queue.push(out); });
     }
     function nextPhoto() {
-      if (photos.length < 2 || photos[photoAt]._leaving) return;
+      if (photos.length < 2 || photos[photoAt]._leaving || photos[photoAt] === under) return;
       var out = photos[photoAt];
       photoAt = (photoAt + 1) % photos.length;
       change(out, photos[photoAt], function () {});
@@ -262,8 +269,8 @@
     }
     function tick() {
       if (!on || hold || !seen || document.hidden) return;
+      if (photos.length > 1 && (turn % 3 === 0 || !queue.length)) nextPhoto(); else nextSay();   // the photo first, then two messages, and so on
       turn++;
-      if (photos.length > 1 && (turn % 3 === 0 || !queue.length)) nextPhoto(); else nextSay();
     }
     function start() {
       on = true; shown = {}; queue = []; photoAt = 0; slotAt = 0; turn = 0;
@@ -276,7 +283,7 @@
       });
       photos.forEach(function (f, i) { f.classList.remove('is-in'); f.classList.toggle('is-off', i !== 0); });
       level();
-      if (!calm) timer = setInterval(tick, 6500);
+      if (!calm) timer = setInterval(tick, 6000);
     }
     function stop() {
       on = false; clearInterval(timer);
@@ -296,13 +303,17 @@
       b.setAttribute('aria-label', 'Show the next photo and message');
       b.innerHTML = ARROW;
       f.appendChild(b);
-      b.addEventListener('click', function () { if (!on) return; nextPhoto(); nextSay(); });
+      b.addEventListener('click', function () { if (!on) return; var was = under; under = null; nextPhoto(); nextSay(); under = was; });   // a press always changes both
     });
-    row.addEventListener('mouseenter', function () { hold = true; });
-    row.addEventListener('mouseleave', function () { hold = false; });
-    row.addEventListener('focusin', function () { hold = true; });
+    row.addEventListener('mouseover', function (e) { var f = e.target && e.target.closest ? e.target.closest('.nx-msg') : null; under = f && row.contains(f) ? f : null; });
+    row.addEventListener('mouseleave', function () { under = null; });
+    row.addEventListener('focusin', function (e) { try { hold = e.target.matches(':focus-visible'); } catch (x) { hold = true; } });   // the keyboard, not a mouse press on a heart or the arrow
     row.addEventListener('focusout', function () { hold = false; });
-    if (canWatch) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .35 }).observe(row);
+    // the first change comes soon after the messages arrive on screen, so it is clear at once that there are more
+    if (canWatch) new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen && !greeted && on && !calm) { greeted = true; setTimeout(tick, 2600); }
+    }, { threshold: .35 }).observe(row);
     var sync = function () { if (wide.matches && !on) start(); else if (!wide.matches && on) stop(); };
     if (wide.addEventListener) wide.addEventListener('change', sync); else if (wide.addListener) wide.addListener(sync);
     sync();
