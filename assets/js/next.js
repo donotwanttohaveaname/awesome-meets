@@ -197,38 +197,35 @@
     });
   });
   // ---- the messages take turns (Anna, 4 Dec 2026: her own photo and the new public reviews "to the reviews too").
-  //      The screen has four places for messages and one for a photo. With more of either, on a computer one place
-  //      changes every few seconds, like a new message arriving, and the arrow on the photo does the same by hand (the
-  //      only way when the visitor asked for less motion). The newest message stands in the first place and is the last
-  //      to give it up; the second photo comes a few seconds after the screen arrives. A message or photo the pointer is
-  //      on is never taken away (it used to wait whenever the pointer was anywhere on the messages, which is most of the
-  //      screen: Anna, 4 Dec 2026, never saw it change, "so what's with the reviews?"). It waits while the keyboard is
-  //      on the messages, while they are off screen and while the tab is hidden. On a phone every message is in the swipe row.
+  //      Both photos are always shown, one on each side (Anna, 4 Dec 2026, on the two photos sharing one place and
+  //      taking turns: "i want both to be shown"). Between them there is room for two messages, and there are more than
+  //      two, so on a computer one of the two places changes every few seconds, like a new message arriving. The newest
+  //      message stands on top and is the last to give its place up. A message the pointer is on is never taken away
+  //      (it used to wait whenever the pointer was anywhere on the messages, which is most of the screen: Anna never
+  //      saw it change, "so what's with the reviews?"). It waits while the keyboard is on the messages, while they are
+  //      off screen and while the tab is hidden. When the visitor asked for less motion nothing takes turns: every
+  //      message is shown, one under the other (next.css). On a phone every message is in the swipe row.
   (function () {
     var row = document.querySelector('.nx-chat');
-    if (!row || !window.matchMedia) return;
-    var SLOTS = ['a', 'b', 'c', 'd'], TURNS = ['d', 'c', 'b', 'a'];   // the places, and the order they change in: the first place (the newest message) last
-    var figs = [].slice.call(row.children).filter(function (n) { return n.classList && n.classList.contains('nx-msg'); });
-    var photos = figs.filter(function (f) { return f.classList.contains('nx-msg--photo'); });
-    var says = figs.filter(function (f) { return !f.classList.contains('nx-msg--photo'); });
-    if (says.length <= SLOTS.length && photos.length < 2) return;
-    function slotOf(f) { for (var i = 0; i < SLOTS.length; i++) if (f.classList.contains('nx-msg--' + SLOTS[i])) return SLOTS[i]; return ''; }
-    var home = says.map(slotOf);   // the place each message has in the page itself; a phone gets these back
+    if (!row || !window.matchMedia || calm) return;
+    var ALL = ['a', 'b', 'c', 'd'];        // the classes the page gives the messages (they decide the colours on a phone)
+    var SLOTS = ['a', 'b'], TURNS = ['b', 'a'];   // the two places on a computer, and the order they change in: the top one (the newest message) last
+    var says = [].slice.call(row.children).filter(function (n) { return n.classList && n.classList.contains('nx-msg') && !n.classList.contains('nx-msg--photo'); });
+    if (says.length <= SLOTS.length) return;
+    function slotOf(f) { for (var i = 0; i < ALL.length; i++) if (f.classList.contains('nx-msg--' + ALL[i])) return ALL[i]; return ''; }
+    var home = says.map(slotOf);   // the class each message has in the page itself; a phone gets these back
     var wide = window.matchMedia('(min-width: 901px)');
-    var shown = {}, queue = [], photoAt = 0, slotAt = 0, turn = 0, on = false, hold = false, seen = !canWatch, timer = 0, under = null, greeted = false;
-    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
+    var shown = {}, queue = [], slotAt = 0, on = false, hold = false, seen = !canWatch, timer = 0, under = null, greeted = false;
 
     function change(out, inc, move) {
       if (out._leaving || inc === out) return;
       out._leaving = true;
-      var focused = out.contains(document.activeElement);
       var done = function () {
         if (!out._leaving) return;
         out._leaving = false;
         move();
         out.classList.add('is-off'); out.classList.remove('is-in');
         inc.classList.remove('is-off'); inc.classList.add('is-in');
-        if (focused) { var b = inc.querySelector('.nx-next') || inc.querySelector('button'); if (b) b.focus(); }
       };
       if (!canMove) return done();
       var run = out.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
@@ -246,12 +243,6 @@
       queue.shift();
       change(out, inc, function () { out.classList.remove('nx-msg--' + slot); inc.classList.add('nx-msg--' + slot); shown[slot] = inc; queue.push(out); });
     }
-    function nextPhoto() {
-      if (photos.length < 2 || photos[photoAt]._leaving || photos[photoAt] === under) return;
-      var out = photos[photoAt];
-      photoAt = (photoAt + 1) % photos.length;
-      change(out, photos[photoAt], function () {});
-    }
     // every message's bubble gets the height of the tallest one (the waiting ones measured too), so nothing on the
     // screen moves up or down when a longer message takes a shorter one's place
     function level() {
@@ -267,52 +258,37 @@
       });
       if (max) row.style.setProperty('--say-h', Math.ceil(max) + 'px');
     }
-    function tick() {
-      if (!on || hold || !seen || document.hidden) return;
-      if (photos.length > 1 && (turn % 3 === 0 || !queue.length)) nextPhoto(); else nextSay();   // the photo first, then two messages, and so on
-      turn++;
-    }
+    function tick() { if (on && !hold && seen && !document.hidden) nextSay(); }
     function start() {
-      on = true; shown = {}; queue = []; photoAt = 0; slotAt = 0; turn = 0;
+      on = true; shown = {}; queue = []; slotAt = 0;
       row.classList.add('is-wall');
       says.forEach(function (f, i) {
-        SLOTS.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
+        ALL.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
         f.classList.remove('is-in');
-        if (home[i]) { f.classList.add('nx-msg--' + home[i]); f.classList.remove('is-off'); shown[home[i]] = f; }
+        if (SLOTS.indexOf(home[i]) > -1) { f.classList.add('nx-msg--' + home[i]); f.classList.remove('is-off'); shown[home[i]] = f; }
         else { f.classList.add('is-off'); queue.push(f); }
       });
-      photos.forEach(function (f, i) { f.classList.remove('is-in'); f.classList.toggle('is-off', i !== 0); });
       level();
-      if (!calm) timer = setInterval(tick, 6000);
+      timer = setInterval(tick, 5000);
     }
     function stop() {
       on = false; clearInterval(timer);
       row.classList.remove('is-wall');
       row.style.removeProperty('--say-h');
       says.forEach(function (f, i) {
-        SLOTS.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
+        ALL.forEach(function (k) { f.classList.remove('nx-msg--' + k); });
         if (home[i]) f.classList.add('nx-msg--' + home[i]);
         f.classList.remove('is-off'); f.classList.remove('is-in'); f._leaving = false;
       });
-      photos.forEach(function (f) { f.classList.remove('is-off'); f.classList.remove('is-in'); f._leaving = false; });
     }
-    photos.forEach(function (f) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'nx-next';
-      b.setAttribute('aria-label', 'Show the next photo and message');
-      b.innerHTML = ARROW;
-      f.appendChild(b);
-      b.addEventListener('click', function () { if (!on) return; var was = under; under = null; nextPhoto(); nextSay(); under = was; });   // a press always changes both
-    });
     row.addEventListener('mouseover', function (e) { var f = e.target && e.target.closest ? e.target.closest('.nx-msg') : null; under = f && row.contains(f) ? f : null; });
     row.addEventListener('mouseleave', function () { under = null; });
-    row.addEventListener('focusin', function (e) { try { hold = e.target.matches(':focus-visible'); } catch (x) { hold = true; } });   // the keyboard, not a mouse press on a heart or the arrow
+    row.addEventListener('focusin', function (e) { try { hold = e.target.matches(':focus-visible'); } catch (x) { hold = true; } });   // the keyboard, not a mouse press on a heart
     row.addEventListener('focusout', function () { hold = false; });
     // the first change comes soon after the messages arrive on screen, so it is clear at once that there are more
     if (canWatch) new IntersectionObserver(function (es) {
       seen = es[0].isIntersecting;
-      if (seen && !greeted && on && !calm) { greeted = true; setTimeout(tick, 2600); }
+      if (seen && !greeted && on) { greeted = true; setTimeout(tick, 3000); }
     }, { threshold: .35 }).observe(row);
     var sync = function () { if (wide.matches && !on) start(); else if (!wide.matches && on) stop(); };
     if (wide.addEventListener) wide.addEventListener('change', sync); else if (wide.addListener) wide.addListener(sync);
