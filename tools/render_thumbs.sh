@@ -2,14 +2,22 @@
 # Renders the share thumbnails from tools/thumb.html into assets/img/.
 #   og-<page>.png      1200 x 630   the link preview (its middle square is safe to crop)
 #   square-<page>.png  1080 x 1080  the same design as a true square, for posts
+# Chrome works on a temporary copy of the template and writes there; the finished PNGs are then copied into the
+# repo. (Headless Chrome is never pointed at the Desktop folder itself.)
+# After a thumbnail changes, raise the ?v= on that page's og:image and twitter:image so apps fetch the new picture.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+TMP="$(mktemp -d)"
+cp tools/thumb.html "$TMP/thumb.html"
 for page in home join about data; do
   "$CHROME" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=9000 --window-size=1200,630 \
-    --screenshot="$PWD/assets/img/og-$page.png" "file://$PWD/tools/thumb.html#$page" 2>/dev/null
+    --screenshot="$TMP/og-$page.png" "file://$TMP/thumb.html#$page" 2>/dev/null
   "$CHROME" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=9000 --window-size=1080,1080 \
-    --screenshot="$PWD/assets/img/square-$page.png" "file://$PWD/tools/thumb.html#$page,square" 2>/dev/null
+    --screenshot="$TMP/square-$page.png" "file://$TMP/thumb.html#$page,square" 2>/dev/null
+  cp "$TMP/og-$page.png" "assets/img/og-$page.png"
+  cp "$TMP/square-$page.png" "assets/img/square-$page.png"
   echo "rendered $page"
 done
 cp assets/img/og-home.png assets/img/og.png   # older shares still point at og.png
+rm -rf "$TMP"

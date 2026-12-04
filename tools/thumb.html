@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <!-- Share thumbnails for awesomemeets.com. One template, four pages, two shapes.
      Open with  thumb.html#home  |  #join  |  #about  |  #data   and add  ,square  for the 1080x1080 version.
-     Rendered to PNG by tools/render_thumbs.sh (headless Chrome).
-     Deliberately plain (Anna, 30 Sep 2026: the busy version with a card and shapes was "really really ugly and too much"):
-     a white ground with a soft warm glow, the name, and one big line. Nothing else. Everything sits in the middle
-     630px of the wide version, so a square crop loses nothing. -->
+     Rendered to PNG by tools/render_thumbs.sh (headless Chrome, from a temporary copy).
+     The look of the site since "The big answer" (Anna, 4 Dec 2026: "social share for this website is old, update all
+     social shares and thumbnails to fit the new vibe"): one flat brand colour to the edges, the name, and one big line
+     in ink with the white marker the site uses on colour. Still deliberately plain (Anna, 30 Sep 2026, on a version
+     with a card and shapes: "really really ugly and too much"): no shapes, no cards, no gradient.
+     Everything sits in the middle 630px of the wide version, so a square crop loses nothing. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,29 +15,25 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   html.square, body.square { width: 1080px; height: 1080px; }
-  body { position: relative; font-family: 'Space Grotesk', sans-serif; background:
-      radial-gradient(60% 70% at 50% 108%, rgba(255, 209, 102, .42), rgba(255, 209, 102, 0) 70%),
-      radial-gradient(45% 60% at 84% 100%, rgba(255, 95, 162, .20), rgba(255, 95, 162, 0) 70%),
-      radial-gradient(45% 60% at 16% 100%, rgba(255, 140, 66, .18), rgba(255, 140, 66, 0) 70%),
-      #FFFFFF; }
+  body { position: relative; font-family: 'Space Grotesk', sans-serif; background: var(--ground, #FFD166); color: #171717; }
 
-  .brand { position: absolute; left: 0; right: 0; top: 54px; display: flex; align-items: center; justify-content: center; gap: 9px; }
-  .brand .h { font-family: "Apple Symbols", "Arial Unicode MS", "Segoe UI Symbol", "Noto Sans Symbols2", sans-serif; font-size: 40px; line-height: 1; color: #FF8C42; transform: translateY(9%); }
-  .brand .w { font-weight: 700; font-size: 26px; letter-spacing: -.035em; color: #171717; }
-  .brand .w span { color: #D11E6E; }
+  .brand { position: absolute; left: 0; right: 0; top: 56px; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .brand .h { font-family: "Apple Symbols", "Arial Unicode MS", "Segoe UI Symbol", "Noto Sans Symbols2", sans-serif; font-size: 42px; line-height: 1; color: var(--heart, #FF8C42); transform: translateY(9%); }
+  .brand .w { font-weight: 700; font-size: 28px; letter-spacing: -.035em; }
+  .brand .w span { color: var(--meets, #D11E6E); }
 
-  .stage { position: absolute; left: 50%; top: 0; bottom: 0; width: 600px; margin-left: -300px; padding-top: 34px; display: flex; align-items: center; justify-content: center; }
-  h1 { font-weight: 700; font-size: 62px; line-height: 1.03; letter-spacing: -.05em; color: #171717; text-align: center; text-wrap: balance; }
-  .g { background: linear-gradient(100deg, #FF8C42, #FF5FA2); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .1em; }
-
-  .g.own { display: block; white-space: nowrap; }
+  .stage { position: absolute; left: 50%; top: 0; bottom: 0; width: 610px; margin-left: -305px; padding-top: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  h1 { font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -.05em; text-align: center; }
+  h1 span { display: block; white-space: nowrap; }
+  /* the marker: the same white band the site draws behind words on a colour field */
+  h1 mark { padding: 0 .1em; margin: 0 -.1em; color: inherit; background: linear-gradient(transparent 52%, #FFFFFF 52%, #FFFFFF 93%, transparent 93%); }
 
   /* the true square: the same thing, larger */
-  .square .brand { top: 96px; gap: 14px; }
-  .square .brand .h { font-size: 62px; }
-  .square .brand .w { font-size: 40px; }
-  .square .stage { width: 940px; margin-left: -470px; padding-top: 50px; }
-  .square h1 { font-size: calc(var(--size, 62px) * 1.62); }
+  .square .brand { top: 104px; gap: 14px; }
+  .square .brand .h { font-size: 66px; }
+  .square .brand .w { font-size: 44px; }
+  .square .stage { width: 960px; margin-left: -480px; padding-top: 60px; }
+  .square h1 { font-size: calc(var(--size, 64px) * 1.6); }
 </style>
 </head>
 <body>
@@ -43,20 +41,25 @@
   <div class="stage"><h1 id="line"></h1></div>
 
 <script>
+  // ground = the page's own colour field on the site. On orange and pink the orange heart would vanish and deep pink
+  // would not read, so there the heart is white and "Meets" is ink (as in the site's header over the pink About page).
+  var YELLOW = { ground: '#FFD166' }, ORANGE = { ground: '#FF8C42', heart: '#FFFFFF', meets: '#171717' }, PINK = { ground: '#FF5FA2', heart: '#FFFFFF', meets: '#171717' };
   var PAGES = {
-    home:  { line: 'When did you last meet someone who <span class="g">isn’t a colleague?</span>', size: 62 },
+    // the first screen of the homepage, line for line
+    home:  { look: YELLOW, lines: ['When did you last', 'meet someone who', '<mark>isn’t a colleague?</mark>'], size: 66 },
     // No month in this one (Anna, 20 Nov 2026: "month-agnostic"), so it never needs changing when a round opens or closes.
-    join:  { line: 'Want in for <span class="g own">the next round?</span>', size: 84, sq: 74 },   // sq: a smaller base for the square, so the long line keeps its side margins
-    about: { line: 'Made by the creators of <span class="g own">The Awesome Marketers</span>', size: 52 },
-    data:  { line: 'What happens to <span class="g">your data</span>', size: 84 }
+    join:  { look: ORANGE, lines: ['Want in for', '<mark>the next round?</mark>'], size: 86, sq: 78 },   // sq: a smaller base for the square, so the long line keeps its side margins
+    about: { look: PINK, lines: ['Made by the creators of', '<mark>The Awesome Marketers</mark>'], size: 54, sq: 50 },
+    data:  { look: YELLOW, lines: ['What happens to', '<mark>your data</mark>'], size: 86, sq: 72 }
   };
   var parts = location.hash.replace('#', '').split(',');
-  var page = PAGES[parts[0]] || PAGES.home;
-  if (parts[1] === 'square') { document.documentElement.className = 'square'; document.body.className = 'square'; }
+  var page = PAGES[parts[0]] || PAGES.home, square = parts[1] === 'square';
+  if (square) { document.documentElement.className = 'square'; document.body.className = 'square'; }
+  for (var k in page.look) document.body.style.setProperty('--' + k, page.look[k]);
   var line = document.getElementById('line');
-  line.innerHTML = page.line;
-  line.style.setProperty('--size', ((parts[1] === 'square' && page.sq) || page.size) + 'px');
-  if (parts[1] !== 'square') line.style.fontSize = page.size + 'px';
+  line.innerHTML = page.lines.map(function (l) { return '<span>' + l + '</span>'; }).join('');
+  line.style.setProperty('--size', ((square && page.sq) || page.size) + 'px');
+  if (!square) line.style.fontSize = page.size + 'px';
 </script>
 </body>
 </html>
