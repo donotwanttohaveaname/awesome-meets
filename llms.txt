@@ -1,6 +1,6 @@
 # Awesome Meets
 
-> Awesome Meets is one-to-one networking in Helsinki. It introduces people to someone new from their field, and the two meet in person over lunch, coffee or a walk.
+> Awesome Meets is one-to-one networking in Helsinki and beyond. It introduces people to someone new from their field, and the two meet in person over lunch, coffee or a walk.
 
 Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an English-speaking marketing community founded in Helsinki in 2019. It is not an event and not an app: each person is matched with one other person at a time.
 
@@ -9,18 +9,18 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 1. You tell Awesome Meets about your interests, your industry and your profession.
 2. Every person in the community is reviewed before they are matched.
 3. You are matched with someone you have something in common with, never at random.
-4. The two of you meet in person in Helsinki.
+4. The two of you meet in person.
 
 ## Facts
 
-- City: Helsinki, Finland. A waitlist is open for people in other cities.
+- Where: it started in Helsinki, Finland, and for now a match is guaranteed only in the Helsinki region. Sign-ups are open from anywhere in Finland, and since December 2026 from Sweden (Stockholm), Belgium (Ghent, Antwerp, Brussels) and anywhere else: there it is only just rolling out, so a match is not guaranteed yet.
 - Round one: October 2026, for marketers from The Awesome Marketers community. 40 people joined.
 - Rounds so far: October, November and December 2026. Sign-ups are open all the time; each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round (January 2027: cut-off Wednesday 6 January, matches by Monday 11 January).
-- Awesome Meets is not only for marketers: it is for anyone working in Finland, including tech professionals and internationals working in Finland.
+- Awesome Meets is not only for marketers: it is for anyone who wants to meet someone new who isn't a colleague, including tech professionals and internationals.
 
 ## Pages
 
-- [Home](https://awesomemeets.com/): what Awesome Meets is and the two waitlists
+- [Home](https://awesomemeets.com/): what Awesome Meets is, how it went so far and how it works
 - [Join](https://awesomemeets.com/join/): the sign-up form, with the cut-off date of the current round
 - [About](https://awesomemeets.com/about/): who runs it, and answers to common questions
 - [Data policy](https://awesomemeets.com/data/): what is collected, who sees it, how long it is kept
