@@ -112,28 +112,9 @@
   window.addEventListener('resize', track);
   track();
 
-  // ---- phones: dots under the messages, so it is clear there are more to swipe to
+  // ---- the reviews: a board of messages and photos (next.css lays it out; the pointer play is further down). On a
+  //      phone it is one pile down the page, so there is no row to swipe and no dots under it any more.
   var chat = document.querySelector('.nx-chat');
-  if (chat) {
-    var msgs = [].slice.call(chat.children);
-    var dots = document.createElement('div');
-    dots.className = 'nx-dots';
-    dots.setAttribute('aria-hidden', 'true');
-    msgs.forEach(function () { dots.appendChild(document.createElement('i')); });
-    chat.parentNode.insertBefore(dots, chat.nextSibling);
-    var paint = function () {
-      // the photo is shown first on a phone (CSS order), so sort by where each message really is
-      var order = msgs.slice().sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
-      var at = 0, best = Infinity, left = chat.scrollLeft + chat.getBoundingClientRect().left;
-      order.forEach(function (m, i) { var d = Math.abs(m.getBoundingClientRect().left + chat.scrollLeft - left); if (d < best) { best = d; at = i; } });
-      if (chat.scrollLeft + chat.clientWidth >= chat.scrollWidth - 4) at = order.length - 1;   // swiped to the end: the last message, even when it cannot reach the left edge
-      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === at); });
-    };
-    var waiting = false;
-    chat.addEventListener('scroll', function () { if (waiting) return; waiting = true; requestAnimationFrame(function () { waiting = false; paint(); }); }, { passive: true });
-    paint();
-    if (chat.scrollWidth > chat.clientWidth + 4) chat.tabIndex = 0;   // a swipe row on a phone: reachable with the keyboard too
-  }
 
   // ---- phones: the button docked at the bottom. It shows after the first screen and steps aside whenever the first
   //      screen, the reply's own button, the last screen or the footer is on screen.
@@ -196,15 +177,15 @@
       if (bubble && canMove) bubble.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.2, 1.2, .4, 1)' });
     });
   });
-  // (The messages do not take turns any more. On 4 Dec 2026 they did for a few hours, to keep the screen to one window;
-  //  Anna: "i want both to be shown" about the photos, then "i want all the reviews also listed". Every message and both
-  //  photos are simply in the page now, and next.css lays them out.)
+  // (The messages do not take turns. On 4 Dec 2026 they did for a few hours, to keep the screen to one window; Anna:
+  //  "i want both to be shown" about the photos, then "i want all the reviews also listed". Every message and both
+  //  photos are simply in the page, and next.css sticks them on a board.)
 
   // ... and the last line of "Why bother?" answers a press too
   var happy = document.querySelector('.nx-why__last mark');
   if (happy) happy.addEventListener('click', function (e) { hearts(e.clientX, e.clientY, 9); });
 
-  // ---- the messages drift a little apart as the pointer moves over them (a mouse only)
+  // ---- the board, with a mouse: the pieces drift a little apart as the pointer moves over them ...
   if (chat && canMove && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var aim = { x: 0, y: 0 }, now = { x: 0, y: 0 }, drifting = 0;
     var drift = function () {
@@ -222,7 +203,59 @@
       if (!drifting) drifting = requestAnimationFrame(drift);
     });
     chat.addEventListener('pointerleave', function () { aim.x = 0; aim.y = 0; if (!drifting) drifting = requestAnimationFrame(drift); });
+
+    // ... and every piece can be picked up: it follows the pointer, leans the way it is pulled, and springs back to its
+    //     place when let go (so nothing stays covered). The heart on its corner is still a button, not a handle.
+    all('.nx-board .nx-msg').forEach(function (msg) {
+      var hold = null, back = null;
+      msg.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      msg.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.nx-love')) return;
+        var at = (getComputedStyle(msg).translate || '').split(' ');   // where the drift has it right now
+        hold = { x: e.clientX, y: e.clientY, ox: parseFloat(at[0]) || 0, oy: parseFloat(at[1]) || 0, moved: false };
+        try { msg.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      msg.addEventListener('pointermove', function (e) {
+        if (!hold) return;
+        var dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+        if (!hold.moved) {
+          if (Math.abs(dx) + Math.abs(dy) < 5) return;
+          hold.moved = true;
+          if (back) back.cancel();
+          msg.classList.add('is-held');
+        }
+        msg.style.translate = (hold.ox + dx).toFixed(1) + 'px ' + (hold.oy + dy).toFixed(1) + 'px';
+        msg.style.rotate = Math.max(-10, Math.min(10, dx * .045)).toFixed(2) + 'deg';
+      });
+      var drop = function () {
+        if (!hold) return;
+        var moved = hold.moved;
+        hold = null;
+        if (!moved) return;
+        var from = msg.style.translate;
+        msg.classList.remove('is-held');
+        msg.style.translate = '';
+        msg.style.rotate = '';
+        back = msg.animate([{ translate: from, offset: 0 }], { duration: 720, easing: 'cubic-bezier(.3, 1.6, .45, 1)' });
+      };
+      msg.addEventListener('pointerup', drop);
+      msg.addEventListener('pointercancel', drop);
+    });
   }
+
+  // ---- "Where are you?": the hearts on the city stickers beat one after the other, only while that screen is in view,
+  //      and a sticker lets a few hearts go when the pointer comes to it
+  var where = document.getElementById('where');
+  if (where && canWatch && !calm) new IntersectionObserver(function (es) { where.classList.toggle('is-live', es[0].isIntersecting); }, { threshold: .3 }).observe(where);
+  all('.nx-places li').forEach(function (li) {
+    var last = 0;
+    li.addEventListener('pointerenter', function () {
+      var t = Date.now(), pair = li.querySelector('.nx-pair');
+      if (t - last < 1500 || !pair) return;
+      last = t;
+      heartsFrom(pair, 3);
+    });
+  });
 
   // ---- a number counts up to itself once, when its screen arrives. The line keeps its width while it runs.
   function countUp(el) {
@@ -275,6 +308,25 @@
     if (scene.id === 'said') all('.nx-answer strong').forEach(countUp);
   });
   arriveOn(all('.nx .prose > h2'));
+
+  // ---- the board of reviews is taller than a window, so its pieces do not arrive with their screen: each one is
+  //      pressed on when it is scrolled to, and pieces that come into view together land one after the other
+  if (canWatch && !calm) {
+    var pieces = all('.nx-board .nx-msg').filter(function (m) { return m.getBoundingClientRect().top > window.innerHeight * .92; });
+    if (pieces.length) {
+      var stick = new IntersectionObserver(function (entries) {
+        var k = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          stick.unobserve(e.target);
+          e.target.style.setProperty('--wait', (k++ * .11).toFixed(2) + 's');
+          e.target.classList.remove('nx-off');
+          e.target.classList.add('nx-on');
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      pieces.forEach(function (m) { m.classList.add('nx-off'); stick.observe(m); });
+    }
+  }
 
   // ---- "today" on the timeline keeps a quiet pulse, only while that screen is in view
   var how = document.getElementById('how');
