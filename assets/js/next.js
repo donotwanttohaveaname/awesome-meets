@@ -247,6 +247,8 @@
   //      and a sticker lets a few hearts go when the pointer comes to it
   var where = document.getElementById('where');
   if (where && canWatch && !calm) new IntersectionObserver(function (es) { where.classList.toggle('is-live', es[0].isIntersecting); }, { threshold: .3 }).observe(where);
+  // Every sticker is a link to the sign-up; when no round is open it goes to the waitlist on this page, like the bar.
+  if (document.documentElement.getAttribute('data-am-state') !== 'open') all('.nx-places a').forEach(function (a) { a.setAttribute('href', '#reply'); });
   all('.nx-places li').forEach(function (li) {
     var last = 0;
     li.addEventListener('pointerenter', function () {
