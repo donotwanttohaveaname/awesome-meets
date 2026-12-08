@@ -264,6 +264,10 @@
     // (Anna, 30 Nov 2026, on the phone version: "not looking good").
     function meeting(box) {
       box.textContent = '';
+      if (!o.length) {   // nobody left in the group: the others have a new match (Anna's last-call rule, 7 Dec 2026). The times still count.
+        box.appendChild(document.createTextNode(tie('The last day to keep your original match has passed. Pick your times anyway: if they fit someone who\'s still free in December, I\'ll match you and email you.')));
+        return;
+      }
       box.appendChild(document.createTextNode('You\'re meeting '));
       o.forEach(function (p, i) {
         if (i) box.appendChild(document.createTextNode(' and '));
@@ -272,7 +276,7 @@
       // "after-work" never breaks at its hyphen (U+2011), and the last two words stay together
       box.appendChild(document.createTextNode(tie(st.activity ? ' for ' + st.activity.replace(/-/g, '\u2011') + (st.areas ? ', in ' + st.areas : '') + '.' : '.')));
     }
-    var lead = $('plLead'), due = st.deadline ? ' Please answer by ' + st.deadline + '.' : '';
+    var lead = $('plLead'), due = st.deadline && o.length ? ' Please answer by ' + st.deadline + '.' : '';
     if (best.length) {
       lead.textContent = tie('Hi ' + st.me.first + '! ' + (last ? 'One tap on a time that suits you is enough.' : 'Tap each time that suits you, then add a few more below.') + due);
       meeting($('plWho'));
@@ -382,8 +386,8 @@
       $('plAny').checked = !!st.mine.any;
       $('plPhone').value = st.mine.phone || '';
     }
-    $('plPhoneHint').textContent = 'Totally optional. If you add it, only ' + and(others().map(function (p) { return p.first; })) + ' ' + (others().length > 1 ? 'see' : 'sees') + ' it, so you can reach each other on the day.';
-    var o = others(), hint = $('plWhereHint'), area = st.areas ? ' You ' + (st.size === 3 ? 'all' : 'both') + ' picked ' + st.areas + '.' : '';
+    $('plPhoneHint').textContent = 'Totally optional. If you add it, only ' + (others().length ? and(others().map(function (p) { return p.first; })) + ' ' + (others().length > 1 ? 'see' : 'sees') : 'the people you\'re matched with see') + ' it, so you can reach each other on the day.';
+    var o = others(), hint = $('plWhereHint'), area = st.areas ? ' You ' + (st.size === 3 ? 'all ' : st.size === 2 ? 'both ' : '') + 'picked ' + st.areas + '.' : '';
     $('plAnyBox').hidden = !!st.needPlace;
     if (st.needPlace) {
       $('plAny').checked = false;
@@ -468,7 +472,7 @@
     $('plChange').hidden = true; $('plReopen').hidden = true; $('plResend').hidden = true;
     var trio = st.size === 3;
     if (s.state === 'set') {
-      $('plDoneTitle').textContent = s.two ? 'It\'s set 🧡' : 'You all decided on a time to meet 🧡';
+      $('plDoneTitle').textContent = s.two || s.fresh ? 'It\'s set 🧡' : 'You all decided on a time to meet 🧡';   // fresh: a new match with a time Anna set (8 Dec 2026)
       lead.textContent = 'I\'ve emailed ' + (trio ? 'all of you' : 'you both') + ' the details.' + janLine;
       set.appendChild(el('p', '', '🗓️ ')).appendChild(el('strong', '', s.when));
       var place = el('p', '', '📍 ');
@@ -502,7 +506,9 @@
       $('plChange').hidden = false;
     } else {
       $('plDoneTitle').textContent = 'Your answers are in 🧡';
-      lead.textContent = (s.waiting && s.waiting.length ? 'Waiting for ' + and(s.waiting) + '. ' : '') + 'As soon as everyone has answered, I\'ll email ' + (trio ? 'you all' : 'you both') + ' the time and the place.' + janLine;
+      // solo: nobody left in the group to plan with (they have a new match, or are sitting December out); Anna matches by hand
+      lead.textContent = st.solo ? tie('If your times fit someone who\'s still free in December, I\'ll match you and email you.' + janLine)
+        : (s.waiting && s.waiting.length ? 'Waiting for ' + and(s.waiting) + '. ' : '') + 'As soon as everyone has answered, I\'ll email ' + (trio ? 'you all' : 'you both') + ' the time and the place.' + janLine;
       $('plChange').textContent = 'Change my answers';
       $('plChange').hidden = false;
     }
@@ -729,6 +735,8 @@
         }
         if (preview === 'set') s.status = { state: 'set', when: 'Thursday 3 December at 5PM', place: 'Kamppi, 5th floor', by: 'default' };
         if (preview === 'agreed') s.status = { state: 'agreed', by: 'George' };
+        if (preview === 'fresh') s.status = { state: 'set', when: 'Monday 14 December at 6PM', place: 'Kamppi, 5th floor', by: 'default', fresh: true };   // a new match with a time Anna set
+        if (preview === 'solo') { s.size = 1; s.people = s.people.slice(0, 1); s.solo = true; s.offer = [{ name: 'Kamppi, 5th floor', by: 'default' }]; }   // the others have a new match
         if (preview === 'none') s.status = { state: 'none', waiting: [], near: [{ when: dayLabel(d1) + ', 5PM', who: ['George', 'Isla'] }] };
         if (preview === 'none' && wantPairs) s.pairs = { chosen: fakePairs, pal: 'George', other: 'Isla' };   // /plan/?preview=none&a=pairs
         if (p.step === 'pairs' && s.pairs) { fakePairs = true; s.pairs.chosen = true; }
@@ -742,7 +750,7 @@
           // like the backend: everyone answered and a time fits, so it's set; two answered and nothing fits: "no match yet"
           var ao = s.people.slice(1).filter(function (x) { return x.answered; });
           var fits = p.times.filter(function (t) { return ao.every(function (x) { return x.times.indexOf(t) > -1; }); });
-          if (ao.length === s.people.length - 1 && fits.length && preview !== 'pair') {
+          if (s.people.length > 1 && ao.length === s.people.length - 1 && fits.length && preview !== 'pair') {
             var fd = dayOf(fits[0].split(' ')[0]);
             s.status = { state: 'set', when: WDL[fd.getUTCDay()] + ' ' + fd.getUTCDate() + ' ' + MONTHS[fd.getUTCMonth()] + ' at ' + fits[0].split(' ')[1], place: p.works[0] || p.places[0] || 'Kamppi, 5th floor', by: p.works[0] ? 'default' : 'Olivia' };
           } else if (ao.length && ao.length < s.people.length - 1 && !fits.length) {
