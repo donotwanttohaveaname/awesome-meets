@@ -260,7 +260,7 @@ STEPS = '''      <ol class="nx-steps">
 def city_page(c):
     name, slug = c['name'], c['slug']
     url = SITE + 'networking-%s/' % slug
-    title = 'Networking in %s for people in tech | Awesome Meets' % name
+    title = 'Networking in %s for professionals | Awesome Meets' % name
     capital = c['tier'] == 'capital'
     graph = [ORG,
              {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": c['description'], "isPartOf": {"@id": SITE + "#site"},

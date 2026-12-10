@@ -1,5 +1,5 @@
 {
-  "_about": "What tools/build_pages.py writes the Reviews page and the city pages from. Every fact here is from Anna's Sheet (totals only, test rows left out) or from the site itself; the day they were counted is in `checked`. A review goes in only when the Feedback tab says OK to share publicly = yes, word for word, with the public name, job and company the person gave. HTML is allowed in the texts (&nbsp; before a last word, <mark> for the marker). City pages say what Awesome Meets is in that city, how it works and the practical things (where people meet, travelling to Helsinki). They never recite sign-up history: who signed up when, which round, what was matched where (Anna, 8 Dec 2026: \"no need to be these specific, dont say this type of stuff\"). The Reviews page keeps all reviews together in one wall, not by month (Anna, 8 Dec 2026: \"dont separate reviews by month, keep them together\"), and says the share of 9s and 10s as a percentage, without the count of each score or the day it was counted. No train or travel times on the city pages (Anna, 10 Dec 2026: \"we dont need train times on the city pages\").",
+  "_about": "What tools/build_pages.py writes the Reviews page and the city pages from. Every fact here is from Anna's Sheet (totals only, test rows left out) or from the site itself; the day they were counted is in `checked`. A review goes in only when the Feedback tab says OK to share publicly = yes, word for word, with the public name, job and company the person gave. HTML is allowed in the texts (&nbsp; before a last word, <mark> for the marker). City pages say what Awesome Meets is in that city, how it works and the practical things (where people meet, travelling to Helsinki). They never recite sign-up history: who signed up when, which round, what was matched where (Anna, 8 Dec 2026: \"no need to be these specific, dont say this type of stuff\"). The Reviews page keeps all reviews together in one wall, not by month (Anna, 8 Dec 2026: \"dont separate reviews by month, keep them together\"), and says the share of 9s and 10s as a percentage, without the count of each score or the day it was counted. No train or travel times on the city pages (Anna, 10 Dec 2026: \"we dont need train times on the city pages\"). Awesome Meets is professional networking, not only tech (Anna, 10 Dec 2026: \"it's not just tech but a lot of them are in tech, it's just professional networking\"): say \"professional networking\" and mention tech only as \"a lot of them in tech\".",
   "checked": "2026-12-08",
   "checkedLong": "8 December 2026",
   "ratings": {
@@ -83,8 +83,8 @@
       "name": "Helsinki",
       "tone": "y",
       "tier": "capital",
-      "description": "One-to-one networking in Helsinki for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Helsinki for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. In the Helsinki region <mark>a match is&nbsp;guaranteed.</mark>",
+      "description": "One-to-one professional networking in Helsinki. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Helsinki. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. In the Helsinki region <mark>a match is&nbsp;guaranteed.</mark>",
       "waiting": "Someone in Helsinki",
       "rowsTitle": "What it’s like in&nbsp;Helsinki",
       "rows": [
@@ -102,7 +102,7 @@
         ],
         [
           "Who you’ll&nbsp;meet.",
-          "People who work in tech, from juniors to founders: marketers, founders, sales people, designers, engineers and people in finance, HR and&nbsp;data."
+          "Professionals from juniors to founders, a lot of them in tech: marketers, founders, sales people, designers, engineers and people in finance, HR and&nbsp;data."
         ]
       ],
       "faq": [
@@ -116,7 +116,7 @@
         ],
         [
           "Who signs up for Awesome Meets in Helsinki?",
-          "People who work in tech, from juniors to founders: marketers, founders, sales people, designers, engineers and people in finance, HR and data."
+          "Professionals from juniors to founders, a lot of them in tech: marketers, founders, sales people, designers, engineers and people in finance, HR and data."
         ],
         [
           "When is the next networking round in Helsinki?",
@@ -129,8 +129,8 @@
       "name": "Espoo",
       "tone": "o",
       "tier": "capital",
-      "description": "One-to-one networking in Espoo for people in tech. Tick Espoo Keilaniemi in the Awesome Meets form and I match you with someone new for lunch or a coffee.",
-      "answer": "Awesome Meets is one-to-one networking in Espoo for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. Espoo is part of the Helsinki region, where <mark>a match is&nbsp;guaranteed.</mark>",
+      "description": "One-to-one professional networking in Espoo. Tick Espoo Keilaniemi in the Awesome Meets form and I match you with someone new for lunch or a coffee.",
+      "answer": "Awesome Meets is one-to-one professional networking in Espoo. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. Espoo is part of the Helsinki region, where <mark>a match is&nbsp;guaranteed.</mark>",
       "waiting": "Someone in Espoo",
       "rowsTitle": "What it’s like in&nbsp;Espoo",
       "rows": [
@@ -171,8 +171,8 @@
       "name": "Tampere",
       "tone": "p",
       "tier": "tampere",
-      "description": "One-to-one networking in Tampere for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Tampere for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Tampere.</mark>",
+      "description": "One-to-one professional networking in Tampere. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Tampere. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Tampere.</mark>",
       "waiting": "Someone in Tampere",
       "rowsTitle": "What it’s like in&nbsp;Tampere",
       "rows": [
@@ -217,8 +217,8 @@
       "name": "Turku",
       "tone": "y",
       "tier": "other",
-      "description": "One-to-one networking in Turku for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Turku for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Turku.</mark>",
+      "description": "One-to-one professional networking in Turku. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Turku. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Turku.</mark>",
       "waiting": "Someone in Turku",
       "rowsTitle": "What it’s like in&nbsp;Turku",
       "rows": [
@@ -263,8 +263,8 @@
       "name": "Oulu",
       "tone": "o",
       "tier": "other",
-      "description": "One-to-one networking in Oulu for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Oulu for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Oulu.</mark>",
+      "description": "One-to-one professional networking in Oulu. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Oulu. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Oulu.</mark>",
       "waiting": "Someone in Oulu",
       "rowsTitle": "What it’s like in&nbsp;Oulu",
       "rows": [
@@ -309,8 +309,8 @@
       "name": "Jyväskylä",
       "tone": "p",
       "tier": "other",
-      "description": "One-to-one networking in Jyväskylä for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Jyväskylä for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Jyväskylä.</mark>",
+      "description": "One-to-one professional networking in Jyväskylä. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Jyväskylä. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Jyväskylä.</mark>",
       "waiting": "Someone in Jyväskylä",
       "rowsTitle": "What it’s like in&nbsp;Jyväskylä",
       "rows": [
@@ -355,8 +355,8 @@
       "name": "Lahti",
       "tone": "y",
       "tier": "other",
-      "description": "One-to-one networking in Lahti for people in tech. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
-      "answer": "Awesome Meets is one-to-one networking in Lahti for people who work in tech. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Lahti.</mark>",
+      "description": "One-to-one professional networking in Lahti. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Lahti. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Lahti.</mark>",
       "waiting": "Someone in Lahti",
       "rowsTitle": "What it’s like in&nbsp;Lahti",
       "rows": [
