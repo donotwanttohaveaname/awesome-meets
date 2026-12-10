@@ -1277,3 +1277,131 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx-plan .plan-slot span.pl-cell, .nx-plan .pl-offer .am-option, .nx-plan .plan-any, .nx-plan .pl-tile__yes { transition: none; }
   .nx-plan .plan-slot:active span.pl-cell, .nx-plan .pl-tile__yes:active { transform: none; }
 }
+
+/* =====================================================================================================================
+   The Reviews page (/reviews/) and the city pages (/networking-<city>/), 8 Dec 2026. Anna: "i want a new page on the
+   website 'reviews', make it a really cool page" and "pages for main finnish cities as programmatic seo, keyword
+   networking helsinki, networking tampere and so on". Both are written by tools/build_pages.py from tools/pages.json and
+   live in the same world as the homepage: one big line on a colour field, the white marker, the answer bar, the tilted
+   messages. New here: one heart per rating (filled as high as the score), and the two round places of a city sticker,
+   made big: someone who is waiting there, and the place that is free for you.
+   ===================================================================================================================== */
+.nx-reviews { --hero: var(--yellow); }
+.nx-city--o { --hero: var(--orange); }
+.nx-city--p { --hero: var(--pink); }
+.nx-city--o .nx-header .logo__word span, .nx-city--p .nx-header .logo__word span { color: var(--ink); }
+.nx-city--o .nx-header .logo img, .nx-city--p .nx-header .logo img { filter: brightness(0) invert(1); }   /* the orange heart would vanish on orange and pink */
+
+/* ---------- the first screen ---------- */
+.nx-top { display: flex; align-items: center; min-height: calc(100vh - var(--head)); min-height: calc(100svh - var(--head)); padding-block: clamp(14px, 3.6vh, 48px) clamp(20px, 4.4vh, 52px); background: var(--hero); }
+.nx-top__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 3.6vh, 40px); }
+.nx-top h1 { font-size: clamp(2rem, min(7.1vw, 10.4vh), 6rem); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: initial; }
+.nx-top h1 span { display: block; white-space: nowrap; }
+.nx-top mark { padding: 0 .06em; background: linear-gradient(transparent 56%, rgba(255, 255, 255, .92) 56%, rgba(255, 255, 255, .92) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.nx-top .nx-answer { max-width: 50ch; margin-top: 0; text-wrap: pretty; }
+.nx-top .nx-bars { max-width: 1100px; }
+.nx-top .nx-bar--tall { min-height: clamp(84px, 15vh, 140px); }
+
+/* ---------- one heart per rating: each is filled as high as its score ---------- */
+.nx-hearts { display: grid; grid-template-columns: repeat(var(--n, 31), minmax(0, 1fr)); gap: clamp(3px, .55vw, 9px); margin: 0; padding: 0; list-style: none; }   /* one line on a computer (Anna, 10 Dec 2026: "make it only one line of hearts"); --n is how many there are */
+.nx-hearts li { position: relative; width: 100%; max-width: 56px; aspect-ratio: 17 / 16.2; filter: drop-shadow(0 2px 0 rgba(120, 66, 0, .28)); }
+.nx-hearts li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--pink-deep) calc(var(--s) * 10%), #FFFFFF 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.5 4.3 17 16.2' preserveAspectRatio='none'%3E%3Cpath d='M12 20.5C9.2 16.6 3.5 13.9 3.5 8.9 3.5 6.2 5.6 4.3 8 4.3c1.7 0 3.1.9 4 2.4.9-1.5 2.3-2.4 4-2.4 2.4 0 4.5 1.9 4.5 4.6 0 5-5.7 7.7-8.5 11.6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.5 4.3 17 16.2' preserveAspectRatio='none'%3E%3Cpath d='M12 20.5C9.2 16.6 3.5 13.9 3.5 8.9 3.5 6.2 5.6 4.3 8 4.3c1.7 0 3.1.9 4 2.4.9-1.5 2.3-2.4 4-2.4 2.4 0 4.5 1.9 4.5 4.6 0 5-5.7 7.7-8.5 11.6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.nx-hearts li::after { content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px; padding: 5px 10px; border-radius: 10px; background: var(--ink); color: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: .85rem; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .16s ease, translate .25s var(--out); }
+@media (hover: hover) { .nx-hearts li:hover { z-index: 2; } .nx-hearts li:hover::after { opacity: 1; translate: -50% 0; } .nx-hearts li:hover::before { scale: 1.14; } }
+.nx-hearts li::before { transition: scale .3s var(--pop); }
+@media (prefers-reduced-motion: no-preference) {
+  .nx-hearts li { animation: nxHeartIn .55s var(--pop) calc(var(--i) * 34ms + .25s) backwards; }
+}
+@keyframes nxHeartIn { from { opacity: 0; scale: .2; rotate: -24deg; } }
+
+/* ---------- a part of the page that is as tall as what it holds ---------- */
+.nx-part { padding-block: clamp(40px, 9vh, 112px); background: var(--page); }
+.nx-part--field { background: var(--pink); }
+.nx-part--sun { background: var(--yellow); }
+.nx-part h2 { font-size: clamp(2.3rem, min(6.6vw, 10.4vh), 6rem); font-weight: 700; line-height: .98; letter-spacing: -.04em; }
+.nx-part .nx-answer { max-width: 56ch; text-wrap: pretty; }
+.nx-part--field .nx-why__lines p { color: var(--ink); }
+.nx-part--field .nx-answer mark, .nx-part--sun .nx-answer mark { background: linear-gradient(transparent 56%, rgba(255, 255, 255, .92) 56%, rgba(255, 255, 255, .92) 92%, transparent 92%); }
+.nx-part .nx-board { margin-top: clamp(30px, 6.4vh, 68px); }
+.nx-part .nx-why__lines { margin-top: clamp(22px, 5vh, 56px); }
+.nx-part .nx-why__lines > div:last-child { border-bottom: 2px solid var(--ink); }
+.nx-more { display: inline-block; margin-top: clamp(26px, 5vh, 52px); font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.15rem, min(1.9vw, 3.4vh), 1.7rem); letter-spacing: -.025em; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nx-more:hover { color: var(--pink-deep); }
+
+/* a message on a colour field is white, with the yellow marker */
+.nx-msg--w blockquote { background: #FFFFFF; }
+.nx-msg--w mark { background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%); }
+.nx-msg--w .nx-face { background: #FFFFFF; }
+.nx-part--field .nx-msg figcaption, .nx-part--sun .nx-msg figcaption { color: var(--ink); }
+@media (min-width: 901px) {
+  /* on these pages a piece carries its own place: --col, --row and --r, written by tools/build_pages.py */
+  .nx-board--free .nx-msg { grid-column: var(--col); grid-row: var(--row, auto); align-self: var(--self, start); }
+  .nx-msg--big blockquote { font-size: clamp(1.3rem, min(2.6vw, 4.5vh), 2.4rem); line-height: 1.16; letter-spacing: -.032em; }
+  .nx-msg--mid blockquote { font-size: clamp(1.15rem, min(2.2vw, 3.8vh), 2rem); line-height: 1.2; letter-spacing: -.028em; }
+}
+
+/* ---------- questions people ask, beside their heading ---------- */
+.nx-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: start; gap: clamp(18px, 4vw, 64px); }
+.nx-faq h2 { font-size: clamp(1.9rem, min(4.4vw, 7.6vh), 4rem); }
+.nx-faq .faq details p { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.6; color: var(--gray-800); padding-bottom: clamp(14px, 2.4vh, 20px); }
+
+/* ---------- "your turn": the sign-up bar beside a photo ---------- */
+.nx-turn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
+.nx-turn .nx-bars { margin-top: clamp(18px, 4vh, 40px); }
+.nx-turn .nx-msg { --r: 3deg; margin: 0; }
+.nx-msg--me .nx-photo p { background: var(--pink); rotate: -2deg; }
+
+/* ---------- a city's first screen: someone who is waiting there, and the place that is free ---------- */
+.nx-city .nx-top__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(20px, 4vw, 72px); }
+.nx-city .nx-top h1, .nx-city .nx-top .nx-bars { grid-column: 1 / -1; }   /* the big line across, then the answer with the two round places beside it */
+.nx-city .nx-top .nx-bars { max-width: none; }
+.nx-duo { --d: clamp(120px, min(16vw, 30vh), 250px); display: flex; margin: 0; rotate: 5deg; }
+.nx-duo span { box-sizing: border-box; display: grid; place-items: center; align-content: center; width: var(--d); height: var(--d); border-radius: 50%; font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--d) * .135); line-height: 1.1; letter-spacing: -.03em; text-align: center; }
+.nx-duo span:first-child { position: relative; z-index: 1; background: #FFFFFF; box-shadow: 0 2px 0 rgba(23, 23, 23, .06), 0 26px 36px -24px rgba(23, 23, 23, .65); }
+.nx-duo span:first-child::before { content: ""; width: 44%; aspect-ratio: 17 / 16.2; margin-bottom: 6%; background: var(--pink-deep);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.5 4.3 17 16.2' preserveAspectRatio='none'%3E%3Cpath d='M12 20.5C9.2 16.6 3.5 13.9 3.5 8.9 3.5 6.2 5.6 4.3 8 4.3c1.7 0 3.1.9 4 2.4.9-1.5 2.3-2.4 4-2.4 2.4 0 4.5 1.9 4.5 4.6 0 5-5.7 7.7-8.5 11.6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.5 4.3 17 16.2' preserveAspectRatio='none'%3E%3Cpath d='M12 20.5C9.2 16.6 3.5 13.9 3.5 8.9 3.5 6.2 5.6 4.3 8 4.3c1.7 0 3.1.9 4 2.4.9-1.5 2.3-2.4 4-2.4 2.4 0 4.5 1.9 4.5 4.6 0 5-5.7 7.7-8.5 11.6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.nx-duo span:last-child { margin-left: calc(var(--d) * -.16); border: 4px dashed var(--ink); font-size: calc(var(--d) * .2); transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+@media (hover: hover) { .nx-top:hover .nx-duo span:last-child { border-style: solid; background: var(--ink); color: #FFFFFF; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nx-duo span:first-child::before { animation: nxBeat 1.7s ease-in-out infinite; }
+}
+
+/* ---------- the other cities, as stickers that lead to their own pages ---------- */
+.nx-towns { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.9vh, 18px) clamp(8px, 1.1vw, 16px); margin: clamp(16px, 3.6vh, 36px) 0 0; padding: 0; list-style: none; }
+.nx-towns li { border-radius: 999px; background: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, min(2.05vw, 3.5vh), 1.85rem); line-height: 1.2; letter-spacing: -.025em; white-space: nowrap; box-shadow: 0 1px 0 rgba(23, 23, 23, .06), 0 14px 20px -14px rgba(120, 66, 0, .75); rotate: var(--r, 0deg); transition: rotate .45s var(--pop), scale .45s var(--pop); }
+.nx-towns li:nth-child(3n+2) { background: var(--pink); }
+.nx-towns li:nth-child(3n) { background: var(--orange); }
+.nx-towns li:nth-child(4n+1) { --r: -2.2deg; } .nx-towns li:nth-child(4n+2) { --r: 1.8deg; } .nx-towns li:nth-child(4n+3) { --r: -1.2deg; } .nx-towns li:nth-child(4n) { --r: 2.4deg; }
+.nx-towns a { display: block; padding: .42em 1.05em; border-radius: inherit; color: var(--ink); text-decoration: none; }
+.nx-towns li:active { scale: .96; transition-duration: .08s; }
+@media (hover: hover) { .nx-towns li:hover { rotate: 0deg; scale: 1.07; } }
+.nx-part--sun .nx-bars { margin-top: clamp(22px, 4.6vh, 48px); }
+
+/* ---------- the footer's row of city pages ---------- */
+/* "Cities" opens the list of city pages (Anna, 10 Dec 2026: "make it expandable menu 'cities' in the footer") */
+.site-footer__cities { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--gray-200, #E5E5E5); }
+.site-footer__cities summary { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; font-size: .95rem; color: var(--gray-700); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
+.site-footer__cities summary::-webkit-details-marker { display: none; }
+.site-footer__cities summary::after { content: "+"; font-family: var(--font-heading); font-weight: 500; font-size: 1.15rem; line-height: 1; }
+.site-footer__cities[open] summary::after { content: "\2212"; }
+.site-footer__cities summary:hover { color: var(--pink-deep); }
+.site-footer__cities nav { margin-top: 10px; }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 900px) {
+  .nx-top { min-height: 0; padding-block: 26px 34px; }
+  .nx-reviews .nx-top { min-height: calc(100svh - var(--head)); }
+  .nx-top h1 { font-size: clamp(2rem, 10.4vw, 4rem); }
+  .nx-top h1 span { white-space: normal; }
+  .nx-city .nx-top__in { grid-template-columns: minmax(0, 1fr); }
+  .nx-duo { --d: clamp(104px, 30vw, 150px); justify-self: start; margin: 6px 0 2px 6px; }
+  .nx-faq, .nx-turn { grid-template-columns: minmax(0, 1fr); }
+  .nx-turn .nx-msg { width: min(92%, 440px); }
+  .nx-part .nx-why__lines > div { grid-template-columns: minmax(0, 1fr); }
+  .nx-hearts { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; max-width: 420px; }   /* a phone: rows of eight, so the hearts stay big enough to read */
+  .nx-hearts li { max-width: none; }
+  .nx-hearts li::after { display: none; }   /* no pointer here, and the label of a heart at the edge would widen the page */
+}

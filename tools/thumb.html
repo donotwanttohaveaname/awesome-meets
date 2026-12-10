@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Share thumbnails for awesomemeets.com. One template, four pages, two shapes.
-     Open with  thumb.html#home  |  #join  |  #about  |  #data   and add  ,square  for the 1080x1080 version.
+     Open with  thumb.html#home  |  #join  |  #about  |  #data  |  #reviews  |  #networking-<city>   and add  ,square  for the 1080x1080 version.
      Rendered to PNG by tools/render_thumbs.sh (headless Chrome, from a temporary copy).
      The look of the site since "The big answer" (Anna, 4 Dec 2026: "social share for this website is old, update all
      social shares and thumbnails to fit the new vibe"): one flat brand colour to the edges, the name, and one big line
@@ -50,7 +50,16 @@
     // No month in this one (Anna, 20 Nov 2026: "month-agnostic"), so it never needs changing when a round opens or closes.
     join:  { look: ORANGE, lines: ['Want in for', '<mark>the next round?</mark>'], size: 86, sq: 78 },   // sq: a smaller base for the square, so the long line keeps its side margins
     about: { look: PINK, lines: ['Made by the creators of', '<mark>The Awesome Marketers</mark>'], size: 54, sq: 50 },
-    data:  { look: YELLOW, lines: ['What happens to', '<mark>your data</mark>'], size: 86, sq: 72 }
+    data:  { look: YELLOW, lines: ['What happens to', '<mark>your data</mark>'], size: 86, sq: 72 },
+    // the Reviews page and the city pages (10 Dec 2026): their own first line
+    reviews: { look: PINK, lines: ['Reviews,', '<mark>word for word</mark>'], size: 88, sq: 76 },
+    'networking-helsinki': { look: YELLOW, lines: ['Networking', 'in Helsinki,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-espoo': { look: ORANGE, lines: ['Networking', 'in Espoo,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-tampere': { look: PINK, lines: ['Networking', 'in Tampere,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-turku': { look: YELLOW, lines: ['Networking', 'in Turku,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-oulu': { look: ORANGE, lines: ['Networking', 'in Oulu,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-jyvaskyla': { look: PINK, lines: ['Networking', 'in Jyväskylä,', '<mark>one person at a time</mark>'], size: 58, sq: 54 },
+    'networking-lahti': { look: YELLOW, lines: ['Networking', 'in Lahti,', '<mark>one person at a time</mark>'], size: 58, sq: 54 }
   };
   var parts = location.hash.replace('#', '').split(',');
   var page = PAGES[parts[0]] || PAGES.home, square = parts[1] === 'square';

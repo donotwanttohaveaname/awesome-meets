@@ -16,6 +16,7 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 - Where: it started in Helsinki, Finland, and for now a match is guaranteed only in the Helsinki region. Sign-ups are open from anywhere in Finland, and since December 2026 from Sweden (Stockholm), Belgium (Ghent, Antwerp, Brussels) and anywhere else: there it is only just rolling out, so a match is not guaranteed yet.
 - Round one: October 2026, for marketers from The Awesome Marketers community. 40 people joined.
 - Rounds so far: October, November and December 2026. Sign-ups are open all the time; each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round (January 2027: cut-off Wednesday 6 January, matches by Monday 11 January).
+- Ratings: after a meetup each person rates it from 0 to 10. 93% of the ratings so far are a 9 or a 10.
 - Awesome Meets is not only for marketers: it is for anyone who wants to meet someone new who isn't a colleague, including tech professionals and internationals.
 
 ## Pages
@@ -23,4 +24,12 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 - [Home](https://awesomemeets.com/): what Awesome Meets is, how it went so far and how it works
 - [Join](https://awesomemeets.com/join/): the sign-up form, with the cut-off date of the current round
 - [About](https://awesomemeets.com/about/): who runs it, and answers to common questions
+- [Reviews](https://awesomemeets.com/reviews/): every public review, word for word, by round, and all ratings so far
+- [Networking in Helsinki](https://awesomemeets.com/networking-helsinki/): how Awesome Meets works in Helsinki, and whether a match is guaranteed there
+- [Networking in Espoo](https://awesomemeets.com/networking-espoo/): how Awesome Meets works in Espoo, and whether a match is guaranteed there
+- [Networking in Tampere](https://awesomemeets.com/networking-tampere/): how Awesome Meets works in Tampere, and whether a match is guaranteed there
+- [Networking in Turku](https://awesomemeets.com/networking-turku/): how Awesome Meets works in Turku, and whether a match is guaranteed there
+- [Networking in Oulu](https://awesomemeets.com/networking-oulu/): how Awesome Meets works in Oulu, and whether a match is guaranteed there
+- [Networking in Jyväskylä](https://awesomemeets.com/networking-jyvaskyla/): how Awesome Meets works in Jyväskylä, and whether a match is guaranteed there
+- [Networking in Lahti](https://awesomemeets.com/networking-lahti/): how Awesome Meets works in Lahti, and whether a match is guaranteed there
 - [Data policy](https://awesomemeets.com/data/): what is collected, who sees it, how long it is kept

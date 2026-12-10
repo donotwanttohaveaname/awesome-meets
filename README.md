@@ -103,10 +103,30 @@ Brand kit: https://claude.ai/artifact/Aj3ijuYQ3r8evhUy9vzM7q
 - **Thumbnails:** since v3.4 they look like the site: one flat brand colour to the edges (home and data yellow, join orange, about pink), the name, and one big line in ink with the white marker. No shapes, no cards, no gradient, no month. Everything that matters sits in the middle 630 px of the wide version, because several apps crop link previews to a square. After changing a thumbnail, raise the `?v=` on that page's `og:image` and `twitter:image`; LinkedIn still keeps the old one until the link is run through its Post Inspector.
 - The data note inside the form is what people agree to. Change a word of it and `consentVersion` in `config.js` goes up.
 
+## The Reviews page and the city pages (built 8 Dec 2026)
+
+`reviews/index.html` and `networking-<city>/index.html` are written by a script, not by hand:
+
+    python3 tools/build_pages.py
+
+It reads `tools/pages.json` (the public reviews, the ratings, the rounds, and one entry per city with its facts and
+questions) and takes the head, footer and scripts from `about/index.html`, so these pages always match the rest of the
+site. Do not edit the generated pages: change `pages.json` (or the script) and run it again, then `release.py` as usual.
+
+- **A new public review:** add it under `reviews` and in its round's `pieces`, update `ratings`, `ratingsByRound`,
+  `checked` and `checkedLong`, run the script. Only when the Feedback tab says "OK to share publicly" = yes, word for word.
+- **A new city:** one more entry under `cities` (only what is true there: sign-ups, matches, places, travel), add its
+  link to the footer row in `index.html`, `join/`, `about/`, `data/`, to `sitemap.xml`, `llms.txt` and `PAGES` in
+  `release.py`, run the script.
+- City pages stay general (Anna, 8 and 10 Dec 2026): what Awesome Meets is in that city, how it works, where people meet.
+  No sign-up history, no counts per city, no train or travel times.
+- Styles: the last block of `assets/css/next.css` ("The Reviews page and the city pages").
+
 ## Versions
 
 | Version | Date | What changed |
 |---|---|---|
+| v3.9 | 10 Dec 2026 | New: the Reviews page (`/reviews/`: one heart per rating on one line, all public reviews in one wall) and seven city pages (`/networking-helsinki/` and Espoo, Tampere, Turku, Oulu, Jyväskylä, Lahti), written by `tools/build_pages.py` from `tools/pages.json`. "Reviews" in the menu and footer; an expandable "Cities" in the footer. Homepage title and description without Helsinki: "Tech professional networking and matchmaking". Share thumbnails for the new pages. Sitemap and llms.txt list them. |
 | v3.8 | 8 Dec 2026 | Homepage reviews (Anna: "do we have new reviews to add there? also, i saw a cooler review from delfin, could we switch?"): Delfin Vassallo's December review replaces his November one and is the big message; Celia's December review is new. The board now holds eight pieces: the big message over two small ones beside Ava's photo, two small ones over a wide one beside Anna's photo; on a phone Anna's photo sits on the right. The one-line quote above the sign-up form (phones) is a sentence of Delfin's new review. |
 | v3.7 | 8 Dec 2026 | Planner page, for the December rematch (Anna: "let's rematch pairs that we can still match"): a group with a time Anna set says "It's set" (`status.fresh`); someone whose match has moved to a new group and who is alone in their group sees what happens with their times instead of "You're meeting …" and "Waiting for …" (`size` 1, `solo`). Local previews: `/plan/?preview=solo` and `?preview=fresh`. |
 | v3.4 | 4 Dec 2026 | Share thumbnails redone in the look of the new site (Anna: "social share for this website is old, update all social shares and thumbnails to fit the new vibe"): flat brand colour, big ink line, white marker; all eight PNGs and `og.png`. The four public pages point at `og-<page>.png?v=3` and gained `og:site_name` and `og:image:alt`. `tools/render_thumbs.sh` now renders from a temporary copy. |
