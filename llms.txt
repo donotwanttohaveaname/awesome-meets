@@ -1,6 +1,6 @@
 # Awesome Meets
 
-> Awesome Meets is one-to-one networking in Helsinki and beyond. It introduces people to someone new from their field, and the two meet in person over lunch, coffee or a walk.
+> Awesome Meets is one-to-one networking and matchmaking for tech professionals in their own city. It introduces people to someone new, and the two meet in person over lunch, coffee or a walk.
 
 Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an English-speaking marketing community founded in Helsinki in 2019. It is not an event and not an app: each person is matched with one other person at a time.
 
