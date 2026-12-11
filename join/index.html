@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFD166">
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="cfnnZfeMKl9oOXrEyxjwuw" async></script>
-  <meta name="am-version" content="3.15">
+  <meta name="am-version" content="3.16">
   <title>Sign up | Awesome Meets</title>
   <meta name="description" content="Sign up for Awesome Meets, one-to-one professional networking in your city. We introduce you to someone new over lunch, coffee or a walk.">
   <link rel="canonical" href="https://awesomemeets.com/join/">
@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=3.15">
-  <link rel="stylesheet" href="../assets/css/next.css?v=3.15">
+  <link rel="stylesheet" href="../assets/css/site.css?v=3.16">
+  <link rel="stylesheet" href="../assets/css/next.css?v=3.16">
 </head>
 <body class="nx nx-page nx-join">
 
@@ -304,6 +304,13 @@
                 <p class="form__hint">I'd love to hear what you think and how to make it better.</p>
                 <textarea id="feedback" name="feedback" maxlength="2000"></textarea>
               </div>
+              <!-- Anna, 11 Dec 2026: "in the sign up, ask at the very end who referred you if they heard it from someone else,
+                   first name and last name - obviuosly optional". The last of the optional questions; saved as typed. -->
+              <div class="am-q" data-q="referredBy">
+                <label class="am-q__label" for="referredBy">Did someone tell you about Awesome Meets? <span class="am-q__opt">(optional)</span></label>
+                <p class="form__hint">Their first and last&nbsp;name.</p>
+                <input type="text" id="referredBy" name="referredBy" maxlength="120" autocomplete="off">
+              </div>
               <!-- Anna, 19 Nov 2026: "add a button in the sign up form something like 'keep me in the monthly rotation' so they dont
                    have to sign up each time". "Next rounds", not "monthly": no round is promised. Saved as "Keep me in (next rounds)". -->
               <!-- Anna, 27 Nov 2026: "make this more highlighted, it's an importand button", then "maybe even make it obligatory
@@ -336,7 +343,7 @@
               </details>
               <div class="am-q" data-q="agreeData">
                 <label class="am-option"><input type="checkbox" id="agreeData" name="agreeData"> I agree that my answers are stored and used as described above</label>
-                <p class="form__hint">Every detail is in the <a href="../data/" target="_blank" rel="noopener">data policy</a>.</p>
+                <p class="form__hint">Every detail is in the <a href="../data/" target="_blank" rel="noopener">privacy policy</a>. By signing up you also agree to the <a href="../terms/" target="_blank" rel="noopener">terms</a>.</p>
                 <p class="am-error">I can only match you if you're OK with this.</p>
               </div>
               <!-- Anna, 14 Oct 2026: "mention before the final submit button that we will be introducing ghisting penalty of
@@ -431,6 +438,7 @@
         <a href="../about/">About the creators</a>
         <a href="../reviews/">Reviews</a>
         <a href="../data/">Your data</a>
+        <a href="../terms/">Terms</a>
         <a href="https://www.linkedin.com/company/awesome-meets/">LinkedIn</a>
         <a href="mailto:anna@awesomemarketers.fi">Email Anna</a>
       </nav>
@@ -454,10 +462,10 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=3.15"></script>
-<script src="../assets/js/site.js?v=3.15"></script>
-<script src="../assets/js/form.js?v=3.15"></script>
-<script src="../assets/js/next.js?v=3.15"></script>
+<script src="../assets/js/config.js?v=3.16"></script>
+<script src="../assets/js/site.js?v=3.16"></script>
+<script src="../assets/js/form.js?v=3.16"></script>
+<script src="../assets/js/next.js?v=3.16"></script>
 <!-- Buy Me a Coffee button (Anna's own embed code, 30 Sep 2026). Its phone position and message style are adjusted in site.css. -->
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awesomemeets" data-description="Support me on Buy me a coffee!" data-message="Support Awesome Meets, one coffee at a time ☕️" data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </body>

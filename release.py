@@ -22,7 +22,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PAGES = ['index.html', 'join/index.html', 'about/index.html', 'data/index.html', 'feedback/index.html', 'plan/index.html', 'unsubscribe/index.html', 'leave/index.html', 'january/index.html', '404.html', 'reviews/index.html', 'networking-helsinki/index.html', 'networking-espoo/index.html', 'networking-tampere/index.html', 'networking-turku/index.html', 'networking-oulu/index.html', 'networking-jyvaskyla/index.html', 'networking-lahti/index.html', 'networking-stockholm/index.html', 'networking-ghent/index.html', 'networking-reykjavik/index.html']
+PAGES = ['index.html', 'join/index.html', 'about/index.html', 'data/index.html', 'terms/index.html', 'feedback/index.html', 'plan/index.html', 'unsubscribe/index.html', 'leave/index.html', 'january/index.html', '404.html', 'reviews/index.html', 'networking-helsinki/index.html', 'networking-espoo/index.html', 'networking-tampere/index.html', 'networking-turku/index.html', 'networking-oulu/index.html', 'networking-jyvaskyla/index.html', 'networking-lahti/index.html', 'networking-stockholm/index.html', 'networking-ghent/index.html', 'networking-reykjavik/index.html']
 
 
 def main():

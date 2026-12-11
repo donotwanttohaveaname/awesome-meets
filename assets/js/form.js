@@ -359,6 +359,7 @@
       activities: checked('activities'),
       meetingCriteria: checked('meetingCriteria'),
       feedback: value('feedback'),
+      referredBy: document.getElementById('referredBy') ? value('referredBy') : '',   // who told them about it, optional (11 Dec 2026)
       keepIn: checked('keepIn')[0] === 'yes',   // "Want to stay in for the next rounds?" yes or no (a tick box until 27 Nov 2026)
       agreeData: true,
       consentVersion: AM.consentVersion
