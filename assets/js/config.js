@@ -21,7 +21,7 @@
  *   (months count from 0: 9 = October, 10 = November)
  */
 window.AM = {
-  version: 'v3.11 · 10 Dec 2026',
+  version: 'v3.12 · 11 Dec 2026',
 
   // Same Apps Script web app as the sign-up page on awesomemarketers.fi. Saves to the private Sheet.
   endpoint: 'https://script.google.com/macros/s/AKfycbxtaKFKri4vSEVKIYB3x26mPwqlUhfttJb2140a12CwglzSUaJkGkIJ9X_Kt9nRFGAW/exec',
@@ -83,7 +83,10 @@ window.AM = {
   // Recorded with every sign-up. Bump it whenever the data note on the form changes.
   // v5 (29 Sep 2026): same note as v4, heading now says "Awesome Meets" instead of "Awesome Autumn Meets".
   // v6 (6 Oct 2026): November form. Note rewritten: one person or two for a trio, what your match sees, no topics, emails only.
-  consentVersion: '2026-11-27-v9',
+  // v10 (11 Dec 2026): "Where it's stored" now also names the member profile in the Awesome Meets database at Supabase (EU).
+  //   The script's SB_CONSENT_OK (networking-app/awesome-meets-backend.gs) must name this same value: only sign-ups made
+  //   under a note that says so are copied to the members' area.
+  consentVersion: '2026-12-11-v10',
 
   contactEmail: 'anna@awesomemarketers.fi'
 };
