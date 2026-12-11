@@ -1,5 +1,5 @@
 {
-  "_about": "What tools/build_pages.py writes the Reviews page and the city pages from. Every fact here is from Anna's Sheet (totals only, test rows left out) or from the site itself; the day they were counted is in `checked`. A review goes in only when the Feedback tab says OK to share publicly = yes, word for word, with the public name, job and company the person gave. HTML is allowed in the texts (&nbsp; before a last word, <mark> for the marker). City pages say what Awesome Meets is in that city, how it works and the practical things (where people meet, travelling to Helsinki). They never recite sign-up history: who signed up when, which round, what was matched where (Anna, 8 Dec 2026: \"no need to be these specific, dont say this type of stuff\"). The Reviews page keeps all reviews together in one wall, not by month (Anna, 8 Dec 2026: \"dont separate reviews by month, keep them together\"), and says the share of 9s and 10s as a percentage, without the count of each score or the day it was counted. No train or travel times on the city pages (Anna, 10 Dec 2026: \"we dont need train times on the city pages\"). Awesome Meets is professional networking, not only tech (Anna, 10 Dec 2026: \"it's not just tech but a lot of them are in tech, it's just professional networking\"): say \"professional networking\" and mention tech only as \"a lot of them in tech\".",
+  "_about": "What tools/build_pages.py writes the Reviews page and the city pages from. Every fact here is from Anna's Sheet (totals only, test rows left out) or from the site itself; the day they were counted is in `checked`. A review goes in only when the Feedback tab says OK to share publicly = yes, word for word, with the public name, job and company the person gave. HTML is allowed in the texts (&nbsp; before a last word, <mark> for the marker). City pages say what Awesome Meets is in that city, how it works and the practical things (where people meet, travelling to Helsinki). They never recite sign-up history: who signed up when, which round, what was matched where (Anna, 8 Dec 2026: \"no need to be these specific, dont say this type of stuff\"). The Reviews page keeps all reviews together in one wall, not by month (Anna, 8 Dec 2026: \"dont separate reviews by month, keep them together\"), and says the share of 9s and 10s as a percentage, without the count of each score or the day it was counted. No train or travel times on the city pages (Anna, 10 Dec 2026: \"we dont need train times on the city pages\"). Awesome Meets is professional networking, not only tech (Anna, 10 Dec 2026: \"it's not just tech but a lot of them are in tech, it's just professional networking\"): say \"professional networking\" and mention tech only as \"a lot of them in tech\". Cities outside Finland (Stockholm, Ghent, Reykjavík; Anna, 11 Dec 2026: \"add pages for cities - Reykjavík, Stockholm, Ghent\") carry \"country\" and tier \"abroad\". They say that Awesome Meets is only just rolling out there (her words for the form and the confirmation email, 4 Dec 2026) and how to pick the place in the form; they never say that people are already waiting, because that was not counted.",
   "checked": "2026-12-08",
   "checkedLong": "8 December 2026",
   "ratings": {
@@ -392,6 +392,167 @@
         ],
         [
           "When is the next networking round in Lahti?",
+          "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+        ]
+      ]
+    },
+    {
+      "slug": "stockholm",
+      "name": "Stockholm",
+      "tone": "o",
+      "tier": "abroad",
+      "country": "Sweden",
+      "description": "One-to-one professional networking in Stockholm. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Stockholm. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Stockholm: <mark>be one of the&nbsp;first.</mark>",
+      "waiting": "Someone in Stockholm",
+      "rowsTitle": "What to expect in&nbsp;Stockholm",
+      "rows": [
+        [
+          "You meet in&nbsp;Stockholm.",
+          "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;both."
+        ],
+        [
+          "Sweden is on the&nbsp;form.",
+          "Pick Sweden, then Stockholm. Somewhere else in Sweden? Pick that instead, and the form asks if you could travel to Stockholm for a&nbsp;meetup."
+        ],
+        [
+          "One honest&nbsp;note.",
+          "I’m only just rolling Awesome Meets out in Sweden, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+        ]
+      ],
+      "faq": [
+        [
+          "Is there one-to-one networking in Stockholm?",
+          "Yes. Awesome Meets takes sign-ups from Stockholm and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Sweden, so a match is not guaranteed yet."
+        ],
+        [
+          "Is a match guaranteed in Stockholm?",
+          "Not yet. Awesome Meets is only just rolling out in Sweden. For now it guarantees a match only in the Helsinki region, in Finland. In Stockholm your sign-up is kept, round after round, until there is a proper match nearby."
+        ],
+        [
+          "How do I sign up from Stockholm?",
+          "In the sign-up form, pick Sweden when it asks where you are based, then Stockholm. If you live somewhere else in Sweden, pick that instead, and the form asks if you could travel to Stockholm for a meetup."
+        ],
+        [
+          "Where do people meet in Stockholm?",
+          "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+        ],
+        [
+          "Is Awesome Meets in English?",
+          "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+        ],
+        [
+          "When is the next networking round in Stockholm?",
+          "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+        ]
+      ]
+    },
+    {
+      "slug": "ghent",
+      "name": "Ghent",
+      "tone": "p",
+      "tier": "abroad",
+      "country": "Belgium",
+      "description": "One-to-one professional networking in Ghent. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Ghent. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Ghent: <mark>be one of the&nbsp;first.</mark>",
+      "waiting": "Someone in Ghent",
+      "rowsTitle": "What to expect in&nbsp;Ghent",
+      "rows": [
+        [
+          "You meet in&nbsp;Ghent.",
+          "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;both."
+        ],
+        [
+          "Antwerp and Brussels are options&nbsp;too.",
+          "Belgium is on the form with Ghent, Antwerp and Brussels. Pick Ghent, then tick the other two if you could travel there for a meetup. More cities mean more people you can&nbsp;meet."
+        ],
+        [
+          "Ghent is close to&nbsp;home.",
+          "Awesome Meets is made in between Helsinki and&nbsp;Ghent."
+        ],
+        [
+          "One honest&nbsp;note.",
+          "I’m only just rolling Awesome Meets out in Belgium, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+        ]
+      ],
+      "faq": [
+        [
+          "Is there one-to-one networking in Ghent?",
+          "Yes. Awesome Meets takes sign-ups from Ghent and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Belgium, so a match is not guaranteed yet."
+        ],
+        [
+          "Is a match guaranteed in Ghent?",
+          "Not yet. Awesome Meets is only just rolling out in Belgium. For now it guarantees a match only in the Helsinki region, in Finland. In Ghent your sign-up is kept, round after round, until there is a proper match nearby."
+        ],
+        [
+          "How do I sign up from Ghent?",
+          "In the sign-up form, pick Belgium when it asks where you are based, then Ghent. The form then asks which of Antwerp and Brussels you could travel to for a meetup: tick one, both or neither."
+        ],
+        [
+          "Can I be matched in Antwerp or Brussels if I live in Ghent?",
+          "Yes, if you want to. The sign-up form asks which of the two you could travel to for a meetup. Tick one or both and you can be matched there too."
+        ],
+        [
+          "Where do people meet in Ghent?",
+          "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+        ],
+        [
+          "Is Awesome Meets in English?",
+          "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+        ],
+        [
+          "When is the next networking round in Ghent?",
+          "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+        ]
+      ]
+    },
+    {
+      "slug": "reykjavik",
+      "name": "Reykjavík",
+      "tone": "y",
+      "tier": "abroad",
+      "country": "Iceland",
+      "description": "One-to-one professional networking in Reykjavík. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+      "answer": "Awesome Meets is one-to-one professional networking in Reykjavík. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Reykjavík: <mark>be one of the&nbsp;first.</mark>",
+      "waiting": "Someone in Reykjavík",
+      "rowsTitle": "What to expect in&nbsp;Reykjavík",
+      "rows": [
+        [
+          "You meet in&nbsp;Reykjavík.",
+          "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;both."
+        ],
+        [
+          "Type Reykjavík into the&nbsp;form.",
+          "Iceland isn’t on the form’s short list of countries yet. Pick “Somewhere else”, then type Reykjavík and Iceland. That’s all it&nbsp;takes."
+        ],
+        [
+          "One honest&nbsp;note.",
+          "I’m only just rolling Awesome Meets out beyond Finland, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+        ]
+      ],
+      "faq": [
+        [
+          "Is there one-to-one networking in Reykjavík?",
+          "Yes. Awesome Meets takes sign-ups from Reykjavík and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out beyond Finland, so a match is not guaranteed yet."
+        ],
+        [
+          "Is a match guaranteed in Reykjavík?",
+          "Not yet. Awesome Meets is only just rolling out beyond Finland. For now it guarantees a match only in the Helsinki region, in Finland. In Reykjavík your sign-up is kept, round after round, until there is a proper match nearby."
+        ],
+        [
+          "How do I sign up from Reykjavík?",
+          "In the sign-up form, pick “Somewhere else” when it asks where you are based, then type Reykjavík as the city and Iceland as the country."
+        ],
+        [
+          "Where do people meet in Reykjavík?",
+          "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+        ],
+        [
+          "Is Awesome Meets in English?",
+          "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+        ],
+        [
+          "When is the next networking round in Reykjavík?",
           "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
         ]
       ]

@@ -11,8 +11,9 @@ pages always carry the same ones as the rest of the site. Run it after changing 
 then `python3 release.py <number>` as for every change (the pages are in release.py's list).
 
 A new review: add it to "reviews" and to its round's "pieces" in pages.json (only when the Feedback tab says OK to share
-publicly = yes, word for word), update "ratings" and "checked", run this. A new city: one more entry in "cities", add it
-to CITIES in the footer of the hand-written pages (index, join, about, data), to sitemap.xml and llms.txt, run this.
+publicly = yes, word for word), update "ratings" and "checked", run this. A new city: one more entry in "cities" (outside
+Finland also "country"), add it to the Cities list in the footer of the hand-written pages (index, join, about, data), to
+sitemap.xml, llms.txt, release.py (PAGES), tools/thumb.html and tools/render_thumbs.sh, run this, then render its share picture.
 """
 import html
 import json
@@ -264,7 +265,7 @@ def city_page(c):
     capital = c['tier'] == 'capital'
     graph = [ORG,
              {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": c['description'], "isPartOf": {"@id": SITE + "#site"},
-              "about": {"@id": SITE + "#org"}, "dateModified": DATA['checked'], "spatialCoverage": {"@type": "City", "name": name, "containedInPlace": {"@type": "Country", "name": "Finland"}}},
+              "about": {"@id": SITE + "#org"}, "dateModified": DATA['checked'], "spatialCoverage": {"@type": "City", "name": name, "containedInPlace": {"@type": "Country", "name": c.get('country', 'Finland')}}},
              crumbs(url, 'Networking in ' + name), faq_ld(url, c['faq'])]
     rows = ''.join('        <div>\n          <h3>%s</h3>\n          <p>%s</p>\n        </div>\n' % (h, p) for h, p in c['rows'])
     others = ''.join('        <li><a href="../networking-%s/">Networking in %s</a></li>\n' % (o['slug'], o['name']) for o in DATA['cities'] if o['slug'] != slug)
@@ -329,8 +330,12 @@ def city_page(c):
        signup_bars('Sign up', DATES if capital else ELSEWHERE))
     out = ROOT / ('networking-%s/index.html' % slug)
     out.parent.mkdir(exist_ok=True)
-    out.write_text(head(title, c['description'], 'networking-%s/' % slug, c['tone'], graph, og_title='Networking in %s, one person at a time' % name, image='og-networking-%s.png?v=1' % slug, alt='Awesome Meets. Networking in %s, one person at a time.' % name) + body + FOOT, encoding='utf-8')
-    print('%-31s title %d, description %d, answer %d words' % ('networking-%s/index.html' % slug, len(title), len(c['description']), len(plain(c['answer']).split())))
+    # the page's own share picture, once tools/render_thumbs.sh has made it; until then the homepage's, so a link preview never breaks
+    own = (ROOT / ('assets/img/og-networking-%s.png' % slug)).is_file()
+    image, alt = ('og-networking-%s.png?v=1' % slug, 'Awesome Meets. Networking in %s, one person at a time.' % name) if own else ('og-home.png?v=3', 'Awesome Meets. When did you last meet someone who isn’t a colleague?')
+    out.write_text(head(title, c['description'], 'networking-%s/' % slug, c['tone'], graph, og_title='Networking in %s, one person at a time' % name, image=image, alt=alt) + body + FOOT, encoding='utf-8')
+    print('%-31s title %d, description %d, answer %d words%s' % ('networking-%s/index.html' % slug, len(title), len(c['description']), len(plain(c['answer']).split()),
+                                                                 '' if own else '   NO SHARE PICTURE YET: ./tools/render_thumbs.sh networking-' + slug))
 
 
 if __name__ == '__main__':

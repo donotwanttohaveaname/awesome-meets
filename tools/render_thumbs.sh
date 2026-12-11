@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TMP="$(mktemp -d)"
 cp tools/thumb.html "$TMP/thumb.html"
-for page in ${@:-home join about data reviews networking-helsinki networking-espoo networking-tampere networking-turku networking-oulu networking-jyvaskyla networking-lahti}; do   # with names after the command: only those
+for page in ${@:-home join about data reviews networking-helsinki networking-espoo networking-tampere networking-turku networking-oulu networking-jyvaskyla networking-lahti networking-stockholm networking-ghent networking-reykjavik}; do   # with names after the command: only those
   "$CHROME" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=9000 --window-size=1200,630 \
     --screenshot="$TMP/og-$page.png" "file://$TMP/thumb.html#$page" 2>/dev/null
   "$CHROME" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=9000 --window-size=1080,1080 \

@@ -32,4 +32,7 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 - [Networking in Oulu](https://awesomemeets.com/networking-oulu/): how Awesome Meets works in Oulu, and whether a match is guaranteed there
 - [Networking in Jyväskylä](https://awesomemeets.com/networking-jyvaskyla/): how Awesome Meets works in Jyväskylä, and whether a match is guaranteed there
 - [Networking in Lahti](https://awesomemeets.com/networking-lahti/): how Awesome Meets works in Lahti, and whether a match is guaranteed there
+- [Networking in Stockholm](https://awesomemeets.com/networking-stockholm/): how Awesome Meets works in Stockholm, Sweden, and whether a match is guaranteed there
+- [Networking in Ghent](https://awesomemeets.com/networking-ghent/): how Awesome Meets works in Ghent, Belgium, and whether a match is guaranteed there
+- [Networking in Reykjavík](https://awesomemeets.com/networking-reykjavik/): how Awesome Meets works in Reykjavík, Iceland, and whether a match is guaranteed there
 - [Data policy](https://awesomemeets.com/data/): what is collected, who sees it, how long it is kept
