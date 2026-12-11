@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFD166">
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="cfnnZfeMKl9oOXrEyxjwuw" async></script>
-  <meta name="am-version" content="3.13">
+  <meta name="am-version" content="3.14">
   <title>Sign up | Awesome Meets</title>
   <meta name="description" content="Sign up for Awesome Meets, one-to-one professional networking in your city. We introduce you to someone new over lunch, coffee or a walk.">
   <link rel="canonical" href="https://awesomemeets.com/join/">
@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=3.13">
-  <link rel="stylesheet" href="../assets/css/next.css?v=3.13">
+  <link rel="stylesheet" href="../assets/css/site.css?v=3.14">
+  <link rel="stylesheet" href="../assets/css/next.css?v=3.14">
 </head>
 <body class="nx nx-page nx-join">
 
@@ -218,6 +218,12 @@
                 <div class="am-list am-list--2" data-options="cityBE" data-type="radio"></div>
                 <p class="am-error">Pick where you're based.</p>
               </fieldset>
+              <!-- Iceland (Anna, 11 Dec 2026, of the Reykjavík page: "add it to the form though"): Reykjavík, like Sweden -->
+              <fieldset class="am-q" data-q="cityIS" hidden>
+                <legend>Where in Iceland?</legend>
+                <div class="am-list am-list--2" data-options="cityIS" data-type="radio"></div>
+                <p class="am-error">Pick where you're based.</p>
+              </fieldset>
               <div class="am-q" data-q="cityOther" hidden>
                 <label class="am-q__label" for="cityOther">Which city?</label>
                 <input type="text" id="cityOther" name="cityOther" maxlength="80" autocomplete="address-level2">
@@ -257,6 +263,12 @@
               <fieldset class="am-q" data-q="travelSE" hidden>
                 <legend>Could you travel to Stockholm for a meetup?</legend>
                 <div class="am-list am-list--2" data-options="travelSE" data-type="radio"></div>
+                <p class="am-error">Pick yes or no.</p>
+              </fieldset>
+              <!-- Iceland, for everyone outside Reykjavík -->
+              <fieldset class="am-q" data-q="travelIS" hidden>
+                <legend>Could you travel to Reykjavík for a meetup?</legend>
+                <div class="am-list am-list--2" data-options="travelIS" data-type="radio"></div>
                 <p class="am-error">Pick yes or no.</p>
               </fieldset>
               <!-- Belgium: the other cities on the list, as options; form.js hides their own city -->
@@ -439,10 +451,10 @@
   </div>
 </footer>
 
-<script src="../assets/js/config.js?v=3.13"></script>
-<script src="../assets/js/site.js?v=3.13"></script>
-<script src="../assets/js/form.js?v=3.13"></script>
-<script src="../assets/js/next.js?v=3.13"></script>
+<script src="../assets/js/config.js?v=3.14"></script>
+<script src="../assets/js/site.js?v=3.14"></script>
+<script src="../assets/js/form.js?v=3.14"></script>
+<script src="../assets/js/next.js?v=3.14"></script>
 <!-- Buy Me a Coffee button (Anna's own embed code, 30 Sep 2026). Its phone position and message style are adjusted in site.css. -->
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awesomemeets" data-description="Support me on Buy me a coffee!" data-message="Support Awesome Meets, one coffee at a time ☕️" data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </body>

@@ -25,18 +25,21 @@
   // to each of these as options). Sweden is stockholm + willing to travel to stockholm"). For the backend Finland is
   // unchanged; everyone else is sent as "Not in Finland" with the city and the country, plus `travel`: the cities of
   // their own country they could travel to (backend R2_TRAVEL has the same lists).
-  var FINLAND = 'Finland', SWEDEN = 'Sweden', BELGIUM = 'Belgium', ELSEWHERE = 'Elsewhere';
-  var LISTS = {}; LISTS[FINLAND] = 'city'; LISTS[SWEDEN] = 'citySE'; LISTS[BELGIUM] = 'cityBE';   // which list of cities opens under which country
-  var HUBS = {}; HUBS[SWEDEN] = ['Stockholm']; HUBS[BELGIUM] = ['Ghent', 'Antwerp', 'Brussels'];
+  // Iceland since 11 Dec 2026 (Anna, of the Reykjavík page: "add it to the form though"): Reykjavík, and travel to it, like Sweden.
+  var FINLAND = 'Finland', SWEDEN = 'Sweden', BELGIUM = 'Belgium', ICELAND = 'Iceland', ELSEWHERE = 'Elsewhere';
+  var LISTS = {}; LISTS[FINLAND] = 'city'; LISTS[SWEDEN] = 'citySE'; LISTS[BELGIUM] = 'cityBE'; LISTS[ICELAND] = 'cityIS';   // which list of cities opens under which country
+  var HUBS = {}; HUBS[SWEDEN] = ['Stockholm']; HUBS[BELGIUM] = ['Ghent', 'Antwerp', 'Brussels']; HUBS[ICELAND] = ['Reykjavík'];
   var OPTIONS = {
     jobFunction: ['Founder / CEO', 'Marketing', 'Sales and business development', 'Product', 'Customer success and support', 'Communications and PR', 'HR and people', 'Design and creative', 'Engineering and IT', 'Data and analytics', 'Operations', 'Finance', 'Consulting', 'Other'],
     industry: ['B2B SaaS', 'B2B services', 'E-commerce and retail', 'Consumer brands', 'Finance and insurance', 'Health', 'Public sector and non-profit', 'Media and entertainment', 'Gaming', 'Industrial and manufacturing', 'Travel and hospitality', 'Agency', 'Other'],
     seniority: ['Junior', ['Mid', 'Mid-level'], 'Senior', 'Lead', 'Head of / Director', 'C-level / VP', 'Founder'],
-    where: [[FINLAND, 'Finland 🇫🇮'], [SWEDEN, 'Sweden 🇸🇪'], [BELGIUM, 'Belgium 🇧🇪'], [ELSEWHERE, 'Somewhere else 🌍']],
+    where: [[FINLAND, 'Finland 🇫🇮'], [SWEDEN, 'Sweden 🇸🇪'], [BELGIUM, 'Belgium 🇧🇪'], [ICELAND, 'Iceland 🇮🇸'], [ELSEWHERE, 'Somewhere else 🌍']],
     city: [[HELSINKI, 'Helsinki region (Helsinki, Espoo, Vantaa)'], 'Tampere', 'Turku', 'Oulu', 'Jyväskylä', 'Kuopio', 'Lahti', 'Pori', 'Joensuu', 'Lappeenranta', 'Vaasa', [OTHER, 'Somewhere else in Finland']],
     citySE: ['Stockholm', [OTHER, 'Somewhere else in Sweden']],
     cityBE: ['Ghent', 'Antwerp', 'Brussels', [OTHER, 'Somewhere else in Belgium']],
+    cityIS: ['Reykjavík', [OTHER, 'Somewhere else in Iceland']],
     travelSE: ['Yes', 'No'],
+    travelIS: ['Yes', 'No'],
     travelBE: HUBS[BELGIUM],
     areas: ['Helsinki center', 'Ruoholahti and Jätkäsaari', 'Espoo Keilaniemi', 'Vantaa Tikkurila', 'Pasila', 'Hakaniemi', 'Sörnäinen', 'Kalasatama'],
     travelHelsinki: ['Yes', 'No'],
@@ -134,16 +137,17 @@
   // the list as options.
   function where() { return checked('where')[0] || ''; }
   var cityNoteEl = q('cityNote') && q('cityNote').querySelector('.am-note'), CITY_NOTE_FI = cityNoteEl ? cityNoteEl.textContent : '';
-  function rollingWhere(country) { return HUBS[country] ? 'in ' + country : 'beyond Finland'; }   // "in Sweden", "in Belgium", "beyond Finland"
+  function rollingWhere(country) { return HUBS[country] ? 'in ' + country : 'beyond Finland'; }   // "in Sweden", "in Belgium", "in Iceland", "beyond Finland"
   function pick() { var list = LISTS[where()]; return list ? (checked(list)[0] || '') : ''; }   // the answer in that country's list
   // what the backend calls the city: one of the Finnish options, or "Not in Finland" for everyone else
   function city() { var w = where(); return w === FINLAND ? pick() : (w === ELSEWHERE || (w && pick()) ? ABROAD : ''); }
   function typesCity() { return where() === ELSEWHERE || pick() === OTHER; }
   function cityName() { return typesCity() ? value('cityOther') : (where() === FINLAND ? '' : pick()); }   // typed, or the Swedish or Belgian city from the list
-  function countryName() { var w = where(); return w === ELSEWHERE ? value('country') : (w === SWEDEN || w === BELGIUM ? w : ''); }
+  function countryName() { var w = where(); return w === ELSEWHERE ? value('country') : (HUBS[w] ? w : ''); }   // Sweden, Belgium, Iceland: the country as picked
   function needsHelsinki() { return where() === FINLAND && pick() !== '' && pick() !== HELSINKI; }
   function needsTampere() { return needsHelsinki() && pick() !== TAMPERE; }
   function needsStockholm() { return where() === SWEDEN && pick() === OTHER; }
+  function needsReykjavik() { return where() === ICELAND && pick() === OTHER; }
   function otherHubs() {   // Belgium: the cities on the list they could travel to, without their own
     if (where() !== BELGIUM || !pick()) return [];
     var own = cityName().toLowerCase();
@@ -151,6 +155,7 @@
   }
   function travel() {
     if (needsStockholm()) return checked('travelSE')[0] === 'Yes' ? HUBS[SWEDEN].slice() : [];
+    if (needsReykjavik()) return checked('travelIS')[0] === 'Yes' ? HUBS[ICELAND].slice() : [];
     var hubs = otherHubs();
     return checked('travelBE').filter(function (h) { return hubs.indexOf(h) > -1; });
   }
@@ -159,6 +164,7 @@
     q('city').hidden = w !== FINLAND;
     q('citySE').hidden = w !== SWEDEN;
     q('cityBE').hidden = w !== BELGIUM;
+    if (q('cityIS')) q('cityIS').hidden = w !== ICELAND;   // a page from before 11 Dec 2026 has no Iceland
     q('areas').hidden = city() !== HELSINKI;
     q('cityNote').hidden = city() === '' || city() === HELSINKI;   // everyone but the Helsinki region, other countries included
     // Anna, 4 Dec 2026: "in belgium and sweden and somewhere else - mention we're just rolling it out, so no match is guaranteed"
@@ -169,6 +175,7 @@
     q('travelHelsinki').hidden = !needsHelsinki();
     q('travelTampere').hidden = !needsTampere();
     q('travelSE').hidden = !needsStockholm();
+    if (q('travelIS')) q('travelIS').hidden = !needsReykjavik();
     var hubs = otherHubs();
     q('travelBE').hidden = !hubs.length;
     [].forEach.call(form.querySelectorAll('input[name="travelBE"]'), function (i) {
@@ -180,11 +187,11 @@
 
   form.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.name === 'where' || t.name === 'city' || t.name === 'citySE' || t.name === 'cityBE') {
+    if (t.name === 'where' || t.name === 'city' || t.name === 'citySE' || t.name === 'cityBE' || t.name === 'cityIS') {
       // another country: a city or country typed for the last one would be wrong here
       if (t.name === 'where') ['cityOther', 'country'].forEach(function (id) { document.getElementById(id).value = ''; });
       syncCity();
-      ['where', 'city', 'citySE', 'cityBE'].forEach(function (n) { setError(n, false); });
+      ['where', 'city', 'citySE', 'cityBE', 'cityIS'].forEach(function (n) { setError(n, false); });
     }
     if (t.name === 'industry') syncIndustry();
     if (t.name && t.type === 'radio') setError(t.name, false);
@@ -251,12 +258,14 @@
       bad = setError('city', w === FINLAND && !pick()) || bad;
       bad = setError('citySE', w === SWEDEN && !pick()) || bad;
       bad = setError('cityBE', w === BELGIUM && !pick()) || bad;
+      bad = setError('cityIS', w === ICELAND && !pick()) || bad;
       bad = setError('areas', city() === HELSINKI && !checked('areas').length) || bad;
       bad = setError('cityOther', typesCity() && value('cityOther').length < 2) || bad;
       bad = setError('country', w === ELSEWHERE && value('country').length < 2) || bad;
       bad = setError('travelHelsinki', needsHelsinki() && !checked('travelHelsinki').length) || bad;
       bad = setError('travelTampere', needsTampere() && !checked('travelTampere').length) || bad;
       bad = setError('travelSE', needsStockholm() && !checked('travelSE').length) || bad;
+      bad = setError('travelIS', needsReykjavik() && !checked('travelIS').length) || bad;
       bad = setError('format', !checked('format').length) || bad;
       bad = setError('activities', activitiesBad()) || bad;
       return !bad;
@@ -345,7 +354,7 @@
       areas: city() === HELSINKI ? checked('areas') : [],
       travelHelsinki: needsHelsinki() ? checked('travelHelsinki')[0] : '',
       travelTampere: needsTampere() ? checked('travelTampere')[0] : '',
-      travel: travel(),   // Sweden and Belgium: the cities of their own country they could travel to
+      travel: travel(),   // Sweden, Belgium and Iceland: the cities of their own country they could travel to
       format: checked('format')[0],
       activities: checked('activities'),
       meetingCriteria: checked('meetingCriteria'),
