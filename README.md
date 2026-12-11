@@ -119,13 +119,11 @@ site. Do not edit the generated pages: change `pages.json` (or the script) and r
   Finland also `country`), add its link to the footer row in `index.html`, `join/`, `about/`, `data/`, to `sitemap.xml`,
   `llms.txt`, `PAGES` in `release.py`, `tools/thumb.html` and `tools/render_thumbs.sh`, run the script, then render its
   share picture (`./tools/render_thumbs.sh networking-<slug>`). Until that picture exists the page uses the homepage's.
-- **Cities outside Finland (branch `cities-abroad`, 11 Dec 2026, NOT on main, NOT live):** Stockholm, Ghent and Reykjavík
-  (Anna: "add pages for cities - Reykjavík, Stockholm, Ghent"). Tier `abroad`: they say Awesome Meets is new there and only
-  just rolling out (her words for the form and the confirmation email, 4 Dec), that a match is not guaranteed, and how to
-  pick the place in the form (Sweden, Belgium or Iceland, which is on the form since v3.14). They never say
-  "people are already waiting": that was not counted. On staging for her to read. To publish, on her word: merge the
-  branch into main, render the three share pictures, run `build_pages.py` and `release.py`, set today's date on the three
-  sitemap lines, commit, push.
+- **Cities outside Finland (live since v3.15, 11 Dec 2026):** Stockholm, Ghent and Reykjavík. Tier `abroad` and a `country`: they say
+  Awesome Meets is new there and only just rolling out (Anna's words for the form and the confirmation email, 4 Dec), that a
+  match is not guaranteed, and how to pick the place in the form (Sweden, Belgium and Iceland are countries on it). They never
+  say "people are already waiting": that was not counted. Still to do: their share pictures
+  (`./tools/render_thumbs.sh networking-stockholm networking-ghent networking-reykjavik`, then `build_pages.py`, release, push).
 - City pages stay general (Anna, 8 and 10 Dec 2026): what Awesome Meets is in that city, how it works, where people meet.
   No sign-up history, no counts per city, no train or travel times.
 - Styles: the last block of `assets/css/next.css` ("The Reviews page and the city pages").
@@ -134,6 +132,7 @@ site. Do not edit the generated pages: change `pages.json` (or the script) and r
 
 | Version | Date | What changed |
 |---|---|---|
+| v3.15 | 11 Dec 2026 | Three more city pages, the first outside Finland: `/networking-stockholm/`, `/networking-ghent/`, `/networking-reykjavik/` (Anna: "add pages for cities - Reykjavík, Stockholm, Ghent", then "yes push them"). They say Awesome Meets is new there and only just rolling out, that a match is not guaranteed yet, and how to pick the place in the form. In the footer's Cities list, the sitemap and llms.txt. The city pills under "Somewhere else?" on every city page now end with the country's flag (Anna: "add country flags here"). Their own share pictures are not rendered yet: until then they use the homepage's. |
 | v3.14 | 11 Dec 2026 | Sign-up form: Iceland 🇮🇸 is a country of its own (Anna, of the Reykjavík page: "add it to the form though"): Reykjavík or "Somewhere else in Iceland", and from elsewhere "Could you travel to Reykjavík for a meetup?", like Sweden. Needs web app v68 (the script accepts Iceland and Reykjavík; live since 11 Dec 12:16). About and llms.txt name Iceland beside Sweden and Belgium. |
 | v3.13 | 11 Dec 2026 | Google Analytics removed from every page (Anna, on "Google Analytics sets cookies without asking. In Finland that needs consent": "okay, do that"); Ahrefs Web Analytics, which sets no cookies, stays. Data policy: the Google Analytics row is gone, and GitHub is named as the host (Anna: "name it"), in the services list and under "Where your data is". |
 | v3.12 | 11 Dec 2026 | The sign-up form's data note names the members' database (Anna: "do 2 already now, update privacy policy"): "Where it's stored: a private Google Sheet in The Awesome Marketers' Google Workspace, and your member profile in the Awesome Meets database at Supabase, on servers in the EU." `consentVersion` is now `2026-12-11-v10`; the script's `SB_CONSENT_OK` names the same value (a test checks that they match). Data policy: a Supabase row among the services, member profiles in "Where your data is", date 11 December 2026. A fuller privacy policy and new terms are drafts on staging only (`awesome-meets-app/staging-only/`, written by `awesome-meets-app/tools/legal_drafts.py`): not on this site until Anna says so. |
