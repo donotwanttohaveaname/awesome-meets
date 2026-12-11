@@ -122,7 +122,7 @@ site. Do not edit the generated pages: change `pages.json` (or the script) and r
 - **Cities outside Finland (branch `cities-abroad`, 11 Dec 2026, NOT on main, NOT live):** Stockholm, Ghent and Reykjavík
   (Anna: "add pages for cities - Reykjavík, Stockholm, Ghent"). Tier `abroad`: they say Awesome Meets is new there and only
   just rolling out (her words for the form and the confirmation email, 4 Dec), that a match is not guaranteed, and how to
-  pick the place in the form (Sweden, Belgium, or "Somewhere else" with Reykjavík and Iceland typed). They never say
+  pick the place in the form (Sweden, Belgium or Iceland, which is on the form since v3.14). They never say
   "people are already waiting": that was not counted. On staging for her to read. To publish, on her word: merge the
   branch into main, render the three share pictures, run `build_pages.py` and `release.py`, set today's date on the three
   sitemap lines, commit, push.
