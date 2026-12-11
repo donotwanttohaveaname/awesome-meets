@@ -115,9 +115,17 @@ site. Do not edit the generated pages: change `pages.json` (or the script) and r
 
 - **A new public review:** add it under `reviews` and in its round's `pieces`, update `ratings`, `ratingsByRound`,
   `checked` and `checkedLong`, run the script. Only when the Feedback tab says "OK to share publicly" = yes, word for word.
-- **A new city:** one more entry under `cities` (only what is true there: sign-ups, matches, places, travel), add its
-  link to the footer row in `index.html`, `join/`, `about/`, `data/`, to `sitemap.xml`, `llms.txt` and `PAGES` in
-  `release.py`, run the script.
+- **A new city:** one more entry under `cities` (only what is true there: sign-ups, matches, places, travel; outside
+  Finland also `country`), add its link to the footer row in `index.html`, `join/`, `about/`, `data/`, to `sitemap.xml`,
+  `llms.txt`, `PAGES` in `release.py`, `tools/thumb.html` and `tools/render_thumbs.sh`, run the script, then render its
+  share picture (`./tools/render_thumbs.sh networking-<slug>`). Until that picture exists the page uses the homepage's.
+- **Cities outside Finland (branch `cities-abroad`, 11 Dec 2026, NOT on main, NOT live):** Stockholm, Ghent and Reykjavík
+  (Anna: "add pages for cities - Reykjavík, Stockholm, Ghent"). Tier `abroad`: they say Awesome Meets is new there and only
+  just rolling out (her words for the form and the confirmation email, 4 Dec), that a match is not guaranteed, and how to
+  pick the place in the form (Sweden, Belgium, or "Somewhere else" with Reykjavík and Iceland typed). They never say
+  "people are already waiting": that was not counted. On staging for her to read. To publish, on her word: merge the
+  branch into main, render the three share pictures, run `build_pages.py` and `release.py`, set today's date on the three
+  sitemap lines, commit, push.
 - City pages stay general (Anna, 8 and 10 Dec 2026): what Awesome Meets is in that city, how it works, where people meet.
   No sign-up history, no counts per city, no train or travel times.
 - Styles: the last block of `assets/css/next.css` ("The Reviews page and the city pages").
