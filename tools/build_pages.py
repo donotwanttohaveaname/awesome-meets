@@ -26,6 +26,8 @@ SITE = 'https://awesomemeets.com/'
 TONES = {'y': '#FFD166', 'o': '#FF8C42', 'p': '#FF5FA2'}
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "Awesome Meets", "url": SITE}
+# the flag after each city in "Somewhere else?" (Anna, 11 Dec 2026, of those pills: "add country flags here")
+FLAGS = {'Finland': '🇫🇮', 'Sweden': '🇸🇪', 'Belgium': '🇧🇪', 'Iceland': '🇮🇸'}
 
 shell = (ROOT / 'about/index.html').read_text(encoding='utf-8')
 HEAD_A = shell[:shell.index('<title>')]
@@ -268,7 +270,8 @@ def city_page(c):
               "about": {"@id": SITE + "#org"}, "dateModified": DATA['checked'], "spatialCoverage": {"@type": "City", "name": name, "containedInPlace": {"@type": "Country", "name": c.get('country', 'Finland')}}},
              crumbs(url, 'Networking in ' + name), faq_ld(url, c['faq'])]
     rows = ''.join('        <div>\n          <h3>%s</h3>\n          <p>%s</p>\n        </div>\n' % (h, p) for h, p in c['rows'])
-    others = ''.join('        <li><a href="../networking-%s/">Networking in %s</a></li>\n' % (o['slug'], o['name']) for o in DATA['cities'] if o['slug'] != slug)
+    others = ''.join('        <li><a href="../networking-%s/">Networking in %s&nbsp;%s</a></li>\n' % (o['slug'], o['name'], FLAGS[o.get('country', 'Finland')])
+                     for o in DATA['cities'] if o['slug'] != slug)
     said_note = ''
     body = '''<body class="has-dock nx nx-page nx-city nx-city--%s">
 %s
