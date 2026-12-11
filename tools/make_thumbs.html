@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Makes the share pictures in this browser tab and hands them to tools/thumb_server.py, which saves them into
+     assets/img/. Start that script first (python3 tools/thumb_server.py), then open
+       http://localhost:8773/tools/make_thumbs.html?pages=networking-ghent,networking-stockholm     (or ?pages=all)
+     Each picture is tools/thumb.html, drawn at its real size (1200 x 630 and 1080 x 1080) with the site's own copy
+     of Space Grotesk. Nothing here is a page of the website. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the share pictures</title>
+<style>
+  body { margin: 24px; font: 16px/1.5 system-ui, sans-serif; color: #171717; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  li { margin: 2px 0; }
+  .bad { color: #B3261E; font-weight: 600; }
+  img { display: block; max-width: 360px; margin: 6px 0 16px; border: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<h1>Share pictures</h1>
+<p id="say">Working…</p>
+<ol id="log"></ol>
+<script>
+(async function () {
+  var say = document.getElementById('say'), log = document.getElementById('log');
+  function line(text, bad, picture) {
+    var li = document.createElement('li');
+    li.textContent = text;
+    if (bad) li.className = 'bad';
+    if (picture) { var i = document.createElement('img'); i.src = picture; i.alt = ''; li.appendChild(i); }
+    log.appendChild(li);
+  }
+  function frameFor(src, w, h) {
+    return new Promise(function (resolve) {
+      var f = document.createElement('iframe');
+      f.width = w; f.height = h;
+      f.style.cssText = 'position:absolute;left:-99999px;top:0;border:0';
+      f.onload = function () { resolve(f); };
+      f.src = src;
+      document.body.appendChild(f);
+    });
+  }
+  try {
+    var asked = (new URLSearchParams(location.search).get('pages') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    var first = await frameFor('thumb.html', 1200, 630);
+    var known = Object.keys(first.contentWindow.PAGES || {});
+    first.remove();
+    if (asked[0] === 'all') asked = known;
+    var wrong = asked.filter(function (p) { return known.indexOf(p) < 0; });
+    if (!asked.length || wrong.length) {
+      say.textContent = wrong.length ? 'Not in tools/thumb.html: ' + wrong.join(', ') : 'Add ?pages=<name>,<name> or ?pages=all to the address. The names: ' + known.join(', ');
+      say.className = wrong.length ? 'bad' : '';
+      return;
+    }
+    // the site's own Space Grotesk, put inside each picture: a picture drawn this way can load nothing from outside
+    var bytes = new Uint8Array(await (await fetch('../assets/fonts/space-grotesk-latin.woff2')).arrayBuffer()), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    var FACE = "@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;src:url(data:font/woff2;base64," + btoa(bin) + ") format('woff2');}";
+    var made = 0;
+    for (var p = 0; p < asked.length; p++) {
+      for (var s = 0; s < 2; s++) {
+        var shape = s ? 'square' : 'og', w = s ? 1080 : 1200, h = s ? 1080 : 630, name = shape + '-' + asked[p] + '.png';
+        var frame = await frameFor('thumb.html#' + asked[p] + (s ? ',square' : ''), w, h);
+        await frame.contentDocument.fonts.ready;
+        var doc = frame.contentDocument, root = doc.documentElement.cloneNode(true);
+        [].forEach.call(root.querySelectorAll('script, link'), function (n) { n.remove(); });
+        var style = doc.createElement('style');
+        style.textContent = FACE;
+        root.querySelector('head').appendChild(style);
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject x="0" y="0" width="' + w + '" height="' + h + '">' +
+          new XMLSerializer().serializeToString(root) + '</foreignObject></svg>';
+        frame.remove();
+        var img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        await img.decode();
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        await new Promise(function (r) { setTimeout(r, 400); });   // the font inside the picture is ready a moment after the first draw
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        var blob = await new Promise(function (r) { canvas.toBlob(r, 'image/png'); });
+        var res = await fetch('/save/' + name, { method: 'POST', body: blob });
+        var text = await res.text();
+        if (res.ok) made++;
+        line(res.ok ? text : name + ': not saved (' + res.status + '). Is tools/thumb_server.py running?', !res.ok, res.ok ? URL.createObjectURL(blob) : '');
+      }
+    }
+    say.textContent = made + ' of ' + asked.length * 2 + ' pictures saved into assets/img/.';
+    if (made !== asked.length * 2) say.className = 'bad';
+  } catch (e) {
+    say.textContent = 'Stopped: ' + e;
+    say.className = 'bad';
+  }
+})();
+</script>
+</body>
+</html>

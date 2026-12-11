@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Renders the share thumbnails from tools/thumb.html into assets/img/.
+# THE OLD WAY (headless Chrome). Since 11 Dec 2026 there is a way that needs only a browser tab and gives the same
+# pictures: python3 tools/thumb_server.py, then tools/make_thumbs.html (see the top of thumb_server.py). Prefer that one:
+# headless Chrome started from the Claude app's shell has cut the session off from the Desktop folder more than once.
 #   og-<page>.png      1200 x 630   the link preview (its middle square is safe to crop)
 #   square-<page>.png  1080 x 1080  the same design as a true square, for posts
 # Chrome works on a temporary copy of the template and writes there; the finished PNGs are then copied into the
