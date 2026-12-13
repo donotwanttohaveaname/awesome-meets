@@ -478,6 +478,9 @@ html[data-am-state="open"] .nx .hero--join .am-live__sep { display: none; }
 .nx .join-quote { width: fit-content; max-width: 100%; margin: clamp(14px, 2.6vh, 22px) 0 6px; padding: 12px 16px 13px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; color: var(--ink); box-shadow: 0 2px 0 rgba(23, 23, 23, .06), 0 16px 26px -18px rgba(120, 66, 0, .65); rotate: -1.6deg; }
 .nx .join-quote__text { display: block; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.02rem, 4.5vw, 1.2rem); line-height: 1.28; letter-spacing: -.02em; color: var(--ink); white-space: normal; text-wrap: balance; }
 .nx .join-quote__who { display: block; margin-top: 5px; font-size: .86rem; color: var(--gray-700); white-space: normal; }
+/* on a phone the line with the cut-off is left out above the form, so the note and the form come sooner (Anna, 13 Dec 2026,
+   pointing at that line: "hide this part from mobile"). The cut-off is still in the letter under the form. */
+@media (max-width: 760px) { html[data-am-state="open"] .nx .hero--join .hero__lede { display: none; } }
 .nx .section--join { padding-block: 10px clamp(28px, 7vh, 80px); }
 .nx .am-wrap--join { max-width: none; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 /* the form */
