@@ -179,9 +179,9 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-why__lines mark { padding: 0 .06em; background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ---------- 5b. coming in 2027: four prints dropped on the table (Anna, 13 Dec 2026) ----------
-   Deep pink edge to edge with white words, like the reply screen after "never". Each print is a white frame with a little
-   emoji scene on a brand colour and its name on the strip below. They lie at their own angles; under the pointer one
-   straightens and lifts and its picture tips over. Nothing is hidden or takes turns. */
+   Deep pink edge to edge with white words, like the reply screen after "never". Each print is a white frame with one of
+   Anna's photos and its name on the strip below (the first try with emoji scenes was "very childish"). They lie at their
+   own angles; under the pointer one straightens and lifts and its photo leans in a little. Nothing is hidden or takes turns. */
 .nx-soon { background: var(--pink-deep); color: #FFFFFF; overflow-x: clip; }
 .nx-soon ::selection { background: #FFFFFF; color: var(--pink-deep); }
 .nx-soon :focus-visible { outline-color: #FFFFFF; }
@@ -191,20 +191,12 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-print:nth-child(2) { --r: 1.9deg; margin-top: clamp(10px, 2.6vh, 30px); }
 .nx-print:nth-child(3) { --r: -1.5deg; }
 .nx-print:nth-child(4) { --r: 2.5deg; margin-top: clamp(10px, 2.6vh, 30px); }
-.nx-print__pic { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: clamp(9px, .9vw, 13px); background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .5), transparent 62%), var(--c, var(--orange)); container-type: inline-size; }
-.nx-print--o { --c: var(--orange); }
-.nx-print--y { --c: var(--yellow); }
-.nx-print--p { --c: var(--pink); }
-.nx-print__pic i { position: absolute; font-style: normal; line-height: 1; translate: -50% -50%; filter: drop-shadow(0 .06em .06em rgba(70, 0, 25, .22)); transition: rotate .5s var(--pop), scale .5s var(--pop); }
-.nx-print__pic i:nth-child(1) { left: 50%; top: 52%; font-size: 46cqi; rotate: -4deg; }
-.nx-print__pic i:nth-child(2) { left: 22%; top: 22%; font-size: 19cqi; rotate: -14deg; }
-.nx-print__pic i:nth-child(3) { left: 79%; top: 80%; font-size: 19cqi; rotate: 12deg; }
+.nx-print__pic { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: clamp(9px, .9vw, 13px); background: #F4EEE3; }
+.nx-print__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--out); }
 .nx-print strong { display: block; padding: clamp(10px, 2vh, 20px) 6px clamp(12px, 2.4vh, 24px); font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.05rem, min(1.9vw, 3.4vh), 1.8rem); line-height: 1.08; letter-spacing: -.03em; text-align: center; text-wrap: balance; }
 @media (hover: hover) {
   .nx-print:hover { rotate: 0deg; translate: 0 -8px; box-shadow: 0 1px 0 rgba(23, 23, 23, .08), 0 44px 52px -30px rgba(70, 0, 25, .9); }
-  .nx-print:hover .nx-print__pic i:nth-child(1) { rotate: 6deg; scale: 1.08; }
-  .nx-print:hover .nx-print__pic i:nth-child(2) { rotate: 8deg; scale: 1.15; }
-  .nx-print:hover .nx-print__pic i:nth-child(3) { rotate: -10deg; scale: 1.15; }
+  .nx-print:hover .nx-print__pic img { scale: 1.05; }
 }
 
 /* ---------- 6. where are you: the same bars as the first screen ---------- */
