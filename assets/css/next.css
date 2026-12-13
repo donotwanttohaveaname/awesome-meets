@@ -472,12 +472,12 @@ html[data-am-state="open"] .nx .hero--join .am-live__item { flex-direction: colu
 html[data-am-state="open"] .nx .hero--join .am-live__num { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, min(3.9vw, 6.8vh), 3.7rem); line-height: .9; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
 html[data-am-state="open"] .nx .hero--join .am-live__label { font-family: var(--font-heading); font-weight: 600; font-size: clamp(.92rem, min(1.2vw, 2.2vh), 1.15rem); line-height: 1.2; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
 html[data-am-state="open"] .nx .hero--join .am-live__sep { display: none; }
-/* The quote above the form (phones and tablets; on a computer the reviews sit beside the form). A serif italic, a size up, so
-   it reads as someone's own words and not as one more line of ours (Anna, 13 Dec 2026: "i want it to be shown better, maybe
-   cursive or something?"). The serif is the reader's own: nothing is downloaded for it. */
-.nx .join-quote { margin: clamp(12px, 2.2vh, 18px) 0 0; color: var(--ink); }
-.nx .join-quote__text { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif; font-style: italic; font-weight: 400; font-size: clamp(1.25rem, 5.6vw, 1.5rem); line-height: 1.22; letter-spacing: -.01em; color: var(--ink); white-space: normal; text-wrap: balance; }
-.nx .join-quote__who { display: block; margin-top: 6px; font-size: .9rem; white-space: normal; }
+/* The quote above the form (phones and tablets; on a computer the reviews sit beside the form): a little white note,
+   stuck on at an angle, with one corner squared off like the messages on the homepage. Anna, 13 Dec 2026: "i want it to
+   be shown better, maybe cursive or something?", then, on a serif italic: "no, could you make it like a note or something?" */
+.nx .join-quote { width: fit-content; max-width: 100%; margin: clamp(14px, 2.6vh, 22px) 0 6px; padding: 12px 16px 13px; border-radius: 18px 18px 18px 6px; background: #FFFFFF; color: var(--ink); box-shadow: 0 2px 0 rgba(23, 23, 23, .06), 0 16px 26px -18px rgba(120, 66, 0, .65); rotate: -1.6deg; }
+.nx .join-quote__text { display: block; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.02rem, 4.5vw, 1.2rem); line-height: 1.28; letter-spacing: -.02em; color: var(--ink); white-space: normal; text-wrap: balance; }
+.nx .join-quote__who { display: block; margin-top: 5px; font-size: .86rem; color: var(--gray-700); white-space: normal; }
 .nx .section--join { padding-block: 10px clamp(28px, 7vh, 80px); }
 .nx .am-wrap--join { max-width: none; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 /* the form */
