@@ -21,7 +21,7 @@
  *   (months count from 0: 9 = October, 10 = November)
  */
 window.AM = {
-  version: 'v3.20 · 13 Dec 2026',
+  version: 'v3.21 · 13 Dec 2026',
 
   // Same Apps Script web app as the sign-up page on awesomemarketers.fi. Saves to the private Sheet.
   endpoint: 'https://script.google.com/macros/s/AKfycbxtaKFKri4vSEVKIYB3x26mPwqlUhfttJb2140a12CwglzSUaJkGkIJ9X_Kt9nRFGAW/exec',
@@ -88,7 +88,9 @@ window.AM = {
   //   under a note that says so are copied to the members' area.
   // v11 (11 Dec 2026): the line under the consent box now also says "By signing up you also agree to the terms" (the terms
   //   page went live that day) and links to the privacy policy. SB_CONSENT_OK in the script lists v10 and v11.
-  consentVersion: '2026-12-11-v11',
+  // v12 (13 Dec 2026): "How you'll hear from me" names the new sender, anna@awesomemeets.com (Anna: "is it possible to switch my
+  //   email address to anna@awesomemeets.com?"). SB_CONSENT_OK in the script lists v10, v11 and v12.
+  consentVersion: '2026-12-13-v12',
 
   contactEmail: 'anna@awesomemarketers.fi'
 };
