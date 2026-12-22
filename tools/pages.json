@@ -1,0 +1,844 @@
+{
+ "checked": "2026-12-19",
+ "checkedLong": "19 December 2026",
+ "ratings": {
+  "10": 30,
+  "9": 6,
+  "8": 3,
+  "7": 1,
+  "6": 1
+ },
+ "people": {
+  "varsha": {
+   "name": "Varsha Saraogi",
+   "role": "Content Manager at&nbsp;Kemppi"
+  },
+  "iryna": {
+   "name": "Iryna Baranivska",
+   "role": "Marketing Lead at an early-stage&nbsp;startup"
+  },
+  "charlotte": {
+   "name": "Charlotte",
+   "role": "Business Area Director at Valve One&nbsp;Growth"
+  },
+  "delfin": {
+   "name": "Delfin Vassallo",
+   "role": "Global Marketing and Business&nbsp;Leader"
+  },
+  "dorottya": {
+   "name": "Dorottya Peltola",
+   "role": "Global Web Experience Lead at ASSA&nbsp;ABLOY"
+  },
+  "celia": {
+   "name": "Celia",
+   "role": "COO/CMO, Helsinki"
+  },
+  "andrew": {
+   "name": "Andrew Dang",
+   "role": "Digital Marketing Manager at HEI&nbsp;SCHOOLS"
+  },
+  "sofia": {
+   "name": "Sofia G",
+   "role": "Product&nbsp;Marketer"
+  },
+  "dare": {
+   "name": "Dare Clement Orungbe",
+   "role": "MarTech | Cloud Architecture, UNCLE&nbsp;DREY"
+  }
+ },
+ "reviews": {
+  "varsha": {
+   "who": "varsha",
+   "face": "🌍",
+   "text": "Great way to meet <mark>new&nbsp;people from&nbsp;various different&nbsp;backgrounds.</mark>"
+  },
+  "iryna": {
+   "who": "iryna",
+   "face": "💬",
+   "text": "Awesome match. I love how it went and <mark>chatted longer than&nbsp;planned.</mark>"
+  },
+  "iryna2": {
+   "who": "iryna",
+   "face": "🎯",
+   "text": "<mark>Relevant&nbsp;match.</mark>",
+   "roleNote": "About her other&nbsp;match"
+  },
+  "charlotte": {
+   "who": "charlotte",
+   "face": "🥳",
+   "text": "It was <mark>so much fun</mark> to get to know my match and learn more about&nbsp;her."
+  },
+  "delfinNov": {
+   "who": "delfin",
+   "face": "🕒",
+   "text": "Match with like‑minded folks and <mark>great discussion that extended for 3&nbsp;hours.</mark>"
+  },
+  "dorottya": {
+   "who": "dorottya",
+   "face": "💎",
+   "text": "This is a great concept and <mark>so good to get to know these brilliant&nbsp;people!</mark>"
+  },
+  "celia": {
+   "who": "celia",
+   "face": "💡",
+   "text": "The perfect way to <mark>meet new people and get new&nbsp;ideas.</mark>"
+  },
+  "delfinDec": {
+   "who": "delfin",
+   "face": "🤝",
+   "text": "Getting to know the real person behind an online avatar or photo feels great. In this AI‑crazy world, <mark>nothing beats face‑to‑face&nbsp;interaction.</mark>"
+  },
+  "andrew": {
+   "who": "andrew",
+   "face": "🙌",
+   "text": "God‑sent initiative, hehe! My new match told me that he’s known our community for years even though he had been living in&nbsp;Lahti. He recently got interested again because our God‑blessed founder Anna has been posting about it&nbsp;✨ it’s just amazing thing to hear that <mark>people do appreciate having community in&nbsp;Finland,</mark> especially among foreigners like me and my&nbsp;matches."
+  },
+  "sofia": {
+   "who": "sofia",
+   "face": "📣",
+   "text": "Meeting other marketers and <mark>exchange&nbsp;experiences.</mark>"
+  },
+  "dare": {
+   "who": "dare",
+   "face": "🌱",
+   "text": "<mark>We really learnt from one&nbsp;another</mark> and we formed a group to support one another. I look forward to January&nbsp;edition"
+  }
+ },
+ "cities": [
+  {
+   "slug": "helsinki",
+   "name": "Helsinki",
+   "tone": "y",
+   "tier": "capital",
+   "description": "One-to-one professional networking in Helsinki. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Helsinki. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. In the Helsinki region <mark>a match is&nbsp;guaranteed.</mark>",
+   "waiting": "Someone in Helsinki",
+   "rowsTitle": "What it’s like in&nbsp;Helsinki",
+   "rows": [
+    [
+     "Helsinki is&nbsp;home.",
+     "Awesome Meets started here, and this is where most meetups&nbsp;happen."
+    ],
+    [
+     "You pick the part of&nbsp;town.",
+     "The form asks where you could meet: the centre, Ruoholahti and Jätkäsaari, Hakaniemi, Sörnäinen, Kalasatama, Pasila, Keilaniemi in Espoo or Tikkurila in Vantaa. I match you with someone who picked the&nbsp;same."
+    ],
+    [
+     "There’s a place ready if you don’t have&nbsp;one.",
+     "Your group can go with a standard place: Kamppi, 5th floor, in the centre, or the Mall of Tripla, 4th floor, next to Jungle Juice Bar, in Pasila. Or suggest your&nbsp;own."
+    ],
+    [
+     "Who you’ll&nbsp;meet.",
+     "Professionals from juniors to founders, a lot of them in tech: marketers, founders, sales people, designers, engineers and people in finance, HR and&nbsp;data."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Helsinki?",
+     "Yes. Awesome Meets matches people in the Helsinki region one-to-one or in trios, by hand, and they meet in person over lunch, an after-work coffee or a walk. In the Helsinki region a match is guaranteed."
+    ],
+    [
+     "Where in Helsinki do people meet?",
+     "The sign-up form lists eight areas: Helsinki centre, Ruoholahti and Jätkäsaari, Hakaniemi, Sörnäinen, Kalasatama, Pasila, Espoo Keilaniemi and Vantaa Tikkurila. Each group agrees the place itself. The standard places are Kamppi, 5th floor, and the Mall of Tripla, 4th floor, next to Jungle Juice Bar."
+    ],
+    [
+     "Who signs up for Awesome Meets in Helsinki?",
+     "Professionals from juniors to founders, a lot of them in tech: marketers, founders, sales people, designers, engineers and people in finance, HR and data."
+    ],
+    [
+     "When is the next networking round in Helsinki?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "espoo",
+   "name": "Espoo",
+   "tone": "o",
+   "tier": "capital",
+   "description": "One-to-one professional networking in Espoo. Tick Espoo Keilaniemi in the Awesome Meets form and I match you with someone new for lunch or a coffee.",
+   "answer": "Awesome Meets is one-to-one professional networking in Espoo. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. Espoo is part of the Helsinki region, where <mark>a match is&nbsp;guaranteed.</mark>",
+   "waiting": "Someone in Espoo",
+   "rowsTitle": "What it’s like in&nbsp;Espoo",
+   "rows": [
+    [
+     "Keilaniemi is on the&nbsp;form.",
+     "When you sign up from the Helsinki region, the form asks where you could meet. Espoo Keilaniemi is one of eight areas: tick it alone or with&nbsp;others."
+    ],
+    [
+     "Lunch near the&nbsp;office.",
+     "The standard place around Keilaniemi is Ainoa, and your group can also suggest&nbsp;another."
+    ],
+    [
+     "The rest of the region is open to you&nbsp;too.",
+     "Tick more areas, such as Helsinki centre, Pasila or Ruoholahti, and I can match you with people who meet there as well. The more areas you tick, the more people you can&nbsp;meet."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Espoo?",
+     "Yes. Espoo is part of the Helsinki region, where Awesome Meets guarantees a match. People are matched one-to-one or in trios, by hand, and meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Where in Espoo do people meet?",
+     "Around Keilaniemi. Espoo Keilaniemi is one of the eight areas on the sign-up form, and the standard meeting place there is Ainoa. Each group can also agree another place."
+    ],
+    [
+     "Do I have to travel to Helsinki if I work in Espoo?",
+     "No. Tick only Espoo Keilaniemi in the form and I match you with someone who ticked it too. Tick more areas and you can meet more people."
+    ],
+    [
+     "When is the next networking round in Espoo?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "tampere",
+   "name": "Tampere",
+   "tone": "p",
+   "tier": "tampere",
+   "description": "One-to-one professional networking in Tampere. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Tampere. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Tampere.</mark>",
+   "waiting": "Someone in Tampere",
+   "rowsTitle": "What it’s like in&nbsp;Tampere",
+   "rows": [
+    [
+     "You meet in&nbsp;Tampere.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Helsinki is an option&nbsp;too.",
+     "The form asks if you could travel to Helsinki for a meetup. Say yes and I can match you there as&nbsp;well."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "For now I can only guarantee a match in the Helsinki region. Anywhere else, I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Tampere?",
+     "Yes. Awesome Meets takes sign-ups from Tampere and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Is a match guaranteed in Tampere?",
+     "Not yet. For now Awesome Meets only guarantees a match in the Helsinki region. In Tampere your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "Where do people meet in Tampere?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Can I be matched in Helsinki if I live in Tampere?",
+     "Yes. The sign-up form asks if you could travel to Helsinki for a meetup. Say yes and you can be matched there too."
+    ],
+    [
+     "When is the next networking round in Tampere?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "turku",
+   "name": "Turku",
+   "tone": "y",
+   "tier": "other",
+   "description": "One-to-one professional networking in Turku. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Turku. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Turku.</mark>",
+   "waiting": "Someone in Turku",
+   "rowsTitle": "What it’s like in&nbsp;Turku",
+   "rows": [
+    [
+     "You meet in&nbsp;Turku.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Or in Helsinki or&nbsp;Tampere.",
+     "The form asks if you could travel to Helsinki or to Tampere for a meetup. Say yes and I can match you&nbsp;there."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "For now I can only guarantee a match in the Helsinki region. Anywhere else, I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Turku?",
+     "Yes. Awesome Meets takes sign-ups from Turku and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Is a match guaranteed in Turku?",
+     "Not yet. For now Awesome Meets only guarantees a match in the Helsinki region. In Turku your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "Where do people meet in Turku?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Can I be matched in Helsinki if I live in Turku?",
+     "Yes. The sign-up form asks if you could travel to Helsinki or to Tampere for a meetup. Say yes and you can be matched there."
+    ],
+    [
+     "When is the next networking round in Turku?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "oulu",
+   "name": "Oulu",
+   "tone": "o",
+   "tier": "other",
+   "description": "One-to-one professional networking in Oulu. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Oulu. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Oulu.</mark>",
+   "waiting": "Someone in Oulu",
+   "rowsTitle": "What it’s like in&nbsp;Oulu",
+   "rows": [
+    [
+     "You meet in&nbsp;Oulu.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "No need to&nbsp;travel.",
+     "The form asks if you could travel to Helsinki or to Tampere for a meetup. It’s fine to say no: then I only match you in&nbsp;Oulu."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "For now I can only guarantee a match in the Helsinki region. Anywhere else, I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Oulu?",
+     "Yes. Awesome Meets takes sign-ups from Oulu and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Is a match guaranteed in Oulu?",
+     "Not yet. For now Awesome Meets only guarantees a match in the Helsinki region. In Oulu your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "Where do people meet in Oulu?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Do I have to travel to Helsinki from Oulu?",
+     "No. The sign-up form asks if you could travel to Helsinki or to Tampere for a meetup. Say no and you are only matched in Oulu."
+    ],
+    [
+     "When is the next networking round in Oulu?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "jyvaskyla",
+   "name": "Jyväskylä",
+   "tone": "p",
+   "tier": "other",
+   "description": "One-to-one professional networking in Jyväskylä. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Jyväskylä. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Jyväskylä.</mark>",
+   "waiting": "Someone in Jyväskylä",
+   "rowsTitle": "What it’s like in&nbsp;Jyväskylä",
+   "rows": [
+    [
+     "You meet in&nbsp;Jyväskylä.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Or in Tampere or&nbsp;Helsinki.",
+     "The form asks if you could travel to Tampere or to Helsinki for a meetup. Say yes to either and I can match you&nbsp;there."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "For now I can only guarantee a match in the Helsinki region. Anywhere else, I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Jyväskylä?",
+     "Yes. Awesome Meets takes sign-ups from Jyväskylä and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Is a match guaranteed in Jyväskylä?",
+     "Not yet. For now Awesome Meets only guarantees a match in the Helsinki region. In Jyväskylä your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "Where do people meet in Jyväskylä?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Can I be matched in Tampere or Helsinki if I live in Jyväskylä?",
+     "Yes. The sign-up form asks if you could travel to Tampere or to Helsinki for a meetup. Say yes to either and you can be matched there."
+    ],
+    [
+     "When is the next networking round in Jyväskylä?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "lahti",
+   "name": "Lahti",
+   "tone": "y",
+   "tier": "other",
+   "description": "One-to-one professional networking in Lahti. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Lahti. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. <mark>People are already waiting in&nbsp;Lahti.</mark>",
+   "waiting": "Someone in Lahti",
+   "rowsTitle": "What it’s like in&nbsp;Lahti",
+   "rows": [
+    [
+     "You meet in&nbsp;Lahti.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Helsinki is an option&nbsp;too.",
+     "The form asks if you could travel to Helsinki for a meetup. Say yes and I can match you there as&nbsp;well."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "For now I can only guarantee a match in the Helsinki region. Anywhere else, I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Lahti?",
+     "Yes. Awesome Meets takes sign-ups from Lahti and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk."
+    ],
+    [
+     "Is a match guaranteed in Lahti?",
+     "Not yet. For now Awesome Meets only guarantees a match in the Helsinki region. In Lahti your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "Where do people meet in Lahti?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Can I be matched in Helsinki if I live in Lahti?",
+     "Yes. The sign-up form asks if you could travel to Helsinki for a meetup. Say yes and you can be matched there."
+    ],
+    [
+     "When is the next networking round in Lahti?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "stockholm",
+   "name": "Stockholm",
+   "tone": "o",
+   "tier": "abroad",
+   "country": "Sweden",
+   "description": "One-to-one professional networking in Stockholm. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Stockholm. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Stockholm: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Stockholm",
+   "rowsTitle": "What to expect in&nbsp;Stockholm",
+   "rows": [
+    [
+     "You meet in&nbsp;Stockholm.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Sweden is on the&nbsp;form.",
+     "Pick Sweden, then Stockholm. Somewhere else in Sweden? Pick that instead, and the form asks if you could travel to Stockholm for a&nbsp;meetup."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Sweden, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Stockholm?",
+     "Yes. Awesome Meets takes sign-ups from Stockholm and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Sweden, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Stockholm?",
+     "Not yet. Awesome Meets is only just rolling out in Sweden. For now it guarantees a match only in the Helsinki region, in Finland. In Stockholm your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Stockholm?",
+     "In the sign-up form, pick Sweden when it asks where you are based, then Stockholm. If you live somewhere else in Sweden, pick that instead, and the form asks if you could travel to Stockholm for a meetup."
+    ],
+    [
+     "Where do people meet in Stockholm?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Stockholm?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "ghent",
+   "name": "Ghent",
+   "tone": "p",
+   "tier": "abroad",
+   "country": "Belgium",
+   "description": "One-to-one professional networking in Ghent. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Ghent. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Ghent: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Ghent",
+   "rowsTitle": "What to expect in&nbsp;Ghent",
+   "rows": [
+    [
+     "You meet in&nbsp;Ghent.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Antwerp and Brussels are options&nbsp;too.",
+     "Belgium is on the form with Ghent, Antwerp and Brussels. Pick Ghent, then tick the other two if you could travel there for a meetup. More cities mean more people you can&nbsp;meet."
+    ],
+    [
+     "Ghent is close to&nbsp;home.",
+     "Awesome Meets is made in between Helsinki and&nbsp;Ghent."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Belgium, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Ghent?",
+     "Yes. Awesome Meets takes sign-ups from Ghent and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Belgium, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Ghent?",
+     "Not yet. Awesome Meets is only just rolling out in Belgium. For now it guarantees a match only in the Helsinki region, in Finland. In Ghent your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Ghent?",
+     "In the sign-up form, pick Belgium when it asks where you are based, then Ghent. The form then asks which of Antwerp and Brussels you could travel to for a meetup: tick one, both or neither."
+    ],
+    [
+     "Can I be matched in Antwerp or Brussels if I live in Ghent?",
+     "Yes, if you want to. The sign-up form asks which of the two you could travel to for a meetup. Tick one or both and you can be matched there too."
+    ],
+    [
+     "Where do people meet in Ghent?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Ghent?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "reykjavik",
+   "name": "Reykjavík",
+   "tone": "y",
+   "tier": "abroad",
+   "country": "Iceland",
+   "description": "One-to-one professional networking in Reykjavík. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Reykjavík. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Reykjavík: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Reykjavík",
+   "rowsTitle": "What to expect in&nbsp;Reykjavík",
+   "rows": [
+    [
+     "You meet in&nbsp;Reykjavík.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Iceland is on the&nbsp;form.",
+     "Pick Iceland, then Reykjavík. Somewhere else in Iceland? Pick that instead, and the form asks if you could travel to Reykjavík for a&nbsp;meetup."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Iceland, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Reykjavík?",
+     "Yes. Awesome Meets takes sign-ups from Reykjavík and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Iceland, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Reykjavík?",
+     "Not yet. Awesome Meets is only just rolling out in Iceland. For now it guarantees a match only in the Helsinki region, in Finland. In Reykjavík your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Reykjavík?",
+     "In the sign-up form, pick Iceland when it asks where you are based, then Reykjavík. If you live somewhere else in Iceland, pick that instead, and the form asks if you could travel to Reykjavík for a meetup."
+    ],
+    [
+     "Where do people meet in Reykjavík?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Reykjavík?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "tallinn",
+   "name": "Tallinn",
+   "tone": "p",
+   "tier": "abroad",
+   "country": "Estonia",
+   "description": "One-to-one professional networking in Tallinn. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Tallinn. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Tallinn: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Tallinn",
+   "rowsTitle": "What to expect in&nbsp;Tallinn",
+   "rows": [
+    [
+     "You meet in&nbsp;Tallinn.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Estonia is on the&nbsp;form.",
+     "Pick Estonia, then Tallinn. Somewhere else in Estonia? Pick that instead, and the form asks if you could travel to Tallinn for a&nbsp;meetup."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Estonia, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Tallinn?",
+     "Yes. Awesome Meets takes sign-ups from Tallinn and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Estonia, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Tallinn?",
+     "Not yet. Awesome Meets is only just rolling out in Estonia. For now it guarantees a match only in the Helsinki region, in Finland. In Tallinn your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Tallinn?",
+     "In the sign-up form, pick Estonia when it asks where you are based, then Tallinn. If you live somewhere else in Estonia, pick that instead, and the form asks if you could travel to Tallinn for a meetup."
+    ],
+    [
+     "Where do people meet in Tallinn?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Tallinn?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "copenhagen",
+   "name": "Copenhagen",
+   "tone": "o",
+   "tier": "abroad",
+   "country": "Denmark",
+   "description": "One-to-one professional networking in Copenhagen. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Copenhagen. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Copenhagen: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Copenhagen",
+   "rowsTitle": "What to expect in&nbsp;Copenhagen",
+   "rows": [
+    [
+     "You meet in&nbsp;Copenhagen.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Denmark is on the&nbsp;form.",
+     "Pick Denmark, then Copenhagen. Somewhere else in Denmark? Pick that instead, and the form asks if you could travel to Copenhagen for a&nbsp;meetup."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Denmark, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Copenhagen?",
+     "Yes. Awesome Meets takes sign-ups from Copenhagen and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Denmark, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Copenhagen?",
+     "Not yet. Awesome Meets is only just rolling out in Denmark. For now it guarantees a match only in the Helsinki region, in Finland. In Copenhagen your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Copenhagen?",
+     "In the sign-up form, pick Denmark when it asks where you are based, then Copenhagen. If you live somewhere else in Denmark, pick that instead, and the form asks if you could travel to Copenhagen for a meetup."
+    ],
+    [
+     "Where do people meet in Copenhagen?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Copenhagen?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  },
+  {
+   "slug": "oslo",
+   "name": "Oslo",
+   "tone": "y",
+   "tier": "abroad",
+   "country": "Norway",
+   "description": "One-to-one professional networking in Oslo. Awesome Meets matches you with someone new by hand, and you meet over lunch, coffee or a walk.",
+   "answer": "Awesome Meets is one-to-one professional networking in Oslo. You fill in a short form, I match you by hand with one new person, or two if you like trios, and you meet over lunch, an after-work coffee or a&nbsp;walk. It’s new in Oslo: <mark>be one of the&nbsp;first.</mark>",
+   "waiting": "Someone in Oslo",
+   "rowsTitle": "What to expect in&nbsp;Oslo",
+   "rows": [
+    [
+     "You meet in&nbsp;Oslo.",
+     "I match you with someone near you, and your group picks the day and the place together in a simple planner: a lunch spot, a café, a walk. Whatever suits you&nbsp;all."
+    ],
+    [
+     "Norway is on the&nbsp;form.",
+     "Pick Norway, then Oslo. Somewhere else in Norway? Pick that instead, and the form asks if you could travel to Oslo for a&nbsp;meetup."
+    ],
+    [
+     "Good to&nbsp;know.",
+     "I’m only just rolling Awesome Meets out in Norway, so a match isn’t guaranteed yet. I keep your sign-up until I find you a proper match&nbsp;nearby."
+    ]
+   ],
+   "faq": [
+    [
+     "Is there one-to-one networking in Oslo?",
+     "Yes. Awesome Meets takes sign-ups from Oslo and matches people one-to-one or in trios, by hand. They meet in person over lunch, an after-work coffee or a walk. It is only just rolling out in Norway, so a match is not guaranteed yet."
+    ],
+    [
+     "Is a match guaranteed in Oslo?",
+     "Not yet. Awesome Meets is only just rolling out in Norway. For now it guarantees a match only in the Helsinki region, in Finland. In Oslo your sign-up is kept, round after round, until there is a proper match nearby."
+    ],
+    [
+     "How do I sign up from Oslo?",
+     "In the sign-up form, pick Norway when it asks where you are based, then Oslo. If you live somewhere else in Norway, pick that instead, and the form asks if you could travel to Oslo for a meetup."
+    ],
+    [
+     "Where do people meet in Oslo?",
+     "Each group agrees the place itself, together with the day and the time, in a simple planner: a lunch spot, a café or a walk."
+    ],
+    [
+     "Is Awesome Meets in English?",
+     "The website, the sign-up form and every email are in English. Which language you speak when you meet is up to you and your match."
+    ],
+    [
+     "When is the next networking round in Oslo?",
+     "Sign-ups are always open. Each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round."
+    ]
+   ]
+  }
+ ],
+ "wall": [
+  {
+   "photo": "ava",
+   "col": "1 / span 10",
+   "row": "1 / span 2",
+   "r": "-2.4deg",
+   "self": "center"
+  },
+  {
+   "review": "delfinDec",
+   "tone": "y",
+   "size": "big",
+   "col": "11 / span 14",
+   "row": "1",
+   "r": "1.1deg",
+   "right": true
+  },
+  {
+   "review": "celia",
+   "tone": "o",
+   "size": "",
+   "col": "11 / span 7",
+   "row": "2",
+   "r": "-1.8deg"
+  },
+  {
+   "review": "varsha",
+   "tone": "p",
+   "size": "",
+   "col": "18 / span 7",
+   "row": "2",
+   "r": "2.2deg",
+   "right": true
+  },
+  {
+   "review": "delfinNov",
+   "tone": "y",
+   "size": "mid",
+   "col": "10 / span 14",
+   "row": "3",
+   "r": "-1.3deg"
+  },
+  {
+   "review": "charlotte",
+   "tone": "p",
+   "size": "",
+   "col": "1 / span 8",
+   "row": "3",
+   "r": "1.9deg",
+   "right": true
+  },
+  {
+   "review": "dorottya",
+   "tone": "o",
+   "size": "mid",
+   "col": "3 / span 13",
+   "row": "4",
+   "r": "1.2deg"
+  },
+  {
+   "review": "iryna",
+   "tone": "y",
+   "size": "mid",
+   "col": "9 / span 13",
+   "row": "5",
+   "r": "-1.5deg",
+   "right": true
+  },
+  {
+   "review": "iryna2",
+   "tone": "p",
+   "size": "mid",
+   "col": "17 / span 7",
+   "row": "4",
+   "r": "-2.4deg"
+  },
+  {
+   "review": "sofia",
+   "tone": "o",
+   "size": "",
+   "col": "16 / span 9",
+   "row": "6",
+   "r": "-2deg",
+   "right": true
+  },
+  {
+   "review": "andrew",
+   "tone": "p",
+   "size": "mid",
+   "col": "1 / span 14",
+   "row": "6 / span 2",
+   "r": "1.2deg"
+  },
+  {
+   "review": "dare",
+   "tone": "y",
+   "size": "",
+   "col": "16 / span 9",
+   "row": "7",
+   "r": "1.6deg",
+   "right": true
+  }
+ ]
+}

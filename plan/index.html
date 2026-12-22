@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFD166">
+  <meta name="am-version" content="3.55">
+  <title>Plan your meetup | Awesome Meets</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/awesome-meets-logo-180.png">
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=3.55">
+  <link rel="stylesheet" href="../assets/css/site.css?v=3.55">
+  <link rel="stylesheet" href="../assets/css/next.css?v=3.55">
+</head>
+<body class="fb-page plan-page nx nx-page nx-plan">
+
+<header class="site-header nx-header">
+  <div class="container site-header__in">
+    <a class="logo" href="../" aria-label="Awesome Meets, home">
+      <img src="../assets/img/heart.png" alt="" width="30" height="30">
+      <span class="logo__word">Awesome <span>Meets</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="pl" id="top">
+
+        <div class="pl-form" id="plForm" hidden>
+          <header class="pl-intro">
+            <div class="pl-wrap">
+              <p class="plan-test" id="plTest" hidden>Test planner: nothing here counts for your real meetup.</p>
+              <h1 id="plTitle">Let's find a time</h1>
+              <p class="pl-lead" id="plLead">Loading your group…</p>
+              <div class="pl-loading" id="plLoading" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="pl-loading__note" id="plLoadingNote"><span id="plLoadingText">It's a bit slow, sometimes up to half a minute, so please be patient&nbsp;:)</span><br><b>Anna</b></p>
+              <p class="pl-reload" id="plReloadWrap" hidden><button class="btn btn--primary" type="button" id="plReload">Try again</button></p>
+              <div class="plan-note" id="plNote" hidden></div>
+              <div class="pl-best" id="plBest" hidden></div>
+              <p class="pl-best__more" id="plBestMore" hidden></p>
+              <p class="pl-none" id="plNoneWrap" hidden><button class="plan-link" type="button" id="plNone">None of these work for me</button></p>
+              <p class="pl-who" id="plWho" hidden></p>
+              <div class="pl-people" id="plPeople"></div>
+              <p class="plan-meta" id="plMeta" hidden></p>
+            </div>
+          </header>
+
+          <form class="pl-sheet" id="plFormEl" novalidate>
+            <div class="pl-wrap">
+              <fieldset class="pl-block pl-when">
+                <legend id="plWhenTitle">When are you free?</legend>
+                <p class="pl-hint" id="plWhenHint">Pick at least 4 different days and 6 times in total. The more you pick, the easier it is to find a time that suits everyone.</p>
+                <p class="plan-key" id="plKey" hidden></p>
+                <div class="pl-weeks" id="plDays"></div>
+                <label class="am-option plan-any pl-few" id="plFewBox" hidden><input type="checkbox" id="plFew"><span>These are all the times I can make<small>Can't make 4 days and 6 times? Tick this, and you can save just the ones you&nbsp;picked.</small></span></label>
+                <button class="plan-link pl-clear" type="button" id="plClear">Clear all times</button>
+              </fieldset>
+
+              <div class="pl-row">
+                <fieldset class="pl-block pl-where" id="plWhere">
+                  <legend>Where shall we meet?</legend>
+                  <p class="pl-hint" id="plWhereHint">Suggest one or two places, or tap one that's already suggested.</p>
+                  <div class="am-list pl-offer" id="plOffer"></div>
+                  <div class="plan-new" id="plNew">
+                    <label class="sr-only" for="plPlace1">Suggest a place</label>
+                    <input type="text" id="plPlace1" maxlength="80" placeholder="Suggest a place" autocomplete="off">
+                    <label class="sr-only" for="plPlace2">Another place (optional)</label>
+                    <input type="text" id="plPlace2" maxlength="80" placeholder="Another place (optional)" autocomplete="off">
+                  </div>
+                  <label class="am-option plan-any" id="plAnyBox"><input type="checkbox" id="plAny"><span>Any place works for me</span></label>
+                  <p class="plan-err" id="plPlaceErr" role="alert" hidden></p>
+                </fieldset>
+
+                <fieldset class="pl-block pl-phone am-q" id="plPhoneQ">
+                  <legend>Your phone number <span class="am-q__opt">(optional)</span></legend>
+                  <p class="pl-hint" id="plPhoneHint">Totally optional. If you add it, only your group sees it, so you can reach each other on the day.</p>
+                  <label class="sr-only" for="plPhone">Your phone number (optional)</label>
+                  <input type="tel" id="plPhone" maxlength="24" placeholder="+358 40 123 4567" autocomplete="tel" inputmode="tel">
+                  <p class="plan-err" id="plPhoneErr" role="alert" hidden></p>
+                </fieldset>
+              </div>
+
+              <div class="pl-jan" id="plJanBox" hidden>
+                <label class="am-option plan-any pl-jan__opt"><input type="checkbox" id="plJan"><span>Count me in for the January round&nbsp;too<small>Optional. I match you with someone new, and matches come by Monday 11&nbsp;January.</small></span></label>
+              </div>
+              <p class="pl-jan__in" id="plJanIn" hidden>You're already in for January too, since you said "keep me in"&nbsp;🧡</p>
+
+              <p class="plan-agreed"><button class="plan-link" type="button" id="plAgreed">We've already agreed outside the planner</button></p>
+            </div>
+
+            <div class="plan-bar pl-bar">
+              <div class="pl-wrap pl-bar__in">
+                <p class="plan-count" id="plCount" aria-live="polite"></p>
+                <button class="btn btn--primary" type="submit" id="plSave" disabled>Save my answers</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="pl-msg">
+        <div class="fb__state fb__state--center" id="plAgree" hidden>
+          <h1>Already agreed on a day?</h1>
+          <p class="fb__lead">Lovely! Tap below and I'll close the planner for your group, so nobody gets any more reminders about it.</p>
+          <div class="plan-done-btns">
+            <button class="btn btn--primary" type="button" id="plAgreeYes">Yes, we've agreed</button>
+            <button class="btn btn--outline" type="button" id="plAgreeNo">No, take me to the planner</button>
+          </div>
+          <p class="fb__sign">Have a lovely meetup 🧡<br>Anna<br>Awesome Meets</p>
+        </div>
+
+        <div class="fb__state fb__state--center" id="plPairs" hidden>
+          <h1>Meet in pairs?</h1>
+          <p class="fb__lead" id="plPairsLead">Tap below and I'll set up the pairs for your&nbsp;group.</p>
+          <div class="plan-done-btns">
+            <button class="btn btn--primary" type="button" id="plPairsYes">Yes, let's meet in pairs</button>
+            <button class="btn btn--outline" type="button" id="plPairsNo">No, take me to the planner</button>
+          </div>
+          <p class="fb__sign">All the best 🧡<br>Anna<br>Awesome Meets</p>
+        </div>
+
+        <div class="fb__state fb__state--center" id="plDone" hidden>
+          <h1 id="plDoneTitle">Your answers are in 🧡</h1>
+          <p class="fb__lead" id="plDoneLead" aria-live="polite">Saving your answers…</p>
+          <p class="plan-wait" id="plWait" hidden>Saving can take unusually long, sometimes up to a minute. Please keep this page open until it's done.</p>
+          <div class="plan-set" id="plSet" hidden></div>
+          <div class="plan-done-btns">
+            <button class="btn btn--outline" type="button" id="plResend" hidden>Try again</button>
+            <button class="btn btn--outline" type="button" id="plChange" hidden>Change my answers</button>
+            <button class="btn btn--outline" type="button" id="plReopen" hidden>Open the planner again</button>
+          </div>
+          <form class="am-card plan-rate" id="plRate" novalidate hidden>
+            <fieldset class="plan-rate__q">
+              <legend>How was the planner?</legend>
+              <p class="plan-rate__note">I'm still building and testing all of this, so your feedback and ideas to make the whole concept better are more than&nbsp;welcome!</p>
+              <div class="plan-stars" id="plStars"></div>
+            </fieldset>
+            <label class="sr-only" for="plRateText">Issues, feedback or ideas?</label>
+            <textarea id="plRateText" maxlength="2000" placeholder="Issues, feedback or ideas? (optional)"></textarea>
+            <button class="btn btn--outline btn--sm" type="submit" id="plRateSend" disabled>Send</button>
+          </form>
+          <p class="plan-rate__done" id="plRateDone" hidden>Thank you for the feedback 🧡</p>
+          <p class="fb__sign">Have a lovely meetup 🧡<br>Anna<br>Awesome Meets</p>
+        </div>
+
+        <div class="fb__state fb__state--center" id="plError" hidden>
+          <h1>That link is not valid</h1>
+          <p class="fb__lead">Please reply to my email instead and I'll sort it out.</p>
+          <p class="fb__sign">Anna</p>
+        </div>
+
+        <noscript><p class="fb__lead">This page needs JavaScript. If it does not open, please reply to my email instead. Anna</p></noscript>
+        </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-version" style="margin-top:0">Made with ❤️ in between Helsinki and Ghent. © 2026 by <a href="https://fractionalb2bsaasmarketing.com/">Anna Pogrebniak</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js?v=3.55"></script>
+<script src="../assets/js/plan.js?v=3.55"></script>
+<script src="../assets/js/next.js?v=3.55"></script>
+</body>
+</html>

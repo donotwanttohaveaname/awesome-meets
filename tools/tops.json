@@ -1,0 +1,3330 @@
+{
+ "lists": [
+  {
+   "key": "eu-startup",
+   "slug": "biggest-startup-events-europe",
+   "topic": "startup",
+   "noun": "startup event",
+   "tone": "y",
+   "title": "The 10 biggest startup events in Europe in 2027 by size",
+   "desc": "The biggest startup events in Europe in 2027, from VivaTech and Web Summit to Slush, ranked by attendance with dates, prices and what each figure counts.",
+   "h1": [
+    "The 10 biggest",
+    "startup events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Four of Europe's ten biggest startup events are in the Nordic countries.",
+   "intro": "I looked at 18 startup and tech events in Europe with a confirmed 2027 date and ranked the ten biggest by the organisers' own attendance figures. VivaTech in Paris leads with 200,000 attendees in 2026, almost three times the 71,386 of Web Summit. Four of the ten are in the Nordic countries, and three fall in June.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser's own page. Nordic Tech Week, Oslo Innovation Week and ViennaUP count people across many separate events in a city over several days, and London Tech Week gives one figure for an expo with a week of fringe events around it, so none of those four numbers is one room. I left 4YFN out of the ranking because its 105,000 is counted together with MWC Barcelona, and Techarena does not say which year its figure is from.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "vivatech",
+     "name": "VivaTech",
+     "start": "2027-06-16",
+     "end": "2027-06-19",
+     "city": "Paris",
+     "country": "France",
+     "venue": "Paris Expo Porte de Versailles",
+     "url": "https://vivatech.com/",
+     "text": "Founders, investors and corporate innovation teams spend four days among startup stands, corporate pavilions and 60 country pavilions. The organiser counted 15,000 startups and 1,155 speakers at the tenth edition in 2026. Passes are sold openly on the organiser's site.",
+     "price": "From €350 + VAT",
+     "lang": "English",
+     "n": 200000,
+     "people": "200,000 attendees in 2026",
+     "photo": {
+      "file": "vivatech.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Eight people with awards on a purple-lit stage",
+      "credit": "VivaTech 2026"
+     }
+    },
+    {
+     "id": "web-summit",
+     "name": "Web Summit",
+     "start": "2027-11-08",
+     "end": "2027-11-11",
+     "city": "Lisbon",
+     "country": "Portugal",
+     "url": "https://websummit.com/",
+     "text": "Founders, investors, tech staff, media and policymakers come for an opening night and three days of talks, an exhibition floor and meetups. The organiser counted 1,857 investors from 86 countries in 2025. Startups, investors, women in tech and developers each get a separate programme.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 71386,
+     "people": "71,386 attendees in 2025"
+    },
+    {
+     "id": "london-tech-week",
+     "name": "London Tech Week",
+     "start": "2027-06-07",
+     "end": "2027-06-11",
+     "city": "London",
+     "country": "United Kingdom",
+     "url": "https://londontechweek.com/",
+     "text": "The expo and stages run for three days at Olympia London, and independent hosts fill the rest of the week with fringe events across the city. It had more than 700 speakers and 250 partners in 2026. Founders, investors and people who buy or sell tech to large companies register for a pass on the organiser's site.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 31600,
+     "people": "31,600+ attendees in 2026"
+    },
+    {
+     "id": "nordic-tech-week",
+     "name": "Nordic Tech Week",
+     "start": "2027-08-30",
+     "end": "2027-09-03",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "venue": "Citywide, many venues",
+     "url": "https://www.nordictechweek.org/",
+     "text": "Independent hosts run their own events across Stockholm and share one calendar, with a theme per day: impact, deep tech, investors, startups and creative. The organiser expects 50,000 people and more than 1,000 events in 2027. You sign up for each event separately, and each host sets its own entry rules.",
+     "price": "Set by each host",
+     "lang": "English",
+     "n": 25000,
+     "people": "25,000 across 300 events in the city in 2026",
+     "photo": {
+      "file": "nordic-tech-week.jpg",
+      "w": 1100,
+      "h": 867,
+      "alt": "A panel of six people on a stage",
+      "credit": "Nordic Tech Week"
+     }
+    },
+    {
+     "id": "south-summit",
+     "name": "South Summit Madrid",
+     "start": "2027-06-02",
+     "end": "2027-06-04",
+     "city": "Madrid",
+     "country": "Spain",
+     "url": "https://www.southsummit.io/madrid/",
+     "text": "Startups, scaleups, investors and corporate innovation teams meet for three days of talks on seven tracks, a startup competition and booked networking. For 2027 the organiser announces a Startup District, a Buyers Club for corporates and an AI buildathon. The investor ticket needs approval.",
+     "price": "From €194 incl. VAT",
+     "lang": "English",
+     "n": 20000,
+     "people": "More than 20,000 attendees in 2026",
+     "photo": {
+      "file": "south-summit.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "Winners holding a trophy on stage",
+      "credit": "South Summit"
+     }
+    },
+    {
+     "id": "oslo-innovation-week",
+     "name": "Oslo Innovation Week",
+     "start": "2027-10-25",
+     "end": "2027-10-28",
+     "city": "Oslo",
+     "country": "Norway",
+     "venue": "Venues across Oslo",
+     "url": "https://www.oiw.no/about",
+     "text": "Many different organisers host startup and innovation events around Oslo for four days. A main programme picked by the organiser sits beside an open side programme, and each event has its own sign-up. The organiser says 25 to 30% of attendees come from abroad.",
+     "price": "Differs per event",
+     "lang": "English",
+     "n": 15000,
+     "people": "About 15,000 across the city in 2025"
+    },
+    {
+     "id": "viennaup",
+     "name": "ViennaUP",
+     "start": "2027-05-10",
+     "end": "2027-05-14",
+     "city": "Vienna",
+     "country": "Austria",
+     "venue": "Venues across Vienna",
+     "url": "https://viennaup.com/",
+     "text": "Partner organisations host their own events across Vienna for five days, from pitch competitions to investor days. A shared cafe is the meeting point between events. The full 2027 programme goes live in February 2027, and you sign up for each event separately.",
+     "price": "Many events are free",
+     "lang": "English",
+     "n": 14000,
+     "people": "Over 14,000 across 65 events in 2026",
+     "photo": {
+      "file": "viennaup.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People applauding in a hall",
+      "credit": "Vienna Business Agency"
+     }
+    },
+    {
+     "id": "slush",
+     "name": "Slush",
+     "start": "2027-12-01",
+     "end": "2027-12-02",
+     "city": "Helsinki",
+     "country": "Finland",
+     "url": "https://slush.org/",
+     "text": "Founders of young tech companies and investors come for two days of talks, pitching, booked meetings and a startup competition. More than 600 side events run around Helsinki that week, and many need no Slush pass. A pass requires an approved application, and passes sold out in 2026.",
+     "price": "2027 prices not out yet",
+     "lang": "English",
+     "n": 12000,
+     "people": "12,000+ attendees in 2026",
+     "photo": {
+      "file": "slush.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A pitching competition on a stage with coloured lasers",
+      "credit": "Slush"
+     }
+    },
+    {
+     "id": "techarena",
+     "name": "Techarena",
+     "start": "2027-02-03",
+     "end": "2027-02-04",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "venue": "Strawberry Arena",
+     "url": "https://techarena.se/",
+     "text": "Founders, investors and company leaders meet in a football arena for two days of talks, startup stands and bookable 1-to-1 meetings. More than 250 side events and roundtables run around it, and an after party follows. Announced speakers include Bruce Dickinson and astronaut Samantha Cristoforetti.",
+     "price": "Attendee €399 incl. VAT, startups €229",
+     "lang": "English",
+     "n": 12000,
+     "people": "12,000+ attendees, year not stated",
+     "photo": {
+      "file": "techarena.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "An arena full of people around a lit stage",
+      "credit": "Adrian Pehrson"
+     }
+    },
+    {
+     "id": "startup-nights",
+     "name": "Startup Nights",
+     "start": "2027-10-07",
+     "end": "2027-10-08",
+     "city": "Zurich",
+     "country": "Switzerland",
+     "venue": "Messe Zurich",
+     "url": "https://www.startup-nights.ch/",
+     "text": "Founders show their companies at stands and pitch in competitions over two days, and investors come to meet them. The organiser announces 2027 as the first edition in Zurich. You can pre-register before tickets go on sale.",
+     "price": "Not on sale yet",
+     "n": 10000,
+     "people": "10,000+ people, says the organiser"
+    }
+   ],
+   "more": [
+    {
+     "id": "4yfn",
+     "name": "4YFN",
+     "start": "2027-03-01",
+     "end": "2027-03-04",
+     "city": "Barcelona",
+     "country": "Spain",
+     "venue": "Fira Gran Via (North Entrance)",
+     "url": "https://www.4yfn.com/",
+     "text": "4YFN is the startup hall of MWC Barcelona, with its own stages, more than 1,000 startups and exhibitors and an area for investor meetings. The organiser counts 105,000 attendees for MWC and 4YFN together and gives no figure for 4YFN alone, so I do not rank it. The attendee pass also opens the main MWC exhibition on two of the four days.",
+     "price": "From €399 incl. VAT",
+     "n": 105000,
+     "photo": {
+      "file": "4yfn.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A crowded hall of startup stands at 4YFN, seen from above",
+      "credit": "GSMA / 4YFN"
+     }
+    },
+    {
+     "id": "techbbq",
+     "name": "TechBBQ",
+     "start": "2027-09-08",
+     "end": "2027-09-09",
+     "city": "Copenhagen",
+     "country": "Denmark",
+     "venue": "Bella Center",
+     "url": "https://techbbq.dk/",
+     "text": "Founders, investors, corporates and tech talent meet for two days of talks, pitch competitions and workshops, and many side events run in Copenhagen on the same days. I could not read the organiser's attendance figure on its own site, so I do not rank it.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 10000
+    }
+   ],
+   "waiting": [],
+   "faq": [
+    {
+     "q": "Which startup event in Europe is the biggest?",
+     "a": "VivaTech in Paris, with 200,000 attendees in 2026. Web Summit in Lisbon is second with 71,386 in 2025."
+    },
+    {
+     "q": "When is Slush 2027?",
+     "a": "1 to 2 December in Helsinki. It moves to December after 18 to 19 November in 2026, and some listing sites still show November dates."
+    },
+    {
+     "q": "When is Web Summit 2027?",
+     "a": "8 to 11 November in Lisbon. Prices for 2027 were not on the page I read."
+    },
+    {
+     "q": "Is there a free startup event in Europe?",
+     "a": "Many ViennaUP events are free, from 10 to 14 May in Vienna. Each event is ticketed separately, and some are paid or need an application."
+    }
+   ]
+  },
+  {
+   "key": "eu-ai",
+   "slug": "biggest-ai-events-europe",
+   "topic": "AI",
+   "noun": "AI event",
+   "tone": "p",
+   "title": "The 10 biggest AI events in Europe in 2027: dates, sizes",
+   "desc": "The 10 biggest AI events in Europe in 2027, ranked by size: AI WEEK in Milan, Adopt AI in Paris, AI for Good in Geneva and seven more, with dates.",
+   "h1": [
+    "The 10 biggest",
+    "AI events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Two of the ten biggest AI events in Europe have a free expo pass.",
+   "intro": "I looked at 19 AI events in Europe that have a 2027 date on the organiser’s own page, and ranked the ten biggest. AI WEEK in Milan is first: its organiser expects 35,000+ people in May. Three of the ten are in Paris, and three fall in February.",
+   "counted": "Biggest means people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser’s own page. Some figures need a caveat: AI WEEK’s is what the organiser expects in 2027, AI for Good is counted together with the WSIS Forum in the same week, and each AI & Big Data Expo figure covers eight shows under one roof. AI Festival counts attendances over two days, so one person can count twice, and where an organiser does not say which year a figure is from, the line has no year.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "ai-week",
+     "name": "AI WEEK",
+     "start": "2027-05-25",
+     "end": "2027-05-26",
+     "city": "Milan",
+     "country": "Italy",
+     "venue": "Fiera Milano Rho",
+     "url": "https://www.aiweek.it/",
+     "text": "Business leaders, AI vendors, developers and startups get two days of talks, masterclasses and company case stories on 17 stages. The expo has 250+ exhibitors, so it suits people who want to see many vendors and use cases in one place. The 2027 tracks include frontier AI and AI in healthcare.",
+     "price": "Business pass from €269, €599 at full price",
+     "lang": "English",
+     "n": 35000,
+     "people": "35,000+ expected in 2027",
+     "photo": {
+      "file": "ai-week.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "Visitors talking in a busy hall at AI WEEK",
+      "credit": "AI WEEK"
+     }
+    },
+    {
+     "id": "adopt-ai",
+     "name": "Adopt AI International Summit",
+     "start": "2027-11-30",
+     "end": "2027-12-02",
+     "city": "Paris",
+     "country": "France",
+     "venue": "Grand Palais",
+     "url": "https://adoptai.artefact.com/",
+     "text": "C-level leaders and heads of AI and data come to talk about putting AI to work, under the glass roof of the Grand Palais. The 2026 edition had 800+ speakers on 9 stages, tracks by sector such as health, finance, industry and defence, and a Demozone with 250+ exhibitors. 2027 is the third edition.",
+     "price": "2027 prices not out yet",
+     "lang": "English",
+     "n": 20000,
+     "people": "20,000+ attendees in 2026"
+    },
+    {
+     "id": "big-data-ai-paris",
+     "name": "Big Data & AI Paris",
+     "start": "2027-09-29",
+     "end": "2027-09-30",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.bigdataparis.com/",
+     "text": "IT and data leads from large organisations come here to compare vendors. Since 2026 the organiser has aimed the show at enterprise decision-makers, and a matchmaking area is there for booked meetings. The 15,000 comes from a press release issued before the 2026 edition, so 2027 may be smaller.",
+     "price": "See the event page",
+     "lang": "French",
+     "n": 15000,
+     "people": "15,000 people, says the organiser"
+    },
+    {
+     "id": "ai-for-good",
+     "name": "AI for Good Global Summit",
+     "start": "2027-06-21",
+     "end": "2027-06-24",
+     "city": "Geneva",
+     "country": "Switzerland",
+     "venue": "Palexpo",
+     "url": "https://2027summit.aiforgood.itu.int/",
+     "text": "ITU runs the United Nations’ AI summit, which marks its tenth year in 2027. The first two days are exhibitions, networking and side activities, and the official programme with stages and workshops fills the last two. The exhibition floor shows robots and AI demos, and anyone can register by buying a pass.",
+     "price": "From CHF 50",
+     "lang": "English",
+     "n": 12000,
+     "people": "Over 12,000 in 2026, together with the WSIS Forum"
+    },
+    {
+     "id": "world-summit-ai",
+     "name": "World Summit AI",
+     "start": "2027-10-06",
+     "end": "2027-10-07",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "venue": "Taets Art & Event Park",
+     "url": "https://worldsummit.ai/",
+     "text": "Enterprise leaders, researchers, startups and investors get two days of talks, workshops, hackathons and an expo. The organiser writes Amsterdam, but the venue is a former industrial site on the water in Zaandam, just north of it. New stages in 2027 cover agentic enterprises, physical AI and sovereign AI.",
+     "price": "From €499 + VAT",
+     "lang": "English",
+     "n": 10000,
+     "people": "10,000+ people, says the organiser",
+     "photo": {
+      "file": "world-summit-ai.jpg",
+      "w": 1100,
+      "h": 785,
+      "alt": "Three people talking at a wooden table",
+      "credit": "World Summit AI"
+     }
+    },
+    {
+     "id": "ai-festival",
+     "name": "AI Festival",
+     "start": "2027-02-11",
+     "end": "2027-02-12",
+     "city": "Milan",
+     "country": "Italy",
+     "venue": "Superstudio Maxi",
+     "url": "https://www.aifestival.it/",
+     "text": "The team behind WMF runs this for people who work with AI in Italian companies. One hall holds a plenary stage, training sessions, an expo and meetings between startups and investors. The 2027 theme is Orchestrating Intelligence.",
+     "price": "From €149 + VAT",
+     "lang": "Italian",
+     "n": 10000,
+     "people": "10,000+ attendances in 2026"
+    },
+    {
+     "id": "raise-summit",
+     "name": "RAISE Summit",
+     "start": "2027-07-06",
+     "end": "2027-07-08",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.raisesummit.com/",
+     "text": "Four in five attendees in 2026 were founders or C-level. In 2027 the summit moves to the Palais des Congrès, with a gala in the Galerie des Batailles at Versailles. A pass includes the week’s events and the closing party.",
+     "price": "From €1,199 + VAT",
+     "lang": "English",
+     "n": 9000,
+     "people": "More than 9,000 attendees in 2026",
+     "photo": {
+      "file": "raise-summit.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Three people in conversation on the RAISE Summit stage",
+      "credit": "RAISE Summit"
+     }
+    },
+    {
+     "id": "ai-big-data-expo-global",
+     "name": "AI & Big Data Expo Global",
+     "start": "2027-02-03",
+     "end": "2027-02-04",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Olympia London",
+     "url": "https://www.ai-expo.net/global/",
+     "text": "Enterprise technology buyers come to see many suppliers in two days. One badge covers eight TechEx shows, among them cyber security, IoT and digital transformation. The free pass gets you onto the expo floor and into some sessions, and paid passes add the full conference and networking.",
+     "price": "Free expo pass, paid passes from £399",
+     "lang": "English",
+     "n": 9000,
+     "people": "9,000+ people across eight co-located shows"
+    },
+    {
+     "id": "ai-big-data-expo-europe",
+     "name": "AI & Big Data Expo Europe",
+     "start": "2027-10-19",
+     "end": "2027-10-20",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "venue": "RAI Amsterdam",
+     "url": "https://www.ai-expo.net/europe/",
+     "text": "This is the Amsterdam edition of the London show: an expo floor with conference tracks on enterprise AI and data, next to seven other TechEx shows. The organiser lists 250+ speakers and 200+ exhibitors across the eight. A free pass covers the expo, and the Gold pass covers all sessions.",
+     "price": "Free expo pass, Gold pass €399",
+     "lang": "English",
+     "n": 8000,
+     "people": "8,000+ people across eight co-located shows"
+    },
+    {
+     "id": "waicf",
+     "name": "World AI Cannes Festival",
+     "start": "2027-02-10",
+     "end": "2027-02-11",
+     "city": "Cannes",
+     "country": "France",
+     "venue": "Palais des Festivals et des Congrès",
+     "url": "https://waicf.com/",
+     "text": "People who lead AI in companies meet in the Palais des Festivals on the Croisette for two days of sessions, roundtables and an exhibition floor. A startup pitching competition is part of it, and an AI Trail lets you try tools. Informa now runs it.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 7500,
+     "people": "7,500+ people, says the organiser",
+     "photo": {
+      "file": "waicf.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A group listening to a demo at a stand",
+      "credit": "WAICF / Informa"
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "ai-engineer-europe",
+     "name": "AI Engineer Europe",
+     "start": "2027-02-17",
+     "end": "2027-02-19",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "ExCeL London",
+     "url": "https://ai.engineer/europe/2027",
+     "text": "AI labs and tool makers present to engineers here, over three days of technical talks with an expo and networking. Workshops are booked as an add-on. The organiser warns of a fake ticket site, so buy on the official one.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "amld",
+     "name": "AMLD Intelligence Summit",
+     "start": "2027-03-09",
+     "end": "2027-03-11",
+     "city": "Lausanne",
+     "country": "Switzerland",
+     "venue": "SwissTech Convention Center",
+     "url": "https://www.appliedmldays.org/",
+     "text": "EPFL’s applied machine learning summit has run for ten years and counts 18,000+ participants over that time, with no figure per edition. Keynotes, hands-on workshops and exhibitions bring research and industry together on the EPFL campus. Startups pitch on an open stage.",
+     "price": "Early bird until 14 January 2027",
+     "n": 0,
+     "photo": {
+      "file": "amld.jpg",
+      "w": 1100,
+      "h": 731,
+      "alt": "An audience applauding in a lecture hall",
+      "credit": "AMLD EPFL"
+     }
+    },
+    {
+     "id": "big-data-ai-world-london",
+     "name": "Big Data & AI World London",
+     "start": "2027-03-10",
+     "end": "2027-03-11",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "ExCeL London",
+     "url": "https://www.techshowlondon.co.uk/big-data-ai-world",
+     "text": "This is the data and AI show inside Tech Show London, where one free badge covers five shows and 300+ sessions. Tech Show London states 19,250+ decision-makers for all five and gives no figure for this show alone. Visitors can book supplier meetings in advance.",
+     "price": "Free for buyers and users of technology",
+     "n": 0,
+     "photo": {
+      "file": "big-data-ai-world-london.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People working at tables in a peer-to-peer lounge",
+      "credit": "Tech Show London"
+     }
+    },
+    {
+     "id": "rise-of-ai",
+     "name": "Rise of AI Conference",
+     "start": "2027-05-12",
+     "end": "2027-05-12",
+     "city": "Berlin",
+     "country": "Germany",
+     "url": "https://riseof.ai/conference-2027/",
+     "text": "The founders of the Rise of AI community have run this one-day conference since 2014. It is for people who build, fund, regulate and apply AI in Europe, and tickets are on sale. It is also streamed, and there is a leadership dinner.",
+     "price": "On sale, see the event page",
+     "n": 0
+    }
+   ],
+   "waiting": [],
+   "faq": [
+    {
+     "q": "Which AI event in Europe is the biggest in 2027?",
+     "a": "By the organiser’s own forecast it is AI WEEK in Milan, which expects 35,000+ people on 25 to 26 May. The biggest by a figure from a past edition is Adopt AI in Paris, with 20,000+ attendees in 2026."
+    },
+    {
+     "q": "Is there a free AI event in Europe?",
+     "a": "AI & Big Data Expo Global in London (3 to 4 February) and AI & Big Data Expo Europe in Amsterdam (19 to 20 October) both have a free expo pass. Big Data & AI World London on 10 to 11 March is free for people who buy or use technology."
+    },
+    {
+     "q": "When is World Summit AI 2027?",
+     "a": "6 to 7 October at Taets Art & Event Park in Zaandam, just north of Amsterdam. Early bird passes start at €499 plus VAT."
+    },
+    {
+     "q": "When is the AI for Good Global Summit 2027?",
+     "a": "21 to 24 June at Palexpo in Geneva. The official programme is on 23 and 24 June, and the cheapest pass is CHF 50."
+    }
+   ]
+  },
+  {
+   "key": "eu-marketing",
+   "slug": "biggest-marketing-events-europe",
+   "topic": "marketing",
+   "noun": "marketing event",
+   "tone": "o",
+   "title": "The 9 biggest marketing events in Europe in 2027, by size",
+   "desc": "The biggest marketing events in Europe in 2027, ranked by attendance: OMR Festival, DMEXCO, All4Customer Paris and six more, with dates and prices.",
+   "h1": [
+    "The 9 biggest",
+    "marketing events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "DMEXCO in Cologne and Technology for Marketing in London run on the same two days.",
+   "intro": "I looked at marketing conferences, trade fairs and festivals across Europe that have a 2027 date on the organiser's own page. Nine of them have an attendance figure, and OMR Festival in Hamburg is the biggest by far, with 70,000 attendees in 2026. Four of the nine are in Germany and three are at Excel London.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it. I only rank events with a 2027 date on the organiser's own page. Two figures here are the organiser's expectations for 2027, one is a ticket limit, and Technology for Marketing shares its figure with eCommerce Expo, which runs beside it; each line says which.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "omr-festival",
+     "name": "OMR Festival",
+     "start": "2027-05-03",
+     "end": "2027-05-05",
+     "city": "Hamburg",
+     "country": "Germany",
+     "venue": "Hamburg Messe",
+     "url": "https://omr.com/en/events/festival",
+     "text": "Marketers, founders, agencies and tech vendors come, mostly from German-speaking countries. Three days in the Hamburg exhibition halls bring stage talks, masterclasses, an expo and concerts. Steve Huffman and Judith Dada are among the announced speakers.",
+     "price": "From €569, regular price €649",
+     "lang": "Site in German and English",
+     "n": 70000,
+     "people": "70,000 attendees in 2026",
+     "photo": {
+      "file": "omr-festival.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A huge crowd facing the main stage at OMR",
+      "credit": "Isame90, Wikimedia Commons, CC BY-SA 4.0"
+     }
+    },
+    {
+     "id": "dmexco",
+     "name": "DMEXCO",
+     "start": "2027-09-22",
+     "end": "2027-09-23",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Koelnmesse",
+     "url": "https://dmexco.com/",
+     "text": "DMEXCO is a two-day digital marketing trade fair for brands, agencies, media and tech vendors. The expo halls and conference stages are arranged in 'worlds' for agencies, commerce, media and tech. More than 700 partners took part in 2026.",
+     "price": "See the event page",
+     "lang": "Site in German and English",
+     "n": 40000,
+     "people": "Over 40,000 attendees in 2026"
+    },
+    {
+     "id": "all4customer-paris",
+     "name": "All4Customer Paris",
+     "start": "2027-03-23",
+     "end": "2027-03-25",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.all4customer-paris.com/",
+     "text": "Marketing, customer relations and data managers in France come to this three-day trade show. It had 233 exhibitor stands and 145 talks in 2026, and the 2027 theme is AI and people. Customer experience and data get as much room as marketing.",
+     "price": "See the event page",
+     "lang": "French",
+     "n": 15996,
+     "people": "15,996 participants in 2026",
+     "photo": {
+      "file": "all4customer-paris.jpg",
+      "w": 1100,
+      "h": 825,
+      "alt": "A full audience facing a stage at All4Customer",
+      "credit": "All4Customer / Weyou Group"
+     }
+    },
+    {
+     "id": "technology-for-marketing",
+     "name": "Technology for Marketing",
+     "start": "2027-09-22",
+     "end": "2027-09-23",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.technologyformarketing.co.uk/",
+     "text": "Marketers who choose and buy marketing technology come to see more than 200 solution providers. The show shares the floor at Excel London with eCommerce Expo, and the organiser's figure of over 10,000 covers both shows together. It runs on the same two days as DMEXCO.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 10000,
+     "people": "Over 10,000 with eCommerce Expo, year not stated",
+     "photo": {
+      "file": "technology-for-marketing.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors walking through a busy aisle",
+      "credit": "Technology for Marketing / CloserStill Media"
+     }
+    },
+    {
+     "id": "b2b-marketing-live",
+     "name": "B2B Marketing Live",
+     "start": "2027-11-17",
+     "end": "2027-11-18",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.b2bmarketingexpo.co.uk/",
+     "text": "This is the UK's B2B-only marketing show, formerly called B2B Marketing Expo. B2B marketers and marketing leaders get two days of exhibitor stands and more than 60 seminars at Excel London.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 3500,
+     "people": "Over 3,500 marketing leaders in 2026"
+    },
+    {
+     "id": "dmwf-global",
+     "name": "Digital Marketing World Forum (DMWF) Global",
+     "start": "2027-05-05",
+     "end": "2027-05-06",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.digitalmarketing-conference.com/global/",
+     "text": "CMOs, marketing directors and senior marketers come for two days with ten conference tracks and an expo. The organiser says 56% of the audience is director level or above. It plans more than 200 speakers and more than 100 exhibitors.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 3000,
+     "people": "More than 3,000 expected in 2027",
+     "photo": {
+      "file": "dmwf-global.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A seated audience at an open stage, seen from above",
+      "credit": "Digital Marketing World Forum"
+     }
+    },
+    {
+     "id": "marketing-festival-brno",
+     "name": "Marketing Festival",
+     "start": "2027-04-20",
+     "end": "2027-04-21",
+     "city": "Brno",
+     "country": "Czech Republic",
+     "venue": "Janáček Theatre",
+     "url": "https://www.marketingfestival.cz/en",
+     "text": "Senior marketers from Central Europe sit in an opera house, the Janáček Theatre, for one stage of talks. Rory Sutherland, Jon Evans and Zoe Scaman are among the speakers. Day two has 30 workshops, and people meet on a bar tour and at the after-party.",
+     "price": "From €412 + VAT",
+     "lang": "English",
+     "n": 1200,
+     "people": "1,200 tickets for 2027",
+     "photo": {
+      "file": "marketing-festival-brno.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A full theatre audience in blue light",
+      "credit": "Marketing Festival"
+     }
+    },
+    {
+     "id": "wuv-summit",
+     "name": "W&V Summit with CMCX",
+     "start": "2027-03-10",
+     "end": "2027-03-11",
+     "city": "Munich",
+     "country": "Germany",
+     "venue": "Motorworld München, Dampfdom",
+     "url": "https://www.wuv.de/summit",
+     "text": "Marketing decision-makers in Germany meet for two days in a former railway works in Munich. The content marketing conference CMCX now runs inside the summit, so one ticket covers both. The organiser expects 80 speakers and 45 partners.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 900,
+     "people": "More than 900 expected in 2027"
+    },
+    {
+     "id": "deutscher-marketing-tag",
+     "name": "Deutscher Marketing Tag",
+     "start": "2027-02-17",
+     "end": "2027-02-17",
+     "city": "Frankfurt",
+     "country": "Germany",
+     "url": "https://www.bvmc.de/",
+     "text": "Germany's marketing clubs hold their yearly meeting here, for marketing decision-makers and club members. It is one day of keynotes and interactive formats. The 2026 motto was 'Marke Deutschland', and the 2027 edition continues it.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 500,
+     "people": "More than 500 decision-makers in 2026"
+    }
+   ],
+   "more": [
+    {
+     "id": "i-love-marketing-technology",
+     "name": "I Love Marketing & Technology",
+     "start": "2027-04-14",
+     "end": "2027-04-15",
+     "city": "Warsaw",
+     "country": "Poland",
+     "venue": "EXPO XXI",
+     "url": "https://sprawnymarketing.pl/konferencja/warszawa/",
+     "text": "The 23rd edition moves to the larger EXPO XXI in Warsaw and runs in Polish, for marketers, e-commerce managers and business owners. Two festival days have five tracks and 11 side events, with parties before and after. The organiser's page gives no attendance figure.",
+     "price": "From 797 PLN",
+     "n": 0
+    },
+    {
+     "id": "possible-europe",
+     "name": "POSSIBLE Europe",
+     "start": "2027-10-12",
+     "end": "2027-10-14",
+     "city": "Lisbon",
+     "country": "Portugal",
+     "venue": "Carlos Lopes Pavilion",
+     "url": "https://europe.possibleevent.com/",
+     "text": "This is the first European edition of the Miami marketing event, so there is no attendance figure yet. Senior brand marketers, media and tech companies meet for three days in and around the Carlos Lopes Pavilion in Lisbon. The organiser plans more than 150 speakers and says 60% of attendees are VP level or above.",
+     "price": "See the event page",
+     "n": 0
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Digital Marketing World Forum (DMWF) Europe",
+     "city": "Amsterdam",
+     "people": "2,500 expected in 2026",
+     "last": "Last held 24 to 25 November 2026"
+    },
+    {
+     "name": "Festival of Marketing",
+     "city": "London",
+     "people": "More than 1,000 marketers in 2026",
+     "last": "Last held 14 October 2026"
+    },
+    {
+     "name": "Brand Week Istanbul",
+     "city": "Istanbul",
+     "people": "Thousands, says the organiser, with no number",
+     "last": "Last held 4 to 6 November 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which marketing event in Europe is the biggest?",
+     "a": "OMR Festival in Hamburg, with 70,000 attendees in 2026. DMEXCO in Cologne is second with over 40,000."
+    },
+    {
+     "q": "When is OMR Festival 2027?",
+     "a": "From 3 to 5 May at Hamburg Messe. A ticket costs €569 for a short time and €649 after that."
+    },
+    {
+     "q": "When is DMEXCO 2027?",
+     "a": "From 22 to 23 September at Koelnmesse in Cologne. Technology for Marketing in London runs on the same two days."
+    },
+    {
+     "q": "Which of these marketing events are in English?",
+     "a": "The event pages of Technology for Marketing, B2B Marketing Live and DMWF Global in London give English as the language, and so does Marketing Festival in Brno."
+    }
+   ]
+  },
+  {
+   "key": "eu-advertising",
+   "slug": "biggest-advertising-events-europe",
+   "topic": "advertising",
+   "noun": "advertising event",
+   "tone": "y",
+   "title": "The 8 biggest advertising events in Europe in 2027: sizes",
+   "desc": "The biggest advertising events in Europe in 2027, ranked by size: MAD//Fest London, Cannes Lions, Advertising Week Europe and five more, with dates.",
+   "h1": [
+    "The 8 biggest",
+    "advertising events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Two of Europe's eight biggest advertising events are in Rovinj, a Croatian seaside town.",
+   "intro": "I looked at advertising and creativity festivals, conferences and trade fairs across Europe that have a 2027 date on the organiser's own page. Eight of them have an attendance figure. MAD//Fest London and Cannes Lions share the top at about 15,000 people each, and both figures are expectations.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser's own page. Four of the eight organisers publish no count, so those sizes come from the press, and each line names the publication. The Weekend.20 figure is from 2022, and PSI is a trade fair for promotional products, a different business from creative advertising.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "madfest-london",
+     "name": "MAD//Fest London",
+     "start": "2027-07-06",
+     "end": "2027-07-08",
+     "city": "London",
+     "country": "United Kingdom",
+     "url": "https://www.madfestlondon.com/",
+     "text": "Brand marketers, agencies, media owners and start-ups spend three days at a festival site in Shoreditch, outdoors and indoors. There are stage talks, brand innovation pitches, masterclasses, food, drinks and evening parties. The 2027 theme is 'Back to Brand', and the 2026 edition sold out.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 15000,
+     "people": "More than 15,000 expected in 2027; 12,000 in 2024"
+    },
+    {
+     "id": "cannes-lions",
+     "name": "Cannes Lions International Festival of Creativity",
+     "start": "2027-06-21",
+     "end": "2027-06-25",
+     "city": "Cannes",
+     "country": "France",
+     "venue": "Palais des Festivals et des Congrès",
+     "url": "https://www.canneslions.com/",
+     "text": "Agency creatives, brand marketers, media and tech companies come from around the world for five days of talks in the Palais and an award show every evening. Companies run hundreds of beaches, cabanas and side events along the seafront. The 74th edition adds a one-day B2B summit, and the organiser's current pages give no attendance figure.",
+     "price": "Classic pass €4,465 + tax",
+     "lang": "English",
+     "n": 15000,
+     "people": "15,000 delegates expected in 2026, says Adweek",
+     "photo": {
+      "file": "cannes-lions.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People working at desks with headphones on",
+      "credit": "Cannes Lions"
+     }
+    },
+    {
+     "id": "psi",
+     "name": "PSI",
+     "start": "2027-01-12",
+     "end": "2027-01-14",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Exhibition Centre Cologne (Koelnmesse)",
+     "url": "https://www.psi-messe.com/en-gb.html",
+     "text": "PSI is a trade fair for promotional products: three halls of suppliers with branded merchandise, textiles and finishing technology. Distributors, agencies and marketing buyers come to find products and meet suppliers, and there is a stage programme and a party called PSI Night. It moves from Düsseldorf to Cologne in 2027, and the ticket shop says who may register.",
+     "price": "See the event page",
+     "lang": "English and German",
+     "n": 11000,
+     "people": "Over 11,000 visitors, year not stated",
+     "photo": {
+      "file": "psi.jpg",
+      "w": 1100,
+      "h": 618,
+      "alt": "Visitors walking between stands at the PSI trade show",
+      "credit": "PSI / RX Deutschland"
+     }
+    },
+    {
+     "id": "advertising-week-europe",
+     "name": "Advertising Week Europe",
+     "start": "2027-03-22",
+     "end": "2027-03-24",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "180 Studios, The Strand",
+     "url": "https://advertisingweek.com/aweurope-2027/home/",
+     "text": "Marketing, advertising, media and technology people spend three days in one building on the Strand. Several stages run in parallel, and the 2027 page promises more than 300 speakers and more than 100 sessions. Evening events follow the talks.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 7000,
+     "people": "More than 7,000 attendees in 2025"
+    },
+    {
+     "id": "adc-festival",
+     "name": "ADC Festival",
+     "start": "2027-06-02",
+     "end": "2027-06-03",
+     "city": "Hamburg",
+     "country": "Germany",
+     "url": "https://www.adc.de/",
+     "text": "German-speaking agency creatives, designers, students and clients come to Hamburg for the festival of Germany's main creative competition. A congress with talks and an exhibition of the entered work comes first, then the award shows and a party. For 2027 the competition adds a European 'Creative Impact' category.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 6500,
+     "people": "More than 6,500 visitors in 2026, says Horizont"
+    },
+    {
+     "id": "weekend-20",
+     "name": "Weekend.20 (Weekend Media Festival)",
+     "start": "2027-09-23",
+     "end": "2027-09-26",
+     "city": "Rovinj",
+     "country": "Croatia",
+     "venue": "Former TDR tobacco factory",
+     "url": "https://weekend.hr/en",
+     "text": "Media, marketing, advertising and PR people from Croatia and the wider Adriatic region meet in a former tobacco factory by the sea. The twentieth edition runs eight festivals under one roof, with panels by day and concerts and parties at night. It covers media and communications broadly, and the news agency Hina's figure from 2022 is the newest I found.",
+     "price": "From €460 + VAT",
+     "lang": "Croatian and English",
+     "n": 5000,
+     "people": "More than 5,000 visitors in 2022, says Hina",
+     "photo": {
+      "file": "weekend-20.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "The entrance gate of the Weekend festival in Rovinj",
+      "credit": "Weekend Media Festival"
+     }
+    },
+    {
+     "id": "dani-komunikacija",
+     "name": "Dani komunikacija",
+     "start": "2027-05-06",
+     "end": "2027-05-09",
+     "city": "Rovinj",
+     "country": "Croatia",
+     "url": "https://danikomunikacija.com/",
+     "text": "Agency, client-side and media people from Croatia and neighbouring markets come for four days of main-stage talks and forums. Four award shows run there: BalCannes, Effie Croatia, IdejaX and MIXX. The festival sells tickets together with hotel packages in Rovinj.",
+     "price": "From €395",
+     "lang": "English",
+     "n": 3000,
+     "people": "About 3,000 participants in 2026, says Kurir",
+     "photo": {
+      "file": "dani-komunikacija.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A pebble beach with sunbeds and a domed stage by the sea",
+      "credit": "Dani komunikacija"
+     }
+    },
+    {
+     "id": "ciclope-festival",
+     "name": "CICLOPE Festival",
+     "start": "2027-10-05",
+     "end": "2027-10-07",
+     "city": "Berlin",
+     "country": "Germany",
+     "venue": "HKW (Haus der Kulturen der Welt)",
+     "url": "https://www.ciclopefestival.com/",
+     "text": "CICLOPE is about craft in advertising film, for directors, producers, production companies, post houses and agency creatives. Three days of talks and screenings cover directing, production, music, editing and visual effects, and end with the CICLOPE Awards. LVMH, Apple, Nike, Lego and Netflix were on the 2026 stage list.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 1600,
+     "people": "More than 1,600 attendees in 2026",
+     "photo": {
+      "file": "ciclope-festival.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A dark auditorium with a lit stage",
+      "credit": "CICLOPE Festival"
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "dandad-alive",
+     "name": "D&AD Alive",
+     "start": "2027-06-28",
+     "end": "2027-06-30",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Tobacco Dock",
+     "url": "https://www.dandad.org/festival",
+     "text": "D&AD, the organisation behind the D&AD Pencils, relaunches its festival as Alive, a new three-day format at Tobacco Dock in London. Designers, advertising creatives, students and brand-side creative teams go, and the organiser puts doing ahead of talking. It falls in the week after Cannes Lions, and D&AD's pages give no attendance figure.",
+     "price": "See the event page",
+     "n": 0,
+     "photo": {
+      "file": "dandad-alive.jpg",
+      "w": 1200,
+      "h": 799,
+      "alt": "An audience watching and clapping",
+      "credit": "D&AD"
+     }
+    }
+   ],
+   "waiting": [
+    {
+     "name": "El Sol",
+     "city": "Málaga",
+     "people": "More than 1,500, says Marketing Directo, year not given",
+     "last": "Last held 28 to 29 May 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which advertising event in Europe is the biggest?",
+     "a": "MAD//Fest London expects more than 15,000 people in 2027, and Adweek reported that 15,000 delegates were expected at Cannes Lions in 2026. Both are expectations, so the two share first place."
+    },
+    {
+     "q": "When is Cannes Lions 2027?",
+     "a": "From 21 to 25 June at the Palais des Festivals in Cannes. A Classic pass costs €4,465 plus 20% tax, and a Start-Up pass €1,395 plus tax."
+    },
+    {
+     "q": "When is MAD//Fest London 2027?",
+     "a": "From 6 to 8 July in Shoreditch. The organiser expects more than 15,000 people and the 2026 edition sold out."
+    },
+    {
+     "q": "When is Advertising Week Europe 2027?",
+     "a": "From 22 to 24 March at 180 Studios on the Strand in London."
+    }
+   ]
+  },
+  {
+   "key": "eu-seo",
+   "slug": "biggest-seo-events-europe",
+   "topic": "SEO",
+   "noun": "SEO event",
+   "tone": "p",
+   "title": "The biggest SEO events in Europe in 2027: dates and sizes",
+   "desc": "The biggest SEO events in Europe in 2027: brightonSEO, SEO-Day Köln, Friends of Search and more, with dates, prices and how many people come.",
+   "h1": [
+    "The biggest",
+    "SEO events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "brightonSEO expects 4,500+ people, six times the next SEO event I could rank.",
+   "intro": "I looked at SEO conferences in Europe with a 2027 date on the organiser’s own page, and at the size the organiser gives. Only five have both. brightonSEO in April is far ahead with 4,500+ people expected, and the other four have between 500 and 750. Four of the five take place between March and June.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser’s own page. Most SEO organisers publish no attendance figure, so the ranked list is short and the events without a number sit in a second list by date; SMX München leads it because the only figure for it comes from a third-party listing. Three of the five figures are not counts of a past edition: brightonSEO gives what it expects for April 2027, SERP Conf. gives the seats on sale and CAMPIXX gives a round 500+ on its 2027 page.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "brightonseo-april",
+     "name": "brightonSEO UK (April)",
+     "start": "2027-04-15",
+     "end": "2027-04-16",
+     "city": "Brighton",
+     "country": "United Kingdom",
+     "venue": "The Brighton Centre",
+     "url": "https://brightonseo.com/events/april-2027",
+     "text": "In-house marketers, agency SEOs and freelancers fill the Brighton Centre on the seafront for two days of talks on several stages. The organiser expects people from over 70 countries, and the themes run across technical SEO, content, AI search and digital PR. Training courses run beside it, and there are socials in the evenings.",
+     "price": "From £400 + VAT until 28 January",
+     "lang": "English",
+     "n": 4500,
+     "people": "4,500+ expected in April 2027",
+     "photo": {
+      "file": "brightonseo-april.jpg",
+      "w": 1100,
+      "h": 701,
+      "alt": "A large group photo in front of the brightonSEO stage",
+      "credit": "brightonSEO"
+     }
+    },
+    {
+     "id": "seo-day",
+     "name": "SEO-Day Köln",
+     "start": "2027-12-09",
+     "end": "2027-12-09",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "RheinEnergieSTADION",
+     "url": "https://www.seo-day.de/",
+     "text": "SEOs and online marketers from the German-speaking market spend one day inside Cologne’s football stadium, the RheinEnergieSTADION. The talks cover SEO, GEO and AI, and an Expert Day runs beside it. The organiser says speaker slots are not sold.",
+     "price": "First 111 Premium tickets €222.22",
+     "lang": "German",
+     "n": 750,
+     "people": "750 participants in 2026",
+     "photo": {
+      "file": "seo-day.jpg",
+      "w": 1100,
+      "h": 825,
+      "alt": "A full conference room seen from the back",
+      "credit": "SEO-Day"
+     }
+    },
+    {
+     "id": "friends-of-search",
+     "name": "Friends of Search",
+     "start": "2027-03-11",
+     "end": "2027-03-11",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "url": "https://friendsofsearch.com/",
+     "text": "SEO and paid search specialists from the Netherlands and Belgium get one day in Amsterdam with a separate track for each. The Dutch trade associations DDMA and VIA Nederland run it, and the Friends of Search awards are part of the day. 2027 is the 14th edition.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 700,
+     "people": "More than 700 in 2026",
+     "photo": {
+      "file": "friends-of-search.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "An audience in an old industrial hall",
+      "credit": "Friends of Search / DDMA"
+     }
+    },
+    {
+     "id": "campixx",
+     "name": "CAMPIXX",
+     "start": "2027-06-03",
+     "end": "2027-06-04",
+     "city": "Berlin-Brandenburg",
+     "country": "Germany",
+     "venue": "Van der Valk Hotel Berlin Brandenburg",
+     "url": "https://www.campixx.de/campixx/",
+     "text": "German-speaking SEOs and marketers spend two days in a hotel outside Berlin, with 50+ sessions, networking formats, karaoke and an evening party. It has run since 2009 and is built as a themed festival. The AI:CAN conference is in the same venue the day before.",
+     "price": "From €699, food and evenings included",
+     "lang": "German",
+     "n": 500,
+     "people": "500+, says the organiser’s 2027 page"
+    },
+    {
+     "id": "serp-conf-sofia",
+     "name": "SERP Conf. Sofia",
+     "start": "2027-03-24",
+     "end": "2027-03-25",
+     "city": "Sofia",
+     "country": "Bulgaria",
+     "venue": "Inter Expo Center",
+     "url": "https://serpconf.com/sofia/",
+     "text": "SEO specialists, e-commerce managers, agencies and freelancers from Eastern Europe come for two days. The first has an AI lab and small masterclasses, the second is the conference with talks and panels. The organiser counts 3,200+ attendees over eight editions in six years.",
+     "price": "Conference ticket €99",
+     "lang": "English and Bulgarian with translation",
+     "n": 500,
+     "people": "Room for 500 on the conference day",
+     "photo": {
+      "file": "serp-conf-sofia.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People around a long meeting table",
+      "credit": "SERP Conf."
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "baltic-seo-summit",
+     "name": "Baltic SEO Summit",
+     "start": "2027-03-03",
+     "end": "2027-03-05",
+     "city": "Kaunas",
+     "country": "Lithuania",
+     "url": "https://balticseosummit.com/",
+     "text": "SEOs from the Baltic states and nearby countries meet in Kaunas for three days. Koray Tuğberk Gübür, Craig Campbell and Malte Landwehr give keynotes. The organiser calls it the SEO conference of the year in the Baltics.",
+     "price": "Super early bird until 12 January",
+     "n": 0
+    },
+    {
+     "id": "wtsfest-london",
+     "name": "WTSFest London",
+     "start": "2027-03-19",
+     "end": "2027-03-19",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Barbican Centre",
+     "url": "https://www.womenintechseo.com/conference/london/",
+     "text": "Women in Tech SEO runs this day at the Barbican for women and people of marginalised genders who work in SEO. The speakers are all women and they are paid. Talks run from 9:00 to 17:00, and a networking event follows.",
+     "price": "Standard ticket £399",
+     "n": 0
+    },
+    {
+     "id": "smx-muenchen",
+     "name": "SMX München",
+     "start": "2027-04-06",
+     "end": "2027-04-07",
+     "city": "Munich",
+     "country": "Germany",
+     "url": "https://smxmuenchen.de/en/",
+     "text": "The organiser describes it as Europe’s largest search marketing conference for professionals, but publishes no attendance figure, so I can’t rank it. SEO and paid search people get two days of tracks on SEO, paid search and AI search, picked by an advisory board. A workshop day comes first on 5 April, and there’s a pub quiz and the After Dark party.",
+     "price": "See the event page",
+     "n": 1100,
+     "photo": {
+      "file": "smx-muenchen.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Three women talking over a glass of wine",
+      "credit": "Rising Media/Kurt Krieger/Andreas Büttner"
+     }
+    },
+    {
+     "id": "international-search-summit",
+     "name": "International Search Summit Barcelona",
+     "start": "2027-05-13",
+     "end": "2027-05-13",
+     "city": "Barcelona",
+     "country": "Spain",
+     "venue": "World Trade Center Barcelona",
+     "url": "https://www.transperfectdigital.com/events/international-search-summit-barcelona/",
+     "text": "This one is only about international and multilingual search, for marketers who run search in several countries and languages. It has four tracks in one day at the World Trade Center. Speakers for 2027 are not announced yet.",
+     "price": "See the event page",
+     "n": 0,
+     "photo": {
+      "file": "international-search-summit.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A group of people raising glasses together",
+      "credit": "TransPerfect Digital"
+     }
+    },
+    {
+     "id": "croatia-seo-summit",
+     "name": "Croatia SEO Summit",
+     "start": "2027-06-14",
+     "end": "2027-06-16",
+     "city": "Šibenik",
+     "country": "Croatia",
+     "url": "https://croatiaseosummit.com/",
+     "text": "In-house and agency SEOs spend three days in Šibenik, an old town on the Adriatic. Each guest picks one experience next to the talks, and lunch is in every ticket. The organiser gives a full refund until 1 March.",
+     "price": "See the event page",
+     "n": 0,
+     "photo": {
+      "file": "croatia-seo-summit.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People eating at outdoor tables under trees",
+      "credit": "Croatia SEO Summit"
+     }
+    },
+    {
+     "id": "online-expert-days",
+     "name": "Online Expert Days (SEOkomm and OMX)",
+     "start": "2027-11-25",
+     "end": "2027-11-26",
+     "city": "Salzburg",
+     "country": "Austria",
+     "venue": "Salzburg Congress",
+     "url": "https://www.onlineexpertdays.com/seo/",
+     "text": "SEOkomm and OMX merge in 2027, so SEO and online marketing run on both days in the Salzburg Congress. SEOs and online marketers from Austria, Germany and Switzerland come, and the talks are in German. An advisory board picks the programme and slots are not sold.",
+     "price": "Both days from €1,190",
+     "n": 0,
+     "photo": {
+      "file": "online-expert-days.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A conference hall with rows of tables facing a stage",
+      "credit": "Online Expert Days"
+     }
+    }
+   ],
+   "waiting": [
+    {
+     "name": "brightonSEO UK (October)",
+     "city": "Brighton",
+     "people": "4,500+ in 2026",
+     "last": "Last held 8 to 9 October 2026"
+    },
+    {
+     "name": "Digitalzone",
+     "city": "Istanbul",
+     "people": "Over 700 announced for 2025",
+     "last": "Held every October, says the organiser"
+    },
+    {
+     "name": "SEO Vibes Summit",
+     "city": "Zakopane",
+     "people": "350+ participants in 2026",
+     "last": "Last held 20 to 22 May 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which SEO event in Europe is the biggest?",
+     "a": "brightonSEO. The organiser expects 4,500+ marketers from over 70 countries at the April 2027 edition in Brighton."
+    },
+    {
+     "q": "When is brightonSEO 2027?",
+     "a": "The April edition is on 15 to 16 April at the Brighton Centre. An October edition is listed for 2027 too, without a date yet."
+    },
+    {
+     "q": "Which SEO conferences in Europe are in English?",
+     "a": "brightonSEO, Friends of Search, WTSFest London, the International Search Summit, the Baltic SEO Summit and the Croatia SEO Summit have English event pages. SEO-Day Köln, CAMPIXX and Online Expert Days are in German."
+    },
+    {
+     "q": "What is the cheapest SEO conference on the list?",
+     "a": "SERP Conf. Sofia on 24 to 25 March sells its conference ticket for €99, against a list price of €199."
+    }
+   ]
+  },
+  {
+   "key": "eu-saas",
+   "slug": "biggest-saas-events-europe",
+   "topic": "SaaS",
+   "noun": "SaaS event",
+   "tone": "o",
+   "title": "The 8 biggest SaaS events in Europe in 2027: dates and sizes",
+   "desc": "Europe's eight biggest SaaS events in 2027 ranked by size, with CloudFest, SaaSiest and Shift AI Europe, plus dates, prices and what each number means.",
+   "h1": [
+    "The 8 biggest",
+    "SaaS events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Two of Europe's eight biggest SaaS events in 2027 take place on the Croatian coast.",
+   "intro": "I looked at SaaS and B2B software events across Europe that have a 2027 date on the organiser's own page, and ranked eight of them by size. It is a small field: CloudFest in Germany reports more than 10,000 participants, and the next on the list, Nordic Software Summit, had more than 1,200 in 2026. Five of the eight fall in May or October.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser's own page. CloudFest is a cloud and hosting industry event, so it is wider than SaaS. Several of the other figures are what the organiser expects in 2027 or the most seats it will sell, and the line under each event says which.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "cloudfest",
+     "name": "CloudFest Global",
+     "start": "2027-03-15",
+     "end": "2027-03-18",
+     "city": "Rust",
+     "country": "Germany",
+     "venue": "Europa-Park",
+     "url": "https://www.cloudfest.com/",
+     "text": "CloudFest belongs to the cloud and hosting industry, which is wider than SaaS: web hosters, cloud providers, managed service providers and the vendors who sell to them. They take over the Europa-Park theme park for four days of keynotes, masterclasses and an exhibition hall. The programme also has a hackathon and a server throwing contest.",
+     "price": "From €299 + VAT, vendors €999 + VAT",
+     "lang": "English",
+     "n": 10000,
+     "people": "More than 10,000 participants, year not stated",
+     "photo": {
+      "file": "cloudfest.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A crowd outside the dome at Europa-Park",
+      "credit": "CloudFest"
+     }
+    },
+    {
+     "id": "nordic-software-summit",
+     "name": "Nordic Software Summit",
+     "start": "2027-08-26",
+     "end": "2027-08-26",
+     "city": "Copenhagen",
+     "country": "Denmark",
+     "url": "https://www.monterro.com/softwaresummit/",
+     "text": "The software investor Monterro and its partners host this one-day event for founders, CEOs and leadership teams of Nordic B2B software companies. It has stage talks, roundtable tracks run by partner firms, lunch and evening networking. In 2027 it moves from Stockholm to Copenhagen, and the venue and registration are not out yet.",
+     "price": "Free, by invitation or application",
+     "lang": "English",
+     "n": 1200,
+     "people": "More than 1,200 founders and executives in 2026",
+     "photo": {
+      "file": "nordic-software-summit.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors at stands and standing tables in a bright hall",
+      "credit": "Monterro"
+     }
+    },
+    {
+     "id": "saasiest",
+     "name": "SaaSiest",
+     "start": "2027-05-11",
+     "end": "2027-05-12",
+     "city": "Malmö",
+     "country": "Sweden",
+     "venue": "Slagthuset",
+     "url": "https://saasiest2027.com/",
+     "text": "Founders, executives and investors from European B2B SaaS and AI companies meet in Slagthuset, a former slaughterhouse in Malmö. More than 50 speakers are on the programme, next to peer-led roundtables and workshops of three to four hours by role. You book 1:1 meetings in the networking app, there is matchmaking with investors, and food, drinks and parties are included in the ticket.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 1000,
+     "people": "More than 1,000 expected in 2027",
+     "photo": {
+      "file": "saasiest.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A crowd in a brick hall at SaaSiest",
+      "credit": "SaaSiest"
+     }
+    },
+    {
+     "id": "shift-ai-europe",
+     "name": "Shift AI Europe",
+     "start": "2027-10-05",
+     "end": "2027-10-06",
+     "city": "Barcelona",
+     "country": "Spain",
+     "url": "https://europe.shiftai.events/",
+     "text": "Founders, C-suite and VPs of European B2B software companies come for two days of sessions on AI pricing, go-to-market, product and fundraising. Every founder ticket includes 16 pre-booked 1:1 meetings that both sides opt in to. The organiser does not publish the 2026 head count, but says 68% of that crowd were founders, C-suite or VPs.",
+     "price": "Founders €495 until 31 January, then €695",
+     "lang": "English",
+     "n": 1000,
+     "people": "Capped at 1,000 in 2027",
+     "photo": {
+      "file": "shift-ai-europe.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "A speaker in front of a large slide in a dark hall",
+      "credit": "Shift AI"
+     }
+    },
+    {
+     "id": "saastanak",
+     "name": "SaaStanak",
+     "start": "2027-05-24",
+     "end": "2027-05-26",
+     "city": "Šibenik",
+     "country": "Croatia",
+     "venue": "Amadria Park resort",
+     "url": "https://saastanak.com/2027",
+     "text": "Founders and executives of B2B SaaS and AI companies, most of them early stage to $10M ARR, spend three days at a seaside resort on the Croatian coast. Sessions and peer-led roundtables run on six stages, and boat tours, winery visits and seaside dinners follow. Lunch on the first two days and the afterparties are included, the hotel is not.",
+     "price": "Regular pass €368 including VAT",
+     "lang": "English",
+     "n": 600,
+     "people": "600 attendees, year not stated",
+     "photo": {
+      "file": "saastanak.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A speaker presenting to a small room",
+      "credit": "SaaStanak"
+     }
+    },
+    {
+     "id": "saas-summit-benelux",
+     "name": "SaaS Summit Benelux",
+     "start": "2027-09-28",
+     "end": "2027-09-28",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "url": "https://saassummit.io/",
+     "text": "Founders and senior managers of SaaS and AI companies in and around the Benelux apply for one of 350 seats. Before the day you say what you are working on, and the organisers arrange four introductions for you. There are no booths, and the day ends with one seated dinner.",
+     "price": "Founders and executives from €595 + VAT",
+     "lang": "English",
+     "n": 350,
+     "people": "350 attendees in 2026, capped at 350",
+     "photo": {
+      "file": "saas-summit-benelux.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Guests at round tables under hanging balloons",
+      "credit": "SaaS Summit Benelux"
+     }
+    },
+    {
+     "id": "arrtist",
+     "name": "ARRtist AI Summit",
+     "start": "2027-10-14",
+     "end": "2027-10-14",
+     "city": "Berlin",
+     "country": "Germany",
+     "url": "https://www.arrtist.net/founders-tickets",
+     "text": "About 200 founders and CxOs of B2B software and AI companies and 50 investors get one day in Berlin. It has three headline Q&A talks, round tables, a startup pitch competition and a 1:1 networking area with a matchmaking app. Founders apply for a ticket, and the organiser keeps consultants and service providers from selling in the room.",
+     "price": "From €399 plus tax, on application",
+     "lang": "English",
+     "n": 250,
+     "people": "Limited to 250 in 2027",
+     "photo": {
+      "file": "arrtist.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Guests talking with drinks in a room lit pink",
+      "credit": "ARRtist"
+     }
+    },
+    {
+     "id": "microconf-europe",
+     "name": "MicroConf Europe",
+     "start": "2027-10-03",
+     "end": "2027-10-05",
+     "city": "Dubrovnik",
+     "country": "Croatia",
+     "venue": "Hotel Dubrovnik Palace",
+     "url": "https://microconf.com/europe",
+     "text": "Self-funded SaaS founders meet in a hotel above the Adriatic for two days of sessions and afternoon workshops. The talks are about growth tactics, profitability and long-term ownership, and they leave fundraising out. One afternoon is set aside for a group excursion, and 56% of attendees are there for the first time by the organiser's count.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 200,
+     "people": "More than 200 attendees, year not stated",
+     "photo": {
+      "file": "microconf-europe.jpg",
+      "w": 1100,
+      "h": 826,
+      "alt": "People at round tables raising their hands",
+      "credit": "MicroConf"
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "bos-europe",
+     "name": "Business of Software Conference Europe",
+     "start": "2027-04-12",
+     "end": "2027-04-13",
+     "city": "Cambridge",
+     "country": "United Kingdom",
+     "venue": "Churchill College",
+     "url": "https://businessofsoftware.org/events/bos-europe-2027/",
+     "text": "Software founders, CEOs and team leaders sit in one room at Churchill College, Cambridge, because the conference has a single track. Nobody buys a speaking slot, and a dinner on the first evening is included in the ticket. It has run since 2007, and the organiser does not publish an attendance figure.",
+     "price": "Early bird $995 ex VAT, $2,600 on the door",
+     "n": 0,
+     "photo": {
+      "file": "bos-europe.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "Attendees posing for a group photo on a stage",
+      "credit": "Ian Clifford"
+     }
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Pulse Europe",
+     "city": "London in 2026, the city changes",
+     "people": "More than 600 attendees in 2026",
+     "last": "Last held 19 to 20 October 2026"
+    },
+    {
+     "name": "Turing Fest",
+     "city": "Edinburgh",
+     "people": "Capped at 200 founders and 100 investors in 2026",
+     "last": "Last held 22 to 23 September 2026"
+    },
+    {
+     "name": "SaaSiest London Executive Edition",
+     "city": "London",
+     "people": "More than 200 SaaS and AI leaders in 2026",
+     "last": "Last held 19 November 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which SaaS event in Europe is the biggest?",
+     "a": "By the organiser's figure it is CloudFest Global in Rust, Germany, with more than 10,000 participants, but it covers cloud and hosting and is wider than SaaS. The biggest one on this list made only for SaaS founders and executives is Nordic Software Summit, with more than 1,200 people in 2026."
+    },
+    {
+     "q": "When is SaaSiest 2027?",
+     "a": "11 to 12 May 2027 at Slagthuset in Malmö, Sweden. The organiser expects more than 1,000 founders, executives and investors."
+    },
+    {
+     "q": "Is there a free SaaS event in Europe?",
+     "a": "Nordic Software Summit in Copenhagen on 26 August 2027 is free, but you need an invitation or an approved application."
+    },
+    {
+     "q": "What happened to SaaStock Europe?",
+     "a": "Founderpath bought SaaStock and is renaming it Top Founders Summit, with a Founders Summit London planned for May 2027 at Old Billingsgate. I did not rank it because the organiser's own pages give three different sizes and you have to request an invite."
+    }
+   ]
+  },
+  {
+   "key": "eu-hr",
+   "slug": "biggest-hr-events-europe",
+   "topic": "HR",
+   "noun": "HR event",
+   "tone": "y",
+   "title": "The 10 biggest HR events in Europe in 2027: dates, sizes",
+   "desc": "Europe's ten biggest HR events in 2027 ranked by attendance, with Zukunft Personal Europe, Learning Technologies and UNLEASH World, plus dates and prices.",
+   "h1": [
+    "The 10 biggest",
+    "HR events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Europe's second and third biggest HR events are both in London and both free to enter.",
+   "intro": "I looked at HR, recruiting and workplace learning events across Europe that have a 2027 date on the organiser's own page, and ranked the ten with the most people. The biggest is Zukunft Personal Europe in Cologne, with 25,220 visitors. Four of the ten are in Germany, and seven take place between April and July.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser's own page. Some organisers print a figure without saying which year it comes from, and the line under each event says so. LEARNTEC also draws schools and universities, and three of the ten are Zukunft Personal fairs from one organiser.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "zp-europe",
+     "name": "Zukunft Personal Europe",
+     "start": "2027-09-14",
+     "end": "2027-09-16",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Koelnmesse",
+     "url": "https://www.zukunft-personal.com/en/zp-europe/",
+     "text": "HR managers, recruiters and suppliers from Germany, Austria and Switzerland walk several halls at Koelnmesse for three days. The organiser counts 785 sessions and more than 600 exhibitors, partners and sponsors, with themed areas for recruiting, learning, HR tech and corporate health. Go if you buy HR services or want to meet the German-speaking HR crowd in one place.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 25220,
+     "people": "25,220 visitors, says the organiser",
+     "photo": {
+      "file": "zp-europe.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Exhibition stands with plants at Zukunft Personal Europe",
+      "credit": "Zukunft Personal / CloserStill Media Germany"
+     }
+    },
+    {
+     "id": "learning-technologies",
+     "name": "Learning Technologies",
+     "start": "2027-05-05",
+     "end": "2027-05-06",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.learningtechnologies.co.uk/",
+     "text": "Learning and development teams come to Excel London to compare workplace learning tools. The exhibition has about 200 suppliers and 200 free seminars, and a paid conference runs alongside it. Conference bookings open in January 2027.",
+     "price": "Exhibition free, conference paid",
+     "lang": "English",
+     "n": 15000,
+     "people": "15,000 attendees in 2026",
+     "photo": {
+      "file": "learning-technologies.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors playing a hook-a-duck game at a stand",
+      "credit": "Learning Technologies / CloserStill Media"
+     }
+    },
+    {
+     "id": "cipd-festival-of-work",
+     "name": "CIPD Festival of Work",
+     "start": "2027-06-09",
+     "end": "2027-06-10",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.festivalofwork.com/",
+     "text": "HR, people and L&D professionals get two days of talks on seven stages and an exhibition of more than 200 suppliers. The programme has guided and informal networking sessions. For 2027 the site takes registrations of interest, and the speakers are not out yet.",
+     "price": "Free, registration needed",
+     "lang": "English",
+     "n": 12500,
+     "people": "More than 12,500 festival-goers in 2026",
+     "photo": {
+      "file": "cipd-festival-of-work.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A seated crowd clapping in an exhibition hall",
+      "credit": "CIPD"
+     }
+    },
+    {
+     "id": "learntec",
+     "name": "LEARNTEC",
+     "start": "2027-02-02",
+     "end": "2027-02-04",
+     "city": "Karlsruhe",
+     "country": "Germany",
+     "venue": "Messe Karlsruhe",
+     "url": "https://www.learntec.de/en/",
+     "text": "LEARNTEC is a trade fair and congress on digital learning in companies, universities and schools, so the crowd is wider than HR. The 2027 keynotes cover AI, data protection and the future of L&D, and there is a new robotics area. An after-work networking evening is held on the first day.",
+     "price": "Day ticket €40 online until 11 January, then €50",
+     "lang": "German and English",
+     "n": 11000,
+     "people": "More than 11,000 attendees in 2026",
+     "photo": {
+      "file": "learntec.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "An audience at an open stage in a bright hall",
+      "credit": "Messe Karlsruhe / Jürgen Rösner"
+     }
+    },
+    {
+     "id": "unleash-world",
+     "name": "UNLEASH World",
+     "start": "2027-10-19",
+     "end": "2027-10-21",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.unleash.ai/events/unleash-paris",
+     "text": "Senior HR and technology leaders, HR tech vendors, startups and investors spend three days in Paris. In 2026 the organiser counted more than 250 exhibitors and visitors from more than 140 countries, and Louis Theroux was among the speakers. The 2027 venue, line-up and prices are not announced.",
+     "price": "Not on sale yet",
+     "lang": "English",
+     "n": 8500,
+     "people": "More than 8,500 attendees in 2026",
+     "photo": {
+      "file": "unleash-world.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "Four speakers on white sofas on the UNLEASH stage",
+      "credit": "UNLEASH"
+     }
+    },
+    {
+     "id": "zp-nord",
+     "name": "Zukunft Personal Nord",
+     "start": "2027-04-20",
+     "end": "2027-04-21",
+     "city": "Hamburg",
+     "country": "Germany",
+     "venue": "Hamburg Messe und Congress",
+     "url": "https://www.zukunft-personal.com/en/zp-nord/",
+     "text": "This is the northern edition of Zukunft Personal, for HR teams based in northern Germany. The two days have an exhibition and about 260 sessions on recruiting, HR tech and learning.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 7943,
+     "people": "7,943 visitors, says the organiser",
+     "photo": {
+      "file": "zp-nord.jpg",
+      "w": 1100,
+      "h": 655,
+      "alt": "A full audience at a stage in a trade fair hall",
+      "credit": "Zukunft Personal / CloserStill Media Germany"
+     }
+    },
+    {
+     "id": "solutions-rh",
+     "name": "Solutions Ressources Humaines",
+     "start": "2027-06-09",
+     "end": "2027-06-10",
+     "city": "Paris",
+     "country": "France",
+     "venue": "Paris Expo Porte de Versailles",
+     "url": "https://solutions-ressources-humaines.fr/",
+     "text": "French HR directors and company managers come here to find suppliers of HR software, payroll, benefits, recruiting and training. Buyers and suppliers book project meetings with each other, next to conferences and workshops. The organiser runs sister events alongside it.",
+     "price": "See the event page",
+     "lang": "French",
+     "n": 7179,
+     "people": "7,179 visitors with projects in 2026",
+     "photo": {
+      "file": "solutions-rh.jpg",
+      "w": 1100,
+      "h": 618,
+      "alt": "An audience at a stage inside a trade fair",
+      "credit": "Infopromotions"
+     }
+    },
+    {
+     "id": "recfest-uk",
+     "name": "RecFest UK",
+     "start": "2027-07-08",
+     "end": "2027-07-08",
+     "city": "Knebworth",
+     "country": "United Kingdom",
+     "venue": "Knebworth Park, Hertfordshire",
+     "url": "https://recfest.com/",
+     "text": "In-house talent acquisition teams spend one day outdoors at Knebworth Park, with tented stages set up like a music festival. The organiser lists more than 200 speakers and 180 exhibitors. In-house recruiters can claim a free pass that the organiser reviews, and the first release ran until 11 December 2026, so check that later ones are still free.",
+     "price": "In-house pass free on review, industry pass £1,500",
+     "lang": "English",
+     "n": 7000,
+     "people": "More than 7,000 attendees, year not stated",
+     "photo": {
+      "file": "recfest-uk.jpg",
+      "w": 1100,
+      "h": 618,
+      "alt": "A festival field with tents, seen from the air",
+      "credit": "RecFest / The Recruitment Events Co."
+     }
+    },
+    {
+     "id": "zp-sued",
+     "name": "Zukunft Personal Süd",
+     "start": "2027-05-11",
+     "end": "2027-05-12",
+     "city": "Stuttgart",
+     "country": "Germany",
+     "venue": "Messe Stuttgart",
+     "url": "https://www.zukunft-personal.com/en/zp-sud/",
+     "text": "The southern edition of Zukunft Personal follows the same format as Hamburg and Cologne, with an exhibition and about 240 sessions. It suits HR teams in Baden-Württemberg and Bavaria.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 6556,
+     "people": "6,556 visitors, says the organiser",
+     "photo": {
+      "file": "zp-sued.jpg",
+      "w": 1100,
+      "h": 655,
+      "alt": "A small audience around two speakers by a fireplace",
+      "credit": "Zukunft Personal / CloserStill Media Germany"
+     }
+    },
+    {
+     "id": "hr-festival-europe",
+     "name": "HR Festival Europe",
+     "start": "2027-04-06",
+     "end": "2027-04-07",
+     "city": "Zurich",
+     "country": "Switzerland",
+     "venue": "Messe Zürich",
+     "url": "https://hrfestival.ch/en/",
+     "text": "Swiss HR professionals meet suppliers in four halls with seven stages at Messe Zürich. Ticket holders can book up to five free 15-minute speed meetings with exhibitors, and small-group sessions hold up to 25 people. The event used to be called Personal Swiss.",
+     "price": "Paid, one ticket covers both days",
+     "lang": "German",
+     "n": 6000,
+     "people": "Over 6,000 HR professionals, year not stated",
+     "photo": {
+      "file": "hr-festival-europe.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Two speakers in armchairs on a stage",
+      "credit": "HR Festival Europe / ALMA Medien AG"
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "talentpro",
+     "name": "TALENTpro Expofestival",
+     "start": "2027-06-09",
+     "end": "2027-06-10",
+     "city": "Munich",
+     "country": "Germany",
+     "venue": "MTC World of Fashion",
+     "url": "https://talentpro.de/",
+     "text": "Recruiting and employer branding people get two days of talks and exhibitors in Munich, on topics such as AI in hiring and the EU pay transparency rules. There is a podcast lounge, early morning yoga and an after-show party on the first evening. HR suppliers cannot enter on visitor tickets.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "world-of-learning",
+     "name": "World of Learning Conference and Exhibition",
+     "start": "2027-10-05",
+     "end": "2027-10-06",
+     "city": "Birmingham",
+     "country": "United Kingdom",
+     "venue": "NEC Birmingham",
+     "url": "https://www.learnevents.com/",
+     "text": "L&D professionals in the UK come to the NEC for an exhibition, free seminars and interactive learning zones, with a paid conference alongside. A new Workforce Solutions area is announced for 2027.",
+     "price": "Exhibition free, conference paid",
+     "n": 0,
+     "photo": {
+      "file": "world-of-learning.jpg",
+      "w": 1200,
+      "h": 575,
+      "alt": "Visitors talking over coffee",
+      "credit": "World of Learning / Josh Caius"
+     }
+    }
+   ],
+   "waiting": [],
+   "faq": [
+    {
+     "q": "Which HR event in Europe is the biggest?",
+     "a": "Zukunft Personal Europe in Cologne, with 25,220 visitors by the organiser's count. In 2027 it runs from 14 to 16 September at Koelnmesse."
+    },
+    {
+     "q": "When is UNLEASH World 2027?",
+     "a": "19 to 21 October 2027 in Paris. The venue and pass prices are not announced yet."
+    },
+    {
+     "q": "Is there a free HR event in Europe?",
+     "a": "Yes. CIPD Festival of Work in London on 9 to 10 June is free with registration, and the exhibition and seminars at Learning Technologies on 5 to 6 May are free too. RecFest UK has free passes for in-house recruiters, which the organiser reviews."
+    },
+    {
+     "q": "When is CIPD Festival of Work 2027?",
+     "a": "9 to 10 June 2027 at Excel London. Entry is free, and for now the site takes registrations of interest."
+    }
+   ]
+  },
+  {
+   "key": "eu-design",
+   "slug": "biggest-design-events-europe",
+   "topic": "design",
+   "noun": "design event",
+   "tone": "p",
+   "title": "The 9 biggest design events in Europe in 2027: dates, sizes",
+   "desc": "The biggest design events in Europe in 2027, from London Design Festival and Milan’s Fuorisalone to Dutch Design Week, with dates and counted sizes.",
+   "h1": [
+    "The 9 biggest",
+    "design events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Europe’s biggest design event sells no ticket: London counted 600,000 visitors in 2019.",
+   "intro": "I looked at design fairs, festivals and conferences in Europe that have a 2027 date on the organiser’s own page, and at how many people the organiser says came last time. Nine of them have both. London Design Festival is the biggest with 600,000 visitors across the city in 2019, and two of the top four share one week in Milan in April.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser’s own page. The top of this list is citywide public festivals: London Design Festival, Fuorisalone, Dutch Design Week and 3daysofdesign count visitors across a city, the public included, so their numbers sit on a different scale from a ticketed fair or conference. London’s figure is from 2019, Dutch Design Week’s is what the organiser expected before the 2025 edition, and WebExpo is only partly about design.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "london-design-festival",
+     "name": "London Design Festival",
+     "start": "2027-09-18",
+     "end": "2027-09-26",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Citywide, in design districts",
+     "url": "https://londondesignfestival.com/",
+     "text": "Designers, architects and brands share the city with the public for nine days of installations, exhibitions, talks and open studios, spread over design districts. Partners run most of the events, and the 2026 edition listed over 300 of them across 11 districts. 2027 is the 25th anniversary edition.",
+     "price": "No single ticket, check each event",
+     "lang": "English",
+     "n": 600000,
+     "people": "600,000 visitors across the city in 2019",
+     "photo": {
+      "file": "london-design-festival.jpg",
+      "w": 1100,
+      "h": 880,
+      "alt": "A wave-shaped wooden installation in a square, seen from above",
+      "credit": "Mark Cocksedge"
+     }
+    },
+    {
+     "id": "fuorisalone",
+     "name": "Fuorisalone (Milan Design Week)",
+     "start": "2027-04-12",
+     "end": "2027-04-18",
+     "city": "Milan",
+     "country": "Italy",
+     "url": "https://www.fuorisalone.it/en/",
+     "text": "Brands, studios and schools take over palazzi, courtyards and showrooms across Milan in the same week as the Salone del Mobile. There’s no single ticket: Fuorisalone.it is the guide that lists the events, more than 1,300 of them in 2026, and many ask you to register for the Fuorisalone Passport. People come to meet the design industry informally, in the evenings above all.",
+     "price": "See the event page",
+     "lang": "Italian and English",
+     "n": 500000,
+     "people": "Over 500,000 visitors across the city in 2026",
+     "photo": {
+      "file": "fuorisalone.jpg",
+      "w": 1200,
+      "h": 561,
+      "alt": "Visitors in a tall hall with a wall of glass blocks",
+      "credit": "Fuorisalone.it"
+     }
+    },
+    {
+     "id": "dutch-design-week",
+     "name": "Dutch Design Week",
+     "start": "2027-10-23",
+     "end": "2027-10-31",
+     "city": "Eindhoven",
+     "country": "Netherlands",
+     "url": "https://ddw.nl/en",
+     "text": "Around 2,500 designers show work and concepts at about 100 locations in Eindhoven, with talks, tours and a business programme. The focus is on ideas and experiments more than on finished products, and the Design Academy Eindhoven graduation show is part of it. A DDW ticket covers the locations that charge.",
+     "price": "Many locations free, some charge per visit",
+     "lang": "English and Dutch",
+     "n": 350000,
+     "people": "About 350,000 expected across the city in 2025",
+     "photo": {
+      "file": "dutch-design-week.jpg",
+      "w": 1100,
+      "h": 618,
+      "alt": "A lit square full of people at night, seen from above",
+      "credit": "Dutch Design Week / Max Kneefel"
+     }
+    },
+    {
+     "id": "salone-del-mobile",
+     "name": "Salone del Mobile.Milano",
+     "start": "2027-04-13",
+     "end": "2027-04-18",
+     "city": "Milan",
+     "country": "Italy",
+     "venue": "Fiera Milano, Rho",
+     "url": "https://www.salonemilano.it/en",
+     "text": "Architects, interior designers, buyers and retailers go to the Rho fairgrounds to see furniture launches and meet manufacturers, and the public gets in on the last days. The lighting show Euroluce is back in 2027, as it is every odd year, and SaloneSatellite shows designers under 35. The 65th edition also starts Salone Contract, a platform for large-scale projects.",
+     "price": "See the event page",
+     "lang": "Italian and English",
+     "n": 316342,
+     "people": "316,342 visitors in 2026",
+     "photo": {
+      "file": "salone-del-mobile.jpg",
+      "w": 1100,
+      "h": 618,
+      "alt": "Visitors entering the Salone del Mobile fairground",
+      "credit": "Salone del Mobile.Milano"
+     }
+    },
+    {
+     "id": "3daysofdesign",
+     "name": "3daysofdesign",
+     "start": "2027-06-09",
+     "end": "2027-06-11",
+     "city": "Copenhagen",
+     "country": "Denmark",
+     "url": "https://www.3daysofdesign.dk/",
+     "text": "Danish and international brands open their Copenhagen showrooms, studios and courtyards for exhibitions, product launches, talks and dinners. You register once and get a personal digital ticket for all events. In 2025 there were 460+ exhibiting brands and 600+ events, and 2027 adds design walks, a symposium and tours for professionals and press.",
+     "price": "Free with registration",
+     "lang": "English",
+     "n": 60000,
+     "people": "Over 60,000 visitors across the city in 2025",
+     "photo": {
+      "file": "3daysofdesign.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "People eating at long tables in a restaurant during 3daysofdesign",
+      "credit": "Gio Staiano / 3daysofdesign"
+     }
+    },
+    {
+     "id": "designblok",
+     "name": "Designblok, Prague International Design Festival",
+     "start": "2027-10-06",
+     "end": "2027-10-10",
+     "city": "Prague",
+     "country": "Czech Republic",
+     "url": "https://www.designblok.cz/en/",
+     "text": "Brands, studios and schools exhibit for five days, next to the Designblok Awards, a diploma selection for graduates, talks and guided tours. Working designers get a Professionals’ Day on Tuesday 5 October, the day before the festival opens, with separate tickets. 2027 is the 29th edition.",
+     "price": "Festival pass 590 CZK",
+     "lang": "Czech and English",
+     "n": 50000,
+     "people": "Over 50,000 visitors in 2026",
+     "photo": {
+      "file": "designblok.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "Visitors laughing at an exhibition",
+      "credit": "Martin Faltejsek, Designblok"
+     }
+    },
+    {
+     "id": "clerkenwell-design-week",
+     "name": "Clerkenwell Design Week",
+     "start": "2027-05-25",
+     "end": "2027-05-27",
+     "city": "London",
+     "country": "United Kingdom",
+     "url": "https://www.clerkenwelldesignweek.com/",
+     "text": "Showroom events, exhibitions in historic venues, street installations and talks all sit within walking distance in one London district. The organiser says 76% of visitors are architects and interior designers, so this is where you meet the people who specify products. In 2026 it had 500+ brands and 180+ showrooms.",
+     "price": "Register on the event page",
+     "lang": "English",
+     "n": 45319,
+     "people": "45,319 visitors in 2026",
+     "photo": {
+      "file": "clerkenwell-design-week.jpg",
+      "w": 1100,
+      "h": 777,
+      "alt": "Three people looking at chairs and tableware in a showroom",
+      "credit": "Clerkenwell Design Week"
+     }
+    },
+    {
+     "id": "stockholm-furniture-fair",
+     "name": "Stockholm Furniture Fair and Stockholm Design Week",
+     "start": "2027-02-09",
+     "end": "2027-02-12",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "url": "https://stockholmfurniturefair.se/en/",
+     "text": "The fair for Scandinavian furniture and lighting returns after the 2026 edition was cancelled, with Snøhetta as Guest of Honor. Independent designers and schools show in the Greenhouse section, and Stockholm Design Week opens showrooms across the city from 8 to 14 February. From 2027 the fair takes place every other year.",
+     "price": "See the event page",
+     "lang": "English and Swedish",
+     "n": 15500,
+     "people": "Over 15,500 visitors in 2025"
+    },
+    {
+     "id": "webexpo",
+     "name": "WebExpo",
+     "start": "2027-05-26",
+     "end": "2027-05-28",
+     "city": "Prague",
+     "country": "Czech Republic",
+     "url": "https://webexpo.net/",
+     "text": "WebExpo is only partly a design event: UX designers and researchers share one programme with developers, digital marketers and tech leaders. Vitaly Friedman runs a full-day workshop on design patterns for AI products. The ticket includes short interactive sessions on 27 May, and there are parties in the evenings.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 1600,
+     "people": "1,600 attendees, year not stated"
+    }
+   ],
+   "more": [
+    {
+     "id": "offf-barcelona",
+     "name": "OFFF Barcelona",
+     "start": "2027-05-06",
+     "end": "2027-05-08",
+     "city": "Barcelona",
+     "country": "Spain",
+     "venue": "Disseny Hub Barcelona",
+     "url": "https://www.offf.barcelona/",
+     "text": "Graphic and motion designers, digital artists and creative developers come for three days of studio talks, workshops, installations and a design market. It ends with a closing show and an afterparty. Koto and Porto Rocha are on the 2027 line-up, and OFFF has run since 2001.",
+     "price": "Full pass €330, this tier sold out",
+     "n": 0
+    },
+    {
+     "id": "lisbon-design-week",
+     "name": "Lisbon Design Week",
+     "start": "2027-05-19",
+     "end": "2027-05-26",
+     "city": "Lisbon",
+     "country": "Portugal",
+     "venue": "80+ venues across the city",
+     "url": "https://www.lisbondesignweek.com/en",
+     "text": "More than 150 makers show collectible design and things handmade in Portugal, in exhibitions and open studios at over 80 venues. This is the fifth edition, and it spreads into new neighbourhoods in 2027. Young designers can apply to an open call run with MUDE, the design museum.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "ux-london",
+     "name": "UX London",
+     "start": "2027-07-06",
+     "end": "2027-07-08",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "CodeNode",
+     "url": "https://2027.uxlondon.com/",
+     "text": "UX and product designers, researchers and design leads get three themed days: research and strategy on Tuesday, interface design and usability on Wednesday, design systems and collaboration on Thursday. Each day has talks in the morning and hands-on workshops in the afternoon. You can apply for a scholarship ticket.",
+     "price": "Day tickets or a three-day ticket",
+     "n": 0,
+     "photo": {
+      "file": "ux-london.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "An audience clapping",
+      "credit": "UX London / Clearleft"
+     }
+    },
+    {
+     "id": "helsinki-design-week",
+     "name": "Helsinki Design Week",
+     "start": "2027-09-03",
+     "end": "2027-09-12",
+     "city": "Helsinki",
+     "country": "Finland",
+     "venue": "Citywide",
+     "url": "https://helsinkidesignweek.com/?lang=en",
+     "text": "The organiser calls it the largest design festival in the Nordic countries, with around 250 events. Professionals and the public get ten days of exhibitions, talks, open studios, a design market and city installations. The Habitare furniture fair usually runs in the same period at Messukeskus.",
+     "price": "See the event page",
+     "n": 0,
+     "photo": {
+      "file": "helsinki-design-week.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A talk inside a white inflatable dome",
+      "credit": "Aino Huovio, Helsinki Design Week"
+     }
+    },
+    {
+     "id": "forward-festival",
+     "name": "Forward Festival",
+     "start": "2027-09-30",
+     "end": "2027-10-01",
+     "city": "Vienna",
+     "country": "Austria",
+     "venue": "Gartenbaukino",
+     "url": "https://www.forward-festival.com/",
+     "text": "Designers, art directors, agency people and students watch two days of stage talks by studios and artists in a Vienna cinema, with a side programme and parties. The festival also has 2027 editions in Munich on 13 to 14 May and in Berlin on 26 to 27 August.",
+     "price": "See the event page",
+     "n": 0,
+     "photo": {
+      "file": "forward-festival.jpg",
+      "w": 1200,
+      "h": 675,
+      "alt": "A theatre with a purple-lit ceiling and a full audience",
+      "credit": "Forward Festival"
+     }
+    },
+    {
+     "id": "design-matters",
+     "name": "Design Matters",
+     "start": "2027-11-03",
+     "end": "2027-11-04",
+     "city": "Copenhagen",
+     "country": "Denmark",
+     "url": "https://designmatters.io/",
+     "text": "Digital and product designers meet in Copenhagen for two days of talks and workshops by practising designers, and the conference is streamed online too. The 2027 edition asks how design responds to chaos and who gets a say in what is built. A call for proposals is open.",
+     "price": "See the event page",
+     "n": 0
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Maison&Objet Paris",
+     "city": "Paris",
+     "people": "No figure confirmed with the organiser",
+     "last": "Held twice a year, in January and September"
+    },
+    {
+     "name": "Vienna Design Week",
+     "city": "Vienna",
+     "people": "Over 40,000 visitors a year, says the organiser",
+     "last": "Last held in autumn 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which design event in Europe is the biggest?",
+     "a": "London Design Festival, with 600,000 visitors across the city in 2019, the latest figure the organiser publishes. The biggest single-venue fair is Salone del Mobile.Milano with 316,342 visitors in 2026."
+    },
+    {
+     "q": "When is Milan Design Week 2027?",
+     "a": "Fuorisalone runs across the city from 12 to 18 April, and the Salone del Mobile is at the Rho fairgrounds from 13 to 18 April."
+    },
+    {
+     "q": "Is there a free design event in Europe?",
+     "a": "3daysofdesign in Copenhagen, from 9 to 11 June, is free once you register for a digital ticket. Many Dutch Design Week locations are free as well."
+    },
+    {
+     "q": "When is Dutch Design Week 2027?",
+     "a": "From 23 to 31 October in Eindhoven, at about 100 locations."
+    }
+   ]
+  },
+  {
+   "key": "eu-cyber",
+   "slug": "biggest-cybersecurity-events-europe",
+   "topic": "cybersecurity",
+   "noun": "cybersecurity event",
+   "tone": "o",
+   "title": "The 10 biggest cybersecurity events in Europe in 2027",
+   "desc": "The 10 biggest cybersecurity events in Europe in 2027, ranked by size: it-sa in Nuremberg, Forum INCYBER in Lille, Infosecurity Europe and seven more.",
+   "h1": [
+    "The 10 biggest",
+    "cybersecurity events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "it-sa in Nuremberg is almost twice the size of the next biggest security event.",
+   "intro": "I looked at 20 cybersecurity events in Europe and ranked the ten biggest that have a 2027 date on the organiser’s own page. it-sa in Nuremberg leads with more than 33,000 trade visitors in 2026, almost twice as many as Forum INCYBER in Lille. Three of the ten are in the UK, and May and November have three each.",
+   "counted": "Biggest means people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser’s own page. RootedCON’s size comes from the press (El Referente, for 2024), and Infosecurity Europe and CONFidence do not say which year their figures are from. Chaos Communication Congress and Black Hat Europe are big enough to rank but have no 2027 date yet, so they wait below the list.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "it-sa",
+     "name": "it-sa Expo&Congress",
+     "start": "2027-10-05",
+     "end": "2027-10-07",
+     "city": "Nuremberg",
+     "country": "Germany",
+     "venue": "Exhibition Centre Nuremberg",
+     "url": "https://www.itsa365.de/en/it-sa-expo-congress",
+     "text": "This is a three-day trade fair for people who buy, sell or run security products. Open forums run in the halls, and a congress programme runs next to the fair. The 2026 edition had 1,005 exhibitors in six halls and visitors from 70 countries.",
+     "price": "See the event page",
+     "lang": "German and English",
+     "n": 33000,
+     "people": "More than 33,000 trade visitors in 2026",
+     "photo": {
+      "file": "it-sa.jpg",
+      "w": 1100,
+      "h": 632,
+      "alt": "A packed aisle between large exhibition stands",
+      "credit": "NürnbergMesse"
+     }
+    },
+    {
+     "id": "forum-incyber",
+     "name": "Forum INCYBER Europe",
+     "start": "2027-03-09",
+     "end": "2027-03-11",
+     "city": "Lille",
+     "country": "France",
+     "venue": "Lille Grand Palais",
+     "url": "https://europe.forum-incyber.com/en/",
+     "text": "Security leaders, public authorities, vendors, researchers and students come for three days of talks, round tables and a large exhibition. Side events cover forensics, identity and open-source intelligence, and the 2027 theme is autonomous AI agents and how to keep them under control. It was called FIC before.",
+     "price": "Registration opens in January 2027",
+     "lang": "French and English",
+     "n": 17200,
+     "people": "17,200 participants in 2026",
+     "photo": {
+      "file": "forum-incyber.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors with badges walking down red stairs",
+      "credit": "Forum INCYBER"
+     }
+    },
+    {
+     "id": "infosecurity-europe",
+     "name": "Infosecurity Europe",
+     "start": "2027-06-08",
+     "end": "2027-06-10",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.infosecurityeurope.com/",
+     "text": "More than 300 vendors exhibit here, next to keynote and strategy stages, product demos and networking events. It suits people who buy or evaluate security products, and those who want a broad view of the market.",
+     "price": "Registration of interest is open",
+     "lang": "English",
+     "n": 13000,
+     "people": "13,000+ unique visitors, says the organiser"
+    },
+    {
+     "id": "cybersec-europe",
+     "name": "Cybersec Europe",
+     "start": "2027-05-26",
+     "end": "2027-05-27",
+     "city": "Brussels",
+     "country": "Belgium",
+     "venue": "Brussels Expo",
+     "url": "https://www.cyberseceurope.com/",
+     "text": "IT security, data and cloud professionals get two days of keynotes, talk shows and practical sessions. Visitors came from 97 countries in 2026. For 2027 the organiser announces a new theatre on the security of operational technology.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 7300,
+     "people": "More than 7,300 professionals in 2026",
+     "photo": {
+      "file": "cybersec-europe.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors talking at standing tables",
+      "credit": "TON Media / MichielTon.com"
+     }
+    },
+    {
+     "id": "barcelona-cybersecurity-congress",
+     "name": "Barcelona Cybersecurity Congress",
+     "start": "2027-11-02",
+     "end": "2027-11-04",
+     "city": "Barcelona",
+     "country": "Spain",
+     "venue": "Fira Barcelona Gran Via, Hall 2",
+     "url": "https://www.barcelonacybersecuritycongress.com/",
+     "text": "The organiser says 77% of the 2026 visitors were decision-makers. The congress has an exhibition zone, themed tracks, a networking area and the CISO Leadership Awards. It runs in the same week and venue as Fira’s large technology events.",
+     "price": "See the event page",
+     "lang": "English and Spanish",
+     "n": 6901,
+     "people": "6,901 visitors in 2026",
+     "photo": {
+      "file": "barcelona-cybersecurity-congress.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors with badges among exhibition stands",
+      "credit": "Fira de Barcelona"
+     }
+    },
+    {
+     "id": "rootedcon",
+     "name": "RootedCON Madrid",
+     "start": "2027-03-04",
+     "end": "2027-03-06",
+     "city": "Madrid",
+     "country": "Spain",
+     "url": "https://rootedcon.com/eventos/rootedcon-madrid/",
+     "text": "Spain’s biggest hacker conference has three days of technical talks, with training days before the congress. The crowd mixes hackers, company security heads and state security forces. In 2026 it ran in the rooms of a cinema complex, and tickets usually sell out.",
+     "price": "See the event page",
+     "lang": "Spanish",
+     "n": 6000,
+     "people": "More than 6,000 in 2024, says El Referente",
+     "photo": {
+      "file": "rootedcon.jpg",
+      "w": 1200,
+      "h": 675,
+      "alt": "A four-legged robot in front of the RootedCON sign",
+      "credit": "RootedCON"
+     }
+    },
+    {
+     "id": "international-cyber-expo",
+     "name": "International Cyber Expo",
+     "start": "2027-11-24",
+     "end": "2027-11-25",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Olympia London, Grand Hall",
+     "url": "https://www.internationalcyberexpo.com/",
+     "text": "More than 100 exhibitors and three content stages share a hall with International Security Expo, a show on physical security. It suits buyers and security leads who want to see vendors in one day.",
+     "price": "Registration of interest is open",
+     "lang": "English",
+     "n": 4000,
+     "people": "4,000+ visitors at the last edition",
+     "photo": {
+      "file": "international-cyber-expo.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Visitors between stands in an exhibition hall",
+      "credit": "Nineteen Group"
+     }
+    },
+    {
+     "id": "cyber-security-nordic",
+     "name": "Cyber Security Nordic",
+     "start": "2027-11-25",
+     "end": "2027-11-26",
+     "city": "Helsinki",
+     "country": "Finland",
+     "url": "https://cybersecuritynordic.messukeskus.com/",
+     "text": "IT and security leaders from companies and government get two days of talks on security, politics and technology, with an expo. The organiser checks free registrations against the target group.",
+     "price": "Free if you share your contact details with partners, otherwise €259",
+     "lang": "English",
+     "n": 3300,
+     "people": "Over 3,300 visitors in 2026",
+     "photo": {
+      "file": "cyber-security-nordic.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "A stage with laser lights and the Cyber Security Nordic sign",
+      "credit": "Messukeskus"
+     }
+    },
+    {
+     "id": "cyberuk",
+     "name": "CYBERUK",
+     "start": "2027-05-11",
+     "end": "2027-05-13",
+     "city": "Liverpool",
+     "country": "United Kingdom",
+     "venue": "Liverpool Experience Campus",
+     "url": "https://www.cyberuk.uk/",
+     "text": "The National Cyber Security Centre hosts the UK government’s own security conference, which had 180 speakers in 2026. It has plenaries, technical streams and an exhibition, and the 2027 theme is securing the AI era. You apply to attend, so a place is not guaranteed.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 3200,
+     "people": "Over 3,200 attendees in 2026"
+    },
+    {
+     "id": "confidence",
+     "name": "CONFidence",
+     "start": "2027-05-24",
+     "end": "2027-05-25",
+     "city": "Kraków",
+     "country": "Poland",
+     "venue": "EXPO Kraków",
+     "url": "https://confidence-conference.org/",
+     "text": "One of the oldest hacker conferences in Central Europe has two days of technical talks and an executive track. In the community villages you get hands-on with radio and physical security. The organiser calls it an international cybersecurity festival.",
+     "price": "On sale, see the event page",
+     "lang": "English",
+     "n": 2000,
+     "people": "Over 2,000 people, says the organiser"
+    }
+   ],
+   "more": [
+    {
+     "id": "disobey",
+     "name": "Disobey",
+     "start": "2027-02-19",
+     "end": "2027-02-20",
+     "city": "Helsinki",
+     "country": "Finland",
+     "venue": "Kaapelitehdas (Cable Factory)",
+     "url": "https://disobey.fi/2027/",
+     "text": "The 10th edition of this Nordic hacker event has security talks on three stages, a capture the flag contest and a community village. Hackers, security professionals, makers and students go. Some tickets go through a raffle.",
+     "price": "On sale, some tickets by raffle",
+     "n": 0
+    },
+    {
+     "id": "swiss-cyber-security-days",
+     "name": "Swiss Cyber Security Days",
+     "start": "2027-02-23",
+     "end": "2027-02-24",
+     "city": "Bern",
+     "country": "Switzerland",
+     "venue": "BERNEXPO",
+     "url": "https://swisscybersecuritydays.ch/en/",
+     "text": "Switzerland’s national security fair has separate stages for specialists and for small companies, plus zones for start-ups and SMEs. The 2027 motto is about AI systems that act on their own.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "one-conference",
+     "name": "ONE Conference",
+     "start": "2027-10-05",
+     "end": "2027-10-06",
+     "city": "The Hague",
+     "country": "Netherlands",
+     "url": "https://www.one-conference.nl/",
+     "text": "The Dutch National Cyber Security Centre runs this international conference for security professionals from government, industry and research. Two days of plenary talks come with optional breakout sessions on practice and research.",
+     "price": "Registration details not out yet",
+     "n": 0,
+     "photo": {
+      "file": "one-conference.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "Two speakers about to high-five on stage",
+      "credit": "ONE Conference"
+     }
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Chaos Communication Congress",
+     "city": "Hamburg",
+     "people": "Over 16,000 visitors announced for 2026",
+     "last": "27 to 30 December 2026, the 40th edition"
+    },
+    {
+     "name": "Black Hat Europe",
+     "city": "London",
+     "people": "Over 5,800 verified attendees in 2026",
+     "last": "Last held 7 to 10 December 2026"
+    },
+    {
+     "name": "DefCamp",
+     "city": "Bucharest",
+     "people": "Almost 2,500 participants, says the organiser",
+     "last": "Last held 19 to 20 November 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which cybersecurity event in Europe is the biggest?",
+     "a": "it-sa Expo&Congress in Nuremberg, with more than 33,000 trade visitors and 1,005 exhibitors in 2026. The 2027 edition is on 5 to 7 October."
+    },
+    {
+     "q": "When is Infosecurity Europe 2027?",
+     "a": "8 to 10 June at Excel London. Registration of interest is open."
+    },
+    {
+     "q": "Is there a free cybersecurity event in Europe?",
+     "a": "Cyber Security Nordic in Helsinki, on 25 to 26 November, is free if you register and share your contact details with partners. It costs €259 if you do not."
+    },
+    {
+     "q": "When is Black Hat Europe 2027?",
+     "a": "The 2027 date is not confirmed yet. The last edition ran from 7 to 10 December 2026 in London."
+    }
+   ]
+  },
+  {
+   "key": "eu-games",
+   "slug": "biggest-games-industry-events-europe",
+   "topic": "games industry",
+   "noun": "games industry event",
+   "tone": "y",
+   "title": "The 9 biggest games industry events in Europe in 2027",
+   "desc": "The biggest games industry events in Europe in 2027, from gamescom and Develop:Brighton to Nordic Game, with dates, prices and trade visitor figures.",
+   "h1": [
+    "The 9 biggest",
+    "games industry events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "gamescom drew 368,000 visitors in 2026, and about one in ten was a trade visitor.",
+   "intro": "I looked at 16 games industry events in Europe and ranked the nine that have a 2027 date and an attendance figure. gamescom in Cologne is far ahead with 368,000 visitors in 2026, but only a little more than 36,000 of them were trade visitors. The events without a public festival attached are much smaller, from about 6,200 people down to 2,000, and three of the nine are in May.",
+   "counted": "Biggest means people at the latest edition as the organiser states it, and I only rank events with a 2027 date on the organiser's own page. This list is for people who work in games, so keep in mind that gamescom and London Games Festival are mostly public events: their figures count consumer visitors, and I give the trade figure beside the public one where the organiser has it. The figure for Games Ground also includes its two public days, the one for Nordic Game is an expectation for 2027, and Game Access does not say which edition its number is from.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "gamescom",
+     "name": "gamescom",
+     "start": "2027-08-25",
+     "end": "2027-08-29",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Koelnmesse",
+     "url": "https://www.gamescom.global/en",
+     "text": "Publishers, developers, buyers and media meet on the business and media day and in a separate business area, and the halls open to the public the day after. In 2026 there were 1,743 exhibiting companies and visitors from 131 countries. Trade visitors need a trade ticket with proof of working in the industry.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 368000,
+     "people": "368,000 visitors in 2026, 36,000+ of them trade",
+     "photo": {
+      "file": "gamescom.jpg",
+      "w": 1100,
+      "h": 825,
+      "alt": "Two people playing a rhythm arcade game",
+      "credit": "Celestinesucess, Wikimedia Commons, CC BY-SA 4.0"
+     }
+    },
+    {
+     "id": "london-games-festival",
+     "name": "London Games Festival",
+     "start": "2027-04-12",
+     "end": "2027-04-19",
+     "city": "London",
+     "country": "United Kingdom",
+     "url": "https://festival.games.london/",
+     "text": "A week of games events across London mixes industry days with public events, and each has its own registration. Studios pitch to investors at the Games Finance Market. The organiser gives no separate figure for the business audience on its page.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 100000,
+     "people": "Over 100,000 visitors in 2024, public events included",
+     "photo": {
+      "file": "london-games-festival.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A hall full of people at game stations, seen from above",
+      "credit": "Games London"
+     }
+    },
+    {
+     "id": "games-ground",
+     "name": "Games Ground",
+     "start": "2027-11-11",
+     "end": "2027-11-14",
+     "city": "Berlin",
+     "country": "Germany",
+     "venue": "Kraftwerk Berlin",
+     "url": "https://www.gamesground.de/",
+     "text": "Two business days bring talks, workshops, matchmaking and an indie exhibition for games professionals, and two public days follow with playable games, tournaments and cosplay. It has a pitch programme with the European Film Market. In 2027 it moves to Kraftwerk Berlin.",
+     "price": "Early bird on sale, see the event page",
+     "lang": "English",
+     "n": 6500,
+     "people": "6,500+ in 2025, business and public days together"
+    },
+    {
+     "id": "gamescom-dev",
+     "name": "gamescom dev",
+     "start": "2027-08-23",
+     "end": "2027-08-24",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Confex, Koelnmesse",
+     "url": "https://dev.gamescom.global/",
+     "text": "People who make games come for two days of keynotes, talks, roundtables and workshops just before gamescom opens. It was called devcom until 2026, when it had 397 speakers and 238 sessions. You find people through a matchmaking tool, a business expo, an indie expo and several parties.",
+     "price": "Included in the gamescom business ticket",
+     "lang": "English",
+     "n": 6200,
+     "people": "6,200+ registered participants in 2026"
+    },
+    {
+     "id": "develop-brighton",
+     "name": "Develop:Brighton",
+     "start": "2027-07-13",
+     "end": "2027-07-15",
+     "city": "Brighton",
+     "country": "United Kingdom",
+     "venue": "DoubleTree by Hilton Brighton Metropole",
+     "url": "https://www.developconference.com/",
+     "text": "Game developers from solo indies to large studios attend three days of conference tracks that cover every discipline of making games. Around the talks there is an expo, a show of unpublished indie games and the Develop:Star Awards. Networking evenings take place by the sea.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 5800,
+     "people": "Over 5,800 attendees in 2026"
+    },
+    {
+     "id": "pg-connects-london",
+     "name": "Pocket Gamer Connects London",
+     "start": "2027-01-18",
+     "end": "2027-01-19",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "The Brewery and the Barbican Centre",
+     "url": "https://www.pgconnects.com/london/",
+     "text": "Developers, publishers and investors across mobile, PC and console come for two days of talks in many tracks and indie pitching. Meetings with publishers and investors are booked through MeetToMatch, and partner summits run on the same ticket. The organiser calls it the UK's biggest B2B games event.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 3000,
+     "people": "3,000 delegates in 2026"
+    },
+    {
+     "id": "nordic-game",
+     "name": "Nordic Game",
+     "start": "2027-05-25",
+     "end": "2027-05-28",
+     "city": "Malmö",
+     "country": "Sweden",
+     "venue": "Slagthuset",
+     "url": "https://nordicgame.com/",
+     "text": "Developers, publishers, investors and students spend four days on talks, masterclasses, pitching events and an expo with more than 100 indie games. The Games Capital Summit brings investors and studios together on the first day. Evening events are part of the pass.",
+     "price": "From €459 + VAT, students €249",
+     "lang": "English",
+     "n": 3000,
+     "people": "More than 3,000 expected in 2027"
+    },
+    {
+     "id": "digital-dragons",
+     "name": "Digital Dragons Conference",
+     "start": "2027-05-23",
+     "end": "2027-05-25",
+     "city": "Kraków",
+     "country": "Poland",
+     "venue": "ICE Kraków Congress Centre",
+     "url": "https://conference.digitaldragons.pl/",
+     "text": "Developers, publishers, investors and media meet for three days of expert talks, business meetings, an indie zone and the Digital Dragons Awards. Almost a quarter of attendees are founders, executives or directors, and people came from 56 countries in 2026. Polish studios are strongly represented beside foreign publishers and investors.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 2350,
+     "people": "2,350 industry professionals in 2026",
+     "photo": {
+      "file": "digital-dragons.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A film crew and visitors in a glass-walled room",
+      "credit": "Maciek Zygmunt"
+     }
+    },
+    {
+     "id": "game-access",
+     "name": "Game Access",
+     "start": "2027-05-07",
+     "end": "2027-05-08",
+     "city": "Brno",
+     "country": "Czech Republic",
+     "venue": "BVV Brno Exhibition Centre, Hall P",
+     "url": "https://game-access.com/conference/",
+     "text": "Game developers, indie teams and students come for two days of talks with indie games on show and three parties. Game music is played live, and 2027 is the tenth edition. Students get discounts.",
+     "price": "From 3,900 CZK (about €161)",
+     "lang": "English",
+     "n": 2000,
+     "people": "About 2,000 visitors, edition not stated"
+    }
+   ],
+   "more": [
+    {
+     "id": "splitscreen",
+     "name": "Splitscreen",
+     "start": "2027-04-20",
+     "end": "2027-04-22",
+     "city": "Split",
+     "country": "Croatia",
+     "venue": "Radisson Blu Resort & Spa",
+     "url": "https://www.splitscreencroatia.com/",
+     "text": "Senior developers, studio heads and publishers meet at a five-star resort for talks, meetings and parties, with lunch included. It is the first edition, so there is no attendance figure yet. An official selection shows unreleased games.",
+     "price": "€699",
+     "n": 0
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Game Industry Conference (GIC)",
+     "city": "Poznań",
+     "people": "3,200+ attendees, edition not stated",
+     "last": "Last held 21 to 24 October 2026"
+    },
+    {
+     "name": "Game Developers Session (GDS Prague)",
+     "city": "Prague",
+     "people": "3,000+ visitors in 2026",
+     "last": "Last held 11 to 12 December 2026"
+    },
+    {
+     "name": "DevGAMM Lisbon",
+     "city": "Lisbon",
+     "people": "1,052 participants in 2026",
+     "last": "Last held 17 to 18 November 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which games industry event in Europe is the biggest?",
+     "a": "gamescom in Cologne, with 368,000 visitors in 2026, more than 36,000 of them trade visitors. The biggest without public days is gamescom dev, with more than 6,200 registered participants in 2026."
+    },
+    {
+     "q": "When is gamescom 2027?",
+     "a": "The business and media day is 25 August, and the halls are open to the public from 26 to 29 August. gamescom dev runs on 23 and 24 August."
+    },
+    {
+     "q": "Do I need a trade ticket for gamescom?",
+     "a": "Yes, if you want the business day and the business area. A trade ticket needs proof that you work in the industry."
+    },
+    {
+     "q": "When is Game Industry Conference 2027?",
+     "a": "It is not confirmed yet: the organiser's site lists editions in Katowice and Poznań, but the dates carry no year. The last Poznań edition was 21 to 24 October 2026."
+    }
+   ]
+  },
+  {
+   "key": "eu-hackathons",
+   "slug": "biggest-hackathons-europe",
+   "topic": "hackathon",
+   "noun": "hackathon",
+   "tone": "p",
+   "title": "The 9 biggest hackathons in Europe in 2027: dates, sizes",
+   "desc": "The 9 biggest hackathons in Europe in 2027: ETHGlobal Cannes, ETHGlobal Lisbon and START Hack, with dates, sizes and ten more waiting for a date.",
+   "h1": [
+    "The 9 biggest",
+    "hackathons in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "HackYeah put 3,000+ people in a Kraków arena in 2026 and has no 2027 date yet.",
+   "intro": "I looked at hackathons in Europe where people build on site, and at the number of participants the organiser gives. Nine have both a 2027 date and a size as of December 2026, and six of them fall between February and April. ETHGlobal Cannes and ETHGlobal Lisbon are the biggest of the nine, with 800+ attendees each in 2026, while HackYeah in Kraków had 3,000+ participants in 2026 and has not announced a 2027 date.",
+   "counted": "Biggest means participants at the latest edition, as the organiser states it, and I only rank hackathons with a 2027 date on the organiser’s own page. Five of the nine figures are not counts made after an event: START Hack and Nordic Game Jam (a game jam) state 600 as a general figure with no year, and ImpactHack, RAISE Builders Lab and the Munich defence hackathon give expected or maximum numbers for 2027. The defence series of seven hackathons is one entry, Junction in Espoo is not ranked because the page that gave its size is no longer online, HackUDC in A Coruña is left out because its waiting list for 2027 is already closed, and hackathons that had a known size but no 2027 date sit in a waiting list, biggest first.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "ethglobal-cannes",
+     "name": "ETHGlobal Cannes",
+     "start": "2027-04-14",
+     "end": "2027-04-16",
+     "city": "Cannes",
+     "country": "France",
+     "url": "https://ethglobal.com/events",
+     "text": "Developers and designers who build on Ethereum, beginners included, form teams and build a project with workshops and mentors from the protocols that sponsor the prizes. Sponsors put up $150,000 in prizes at the 2026 edition, and a one-day Pragma conference runs alongside. You apply on the organiser’s site and wait for approval, and the venue for 2027 is not announced.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 800,
+     "people": "800+ attendees in 2026"
+    },
+    {
+     "id": "ethglobal-lisbon",
+     "name": "ETHGlobal Lisbon",
+     "start": "2027-10-14",
+     "end": "2027-10-16",
+     "city": "Lisbon",
+     "country": "Portugal",
+     "url": "https://ethglobal.com/events",
+     "text": "The same organiser runs this one like its Cannes hackathon: teams build on Ethereum with workshops and mentors, and a one-day Pragma conference runs alongside. The 2026 edition had $100,000 in sponsor prizes. It suits developers who want to learn web3 by building, and the venue for 2027 is not announced.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 800,
+     "people": "800+ attendees in 2026"
+    },
+    {
+     "id": "start-hack",
+     "name": "START Hack",
+     "start": "2027-03-17",
+     "end": "2027-03-19",
+     "city": "St. Gallen",
+     "country": "Switzerland",
+     "url": "https://www.startglobal.org/start-hack",
+     "text": "Tech and business students and young developers from across Europe work in teams of two to four on cases set by partner companies. They have 36 hours to build a prototype and pitch it, and the cash prize is CHF 10,000. It runs beside the START Summit on 18 to 19 March, and applications opened on 9 December 2026.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 600,
+     "people": "600 hackers, says the organiser’s 2027 page",
+     "photo": {
+      "file": "start-hack.jpg",
+      "w": 1100,
+      "h": 732,
+      "alt": "A full hall of participants in front of the START Hack stage",
+      "credit": "START Global"
+     }
+    },
+    {
+     "id": "nordic-game-jam",
+     "name": "Nordic Game Jam",
+     "start": "2027-04-08",
+     "end": "2027-04-11",
+     "city": "Kongens Lyngby (Copenhagen area)",
+     "country": "Denmark",
+     "url": "https://nordicgamejam.com/",
+     "text": "This is a game jam: teams build a game in 48 hours and show it to the others at the end. Game developers, artists, designers, students and hobbyists come for four days at the Technical University of Denmark, and talks, networking and parties fill the days before the jam. The 600 is the organiser’s figure for a usual year, and ticket prices for 2027 are not on the page.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 600,
+     "people": "Over 600 each year, says the organiser",
+     "photo": {
+      "file": "nordic-game-jam.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A cheering crowd at Nordic Game Jam",
+      "credit": "Nordic Game Jam"
+     }
+    },
+    {
+     "id": "impacthack",
+     "name": "ImpactHack",
+     "start": "2027-02-13",
+     "end": "2027-02-14",
+     "city": "Bristol",
+     "country": "United Kingdom",
+     "venue": "University of Bristol",
+     "url": "https://impact-hack.com/",
+     "text": "Students and recent graduates from any country, aged 18 or over, build for 31 hours, and the venue stays open through the night with a sleeping space. It runs in Bristol and Mumbai at the same time and the 500 expected covers both, so fewer than 500 will be in Bristol. You can sign up alone and form a team before the start, and tickets go live on 11 January 2027.",
+     "price": "Free, meals included",
+     "lang": "English",
+     "n": 500,
+     "people": "500 expected in 2027, Bristol and Mumbai together"
+    },
+    {
+     "id": "raise-builders-lab",
+     "name": "RAISE Builders Lab",
+     "start": "2027-07-03",
+     "end": "2027-07-03",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.raisesummit.com/builders-lab",
+     "text": "Developers and AI builders apply, and up to 300 are selected to build, compete and present in one day. Each track partner sets a theme and a challenge for around 50 builders on its own stack, and leads workshops first. It opens the week of the RAISE Summit, which follows on 6 to 8 July at Palais des Congrès and Versailles.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 300,
+     "people": "Room for 300 developers in 2027"
+    },
+    {
+     "id": "edth-munich",
+     "name": "European Defense Tech Hackathon, Munich",
+     "start": "2027-02-12",
+     "end": "2027-02-14",
+     "city": "Munich",
+     "country": "Germany",
+     "url": "https://events.eurodefense.tech/munich-2027",
+     "text": "Engineers, founders, researchers and military practitioners form teams on Friday and build prototypes for defence and security challenges until a demo day on Sunday, and you need no team or defence background to apply. The same organiser lists seven of these in Europe for the first half of 2027: after Munich come Brussels on 26 to 28 February (on AI), Delft on 9 to 11 April, London, Athens and Vienna on 21 to 23 May, and Hamburg on 28 to 30 May. It expects 200 or more people at five of the seven, 100 or more in Hamburg, and gives no figure for Vienna.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 200,
+     "people": "200+ expected in Munich in 2027"
+    },
+    {
+     "id": "biohackathon-europe",
+     "name": "BioHackathon Europe",
+     "start": "2027-11-08",
+     "end": "2027-11-12",
+     "city": "Chantilly",
+     "country": "France",
+     "url": "https://biohackathon-europe.org/",
+     "text": "Bioinformaticians, computational biologists and research software engineers, some from industry, work for a week on projects the community proposes. It is a week of joint work with no contest and no prizes. The 2026 edition in Barcelona had 31 projects and more than 200 participants, some of them online, and the organiser marks the 2027 dates as provisional.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 200,
+     "people": "200+ in 2026, online participants included",
+     "photo": {
+      "file": "biohackathon-europe.jpg",
+      "w": 1100,
+      "h": 1100,
+      "alt": "People working on laptops at long tables in a large hall",
+      "credit": "ELIXIR Europe"
+     }
+    },
+    {
+     "id": "sotonhack",
+     "name": "SotonHack",
+     "start": "2027-03-13",
+     "end": "2027-03-14",
+     "city": "Southampton",
+     "country": "United Kingdom",
+     "url": "https://sotonhack.org/",
+     "text": "Students of all levels, including those who don’t study computing, build a project from scratch in 24 hours and pitch it to a jury for prizes. The 2026 edition had 121 hackers and 40 projects. Tickets come in 2027, and you can register interest on the site now.",
+     "price": "Free, meals included",
+     "lang": "English",
+     "n": 121,
+     "people": "121 hackers in 2026"
+    }
+   ],
+   "more": [
+    {
+     "id": "bloom-hack",
+     "name": "Bloom Hack",
+     "start": "2027-02-06",
+     "end": "2027-02-07",
+     "city": "Southampton",
+     "country": "United Kingdom",
+     "venue": "University of Southampton",
+     "url": "https://bloomhack.wecs.uk/",
+     "text": "Women and non-binary students in STEM build for 24 hours at this hackathon, which the Women in ECS society runs at the University of Southampton. Hackathons UK lists it for the same dates.",
+     "price": "Free",
+     "lang": "English",
+     "n": 0
+    },
+    {
+     "id": "exehacks",
+     "name": "ExeHacks",
+     "start": "2027-03-06",
+     "end": "2027-03-07",
+     "city": "Exeter",
+     "country": "United Kingdom",
+     "venue": "Innovation Centre, University of Exeter",
+     "url": "https://exehacks.excs.uk/",
+     "text": "Anyone aged 18 or over can join this student-run weekend at the University of Exeter, and you don’t need to study computer science. It was called Hack South West until 2026. Pre-registration is open, applications open later, and food is provided at the venue.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 0,
+     "photo": {
+      "file": "exehacks.jpg",
+      "w": 1100,
+      "h": 825,
+      "alt": "Participants posing for a group photo with a banner",
+      "credit": "Exeter Computer Science Society"
+     }
+    },
+    {
+     "id": "hacklancs",
+     "name": "HackLancs",
+     "start": "2027-03-06",
+     "end": "2027-03-06",
+     "city": "Lancaster",
+     "country": "United Kingdom",
+     "venue": "Lancaster University campus, Bailrigg",
+     "url": "https://hacklancs.com/",
+     "text": "Most people arrive without a team at this one-day student hackathon at Lancaster University. Teams form at the start, build during the day and demo to judges at the end. The organiser says places are limited by the venue and gives no number.",
+     "price": "Free, food and drink included",
+     "lang": "English",
+     "n": 0
+    },
+    {
+     "id": "cloudfest-hackathon",
+     "name": "CloudFest Hackathon",
+     "start": "2027-03-12",
+     "end": "2027-03-14",
+     "city": "Rust",
+     "country": "Germany",
+     "venue": "Hotel Krønasår, Europa-Park",
+     "url": "https://hackathon.cloudfest.com/",
+     "text": "Up to ten not-for-profit open-source projects are selected, and each gets a team and experienced mentors for three days in a hotel at Europa-Park. Open-source developers and people from the hosting industry apply in a single round that closes on 10 January 2027. Accepted attendees also get a standard pass to the CloudFest conference that follows.",
+     "price": "By application, see the event page",
+     "lang": "English",
+     "n": 0,
+     "photo": {
+      "file": "cloudfest-hackathon.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "A large group photo of the CloudFest Hackathon participants",
+      "credit": "CloudFest Hackathon"
+     }
+    },
+    {
+     "id": "hacking-health-camp",
+     "name": "Hacking Health Camp",
+     "start": "2027-03-19",
+     "end": "2027-03-21",
+     "city": "Strasbourg",
+     "country": "France",
+     "venue": "Faculté de médecine, Strasbourg",
+     "url": "https://hackinghealth.camp/",
+     "text": "Project owners pitch a recurring health problem and build a prototype over the weekend with a mixed team of health professionals, patients, developers and designers, helped by coaches. It takes place in Strasbourg’s medical faculty, and preparation workshops run before the event. The organiser counts 5,000+ participants over all editions and gives no figure for one, so I can’t rank it.",
+     "price": "Paid, see the event page",
+     "lang": "French",
+     "n": 0
+    },
+    {
+     "id": "dash-sprint",
+     "name": "DASH Sprint",
+     "start": "2027-03-19",
+     "end": "2027-03-21",
+     "city": "Helsinki and Espoo",
+     "country": "Finland",
+     "url": "https://www.dash.design/",
+     "text": "This is a design hackathon: mixed teams of students and early-career people from design, engineering and business take a partner’s real problem to a concept in 48 hours, with mentors from industry. The organiser calls it Europe’s largest design sprint and counts 1,800+ participants over nine years, with no figure for one edition. It started at Aalto University in 2017.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 0
+    },
+    {
+     "id": "wikimedia-hackathon",
+     "name": "Wikimedia Hackathon",
+     "start": "2027-04-09",
+     "end": "2027-04-11",
+     "city": "Tirana",
+     "country": "Albania",
+     "url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon_2027",
+     "text": "Volunteer developers who already contribute to the technical side of Wikimedia projects meet for three days of project work, sessions and skill shares, tracked on a public workboard. It is aimed at people who know the Wikimedia technical ecosystem and can work on a project on their own. General registration opens in mid-January 2027.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 0
+    },
+    {
+     "id": "ethprague",
+     "name": "ETHPrague",
+     "start": "2027-05-28",
+     "end": "2027-05-30",
+     "city": "Prague",
+     "country": "Czech Republic",
+     "url": "https://ethprague.com/",
+     "text": "Ethereum developers and builders meet in person at this community-organised hackathon, which has run since 2022. The organiser counts 5,000+ attendees over five years of conference and hackathon together and gives no figure for one edition, so I can’t rank it. Beyond the dates, details for 2027 are not out, and a newsletter sign-up is open.",
+     "price": "See the event page",
+     "lang": "English",
+     "n": 0
+    },
+    {
+     "id": "baernhaeckt",
+     "name": "BärnHäckt",
+     "start": "2027-08-20",
+     "end": "2027-08-22",
+     "city": "Bern",
+     "country": "Switzerland",
+     "url": "https://bernhackt.ch/",
+     "text": "Companies and public bodies submit digitalisation and AI challenges, and teams of developers, designers and students from the Bern region work on them over a weekend. The 2027 edition marks ten years, and so far the organiser has published a save-the-date only.",
+     "price": "See the event page",
+     "lang": "German",
+     "n": 0,
+     "photo": {
+      "file": "baernhaeckt.jpg",
+      "w": 1200,
+      "h": 799,
+      "alt": "Three organisers in front of a slide that welcomes people back",
+      "credit": "BärnHäckt"
+     }
+    },
+    {
+     "id": "junction",
+     "name": "Junction",
+     "start": "2027-11-12",
+     "end": "2027-11-12",
+     "city": "Espoo",
+     "country": "Finland",
+     "url": "https://www.hackjunction.com/",
+     "text": "Developers, designers, engineers and students from any country form teams and build a working project in 48 hours, on challenges set by partner companies. The 2026 edition had a prize pool of over €100,000. The organiser has published only the start date so far: the end date and the venue are not out, and the 2026 edition ran from Friday to Sunday. The page that gave its size is no longer online, so I do not rank it.",
+     "price": "Pre-registration open until 1 July",
+     "n": 2000
+    }
+   ],
+   "waiting": [
+    {
+     "name": "HackYeah",
+     "city": "Kraków",
+     "people": "3,000+ participants in 2026",
+     "last": "Last held 3 to 4 October 2026"
+    },
+    {
+     "name": "HackNation",
+     "city": "Bydgoszcz",
+     "people": "Close to 1,500 on site in 2025",
+     "last": "Last held 21 to 22 November 2026"
+    },
+    {
+     "name": "Since AI Hackathon",
+     "city": "Turku",
+     "people": "More than 1,000 announced for 2026",
+     "last": "Last held 6 to 8 November 2026"
+    },
+    {
+     "name": "HackEurope",
+     "city": "Dublin, Paris and Stockholm",
+     "people": "1,000 students across three cities in 2026",
+     "last": "Last held 21 to 22 February 2026"
+    },
+    {
+     "name": "hackaTUM",
+     "city": "Garching near Munich",
+     "people": "960 participants in 2025",
+     "last": "Last held 27 to 29 November 2026"
+    },
+    {
+     "name": "DurHack",
+     "city": "Durham",
+     "people": "Over 600 hackers in 2026",
+     "last": "Last held 14 to 15 November 2026"
+    },
+    {
+     "name": "IC Hack",
+     "city": "London",
+     "people": "Around 600 students in 2026, says Imperial College",
+     "last": "Last held 31 January to 1 February 2026"
+    },
+    {
+     "name": "TUM.ai Makeathon",
+     "city": "Munich",
+     "people": "500+ builders in 2026",
+     "last": "Last held 17 to 19 April 2026"
+    },
+    {
+     "name": "Datathon FME",
+     "city": "Barcelona",
+     "people": "400+ participants in 2026",
+     "last": "Last held 14 to 15 November 2026"
+    },
+    {
+     "name": "Big Berlin Hack",
+     "city": "Berlin",
+     "people": "300+ builders advertised in 2026, 710 signed up",
+     "last": "Last held 25 to 26 April 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which hackathon in Europe is the biggest?",
+     "a": "By the organisers’ own numbers it is HackYeah in Kraków, with 3,000+ participants in 2026, but it has no 2027 date yet. The biggest with a 2027 date and a published size are ETHGlobal Cannes and ETHGlobal Lisbon, with 800+ attendees each in 2026."
+    },
+    {
+     "q": "When is Junction 2027?",
+     "a": "It starts on 12 November 2027. The end date and the venue are not published yet, and pre-registration is open until 1 July 2027."
+    },
+    {
+     "q": "When is HackYeah 2027?",
+     "a": "The date is not announced as of December 2026. The last edition was on 3 to 4 October 2026 in the TAURON Arena Kraków."
+    },
+    {
+     "q": "Which hackathons in Europe are free?",
+     "a": "ImpactHack in Bristol on 13 to 14 February and SotonHack in Southampton on 13 to 14 March are free, with meals included. Bloom Hack in Southampton on 6 to 7 February and HackLancs in Lancaster on 6 March are free too."
+    }
+   ]
+  },
+  {
+   "key": "eu-women",
+   "slug": "women-in-tech-business-events-europe",
+   "topic": "women in tech and business",
+   "noun": "event for women in tech and business",
+   "tone": "o",
+   "title": "Women in tech and business events in Europe 2027: dates",
+   "desc": "Events for women in tech and business in Europe in 2027: Perspektywy Women in Tech Summit, Women in Tech Sweden and more, with dates and sizes.",
+   "h1": [
+    "Women in tech and",
+    "business events in Europe,",
+    "<mark>2027</mark>"
+   ],
+   "card": "Tickets for Women in Tech Sweden, 3,000+ people by its own count, go by raffle.",
+   "intro": "I looked at events for women in tech and business in Europe, and at which of them have a 2027 date on the organiser’s own page. Most organisers have not announced 2027 dates as of December 2026: two events have both a date and a size, six more have a date but no figure, and nine with a known size are waiting for a date. The Perspektywy Women in Tech Summit in Warsaw is the biggest, with over 12,000 participants in 2026, four times the organiser’s figure for Women in Tech Sweden in Stockholm.",
+   "counted": "Biggest means the number of people at the latest edition, as the organiser states it, and I only rank events with a 2027 date on the organiser’s own page. Most organisers have not announced 2027 dates as of December 2026, so the ranked list has two events, six dated events without a figure follow by date, and ten sit in a waiting list, the nine with a figure first, from biggest to smallest. For Women in Tech Sweden I give the organiser’s 3,000+, although Swedish press reported 1,300 for the same 2026 edition, and three waiting figures are not the organiser’s count of the latest edition: SHE Conference is from 2024 and an ArcticStartup listing, Womenize! is from gamesmarket.global, and WeAreTech Festival is from 2023.",
+   "published": "2026-12-22",
+   "ranked": [
+    {
+     "id": "perspektywy-wit-summit",
+     "name": "Perspektywy Women in Tech Summit",
+     "start": "2027-06-16",
+     "end": "2027-06-17",
+     "city": "Warsaw",
+     "country": "Poland",
+     "venue": "EXPO XXI",
+     "url": "https://womenintechsummit.pl/",
+     "text": "Women in tech, science and IT, students and employers get two days of talks on many stages, workshops, mentoring and a career fair with company booths. The organiser calls it the biggest conference and career fair for women in tech in Europe and counts participants from 57 countries. Themes for 2027 include physical AI, cybersecurity and quantum, and there is an online option.",
+     "price": "Early bird passes until 29 December",
+     "lang": "English",
+     "n": 12000,
+     "people": "Over 12,000 participants in 2026"
+    },
+    {
+     "id": "wit-sweden",
+     "name": "Women in Tech Sweden",
+     "start": "2027-04-21",
+     "end": "2027-04-21",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "venue": "Stockholm Waterfront Congress Centre",
+     "url": "https://womenintech.se/events/",
+     "text": "Women in tech and allies spend one day at the Stockholm Waterfront Congress Centre, with a main stage, focus sessions and partner stands. The 2026 edition had 14 focus sessions and more than 70 speakers. Tickets are given out by raffle, and the theme and speakers for 2027 are not out.",
+     "price": "Tickets by raffle, date to be announced",
+     "lang": "English",
+     "n": 3000,
+     "people": "3,000+ in 2026, says the organiser",
+     "photo": {
+      "file": "wit-sweden.jpg",
+      "w": 1100,
+      "h": 547,
+      "alt": "An audience holding up phone lights in a dark hall",
+      "credit": "Jezzica Sunmo"
+     }
+    }
+   ],
+   "more": [
+    {
+     "id": "league-of-leading-ladies",
+     "name": "League of Leading Ladies Conference",
+     "start": "2027-04-05",
+     "end": "2027-04-06",
+     "city": "Interlaken",
+     "country": "Switzerland",
+     "venue": "Victoria-Jungfrau Grand Hotel & Spa",
+     "url": "https://www.leagueofleadingladies.com/",
+     "text": "This is an executive event with a high price: the conference package with a single room costs CHF 2,480. Women executives, entrepreneurs and leaders, mostly from Switzerland and the German-speaking area, start with welcome drinks and a seated dinner on Monday evening, then spend a full day on talks, workshops and a yoga or meditation class. Ticket holders get the list of attendees.",
+     "price": "CHF 2,480 with a single room, incl. VAT",
+     "n": 0,
+     "photo": {
+      "file": "league-of-leading-ladies.jpg",
+      "w": 1100,
+      "h": 731,
+      "alt": "Guests at round tables in an ornate ballroom",
+      "credit": "Ladies Drive / League of Leading Ladies"
+     }
+    },
+    {
+     "id": "femworx",
+     "name": "FEMWORX at HANNOVER MESSE",
+     "start": "2027-04-08",
+     "end": "2027-04-08",
+     "city": "Hannover",
+     "country": "Germany",
+     "venue": "Hannover exhibition grounds",
+     "url": "https://www.hannovermesse.de/en/side-events/special-events/femworx",
+     "text": "The career congress for women in industry and technology is a reduced format in 2027: a presentation on the Center Stage and a meet and greet, not a full congress. It takes place on the last day of HANNOVER MESSE, the industry fair that runs from 5 to 8 April. The publisher heise takes over the format from 2028.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "women-in-payments-uk-eu",
+     "name": "Women in Payments UK-EU Symposium",
+     "start": "2027-04-27",
+     "end": "2027-04-28",
+     "city": "London",
+     "country": "United Kingdom",
+     "url": "https://info.womeninpayments.org/women-in-payments-uk-eu-2027-registration-page",
+     "text": "Women at all levels in payments and fintech in the UK and EU get two days of keynotes, panels and breakout sessions on payments, fintech and leadership. The 2027 theme is ‘Mindspace to Navigate the Future’, and time is set aside for networking across career levels. It is the European edition of a global symposium series.",
+     "price": "Early bird until 28 January 2027",
+     "n": 0,
+     "photo": {
+      "file": "women-in-payments-uk-eu.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Two attendees reading the programme",
+      "credit": "Women in Payments"
+     }
+    },
+    {
+     "id": "techfoundher-summit",
+     "name": "TechFoundHer Summit",
+     "start": "2027-05-28",
+     "end": "2027-05-28",
+     "city": "Dublin",
+     "country": "Ireland",
+     "venue": "The Round Room at the Mansion House",
+     "url": "https://www.eventbrite.ie/e/techfoundher-summit-2027-tickets-2005468169280",
+     "text": "Women who build tech companies are on stage at this one-day summit, which runs from 9:00 to 15:30 and is in its fifth edition. It is for founders, people who want to start a company, investors and those who support them. Tickets are on open sale and include lunch, and the speaker list for 2027 is not out.",
+     "price": "From €75 on Eventbrite",
+     "n": 0,
+     "photo": {
+      "file": "techfoundher-summit.jpg",
+      "w": 1100,
+      "h": 733,
+      "alt": "Volunteers at the registration desk greeting a guest",
+      "credit": "Emilia Krysztofiak, ruaphotography.ie"
+     }
+    },
+    {
+     "id": "pwi-female-entrepreneur-fair",
+     "name": "PWI Brussels Female Entrepreneur Fair",
+     "start": "2027-06-19",
+     "end": "2027-06-19",
+     "city": "Brussels",
+     "country": "Belgium",
+     "url": "https://www.pwnglobal.net/c/pwi-brussels/events/",
+     "text": "Women who run a business show what they make and do at this Saturday fair, from 15:00 to 19:00. It is the third edition, and it is for female entrepreneurs and people who want to buy from them. For now the organiser has published a save the date only.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "wetechtogether",
+     "name": "#wetechtogether",
+     "start": "2027-09-24",
+     "end": "2027-09-25",
+     "city": "Zurich",
+     "country": "Switzerland",
+     "url": "https://www.wetechtogether.ch/",
+     "text": "Women and allies who work in tech in Switzerland, or want to move into it, get a Friday and a Saturday of keynotes, knowledge sessions, workshops and a company exhibition. The Hidden Figures Award for women in tech is given out there. The venue for 2027 is not named yet.",
+     "price": "Not on sale yet",
+     "n": 0
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Women in Data Flagship",
+     "city": "London",
+     "people": "About 3,500 delegates in 2026",
+     "last": "Last held 26 March 2026"
+    },
+    {
+     "name": "SHE Conference",
+     "city": "Oslo",
+     "people": "3,000+ in 2024, says ArcticStartup",
+     "last": "Last held 25 August 2026"
+    },
+    {
+     "name": "WomenX Impact Summit",
+     "city": "Milan",
+     "people": "Over 2,500 at the last edition, year not stated",
+     "last": "Held every November"
+    },
+    {
+     "name": "Women in Tech Forum",
+     "city": "Helsinki",
+     "people": "1,000+ in 2026",
+     "last": "Last held 22 October 2026"
+    },
+    {
+     "name": "Women in Tech London Summit",
+     "city": "London",
+     "people": "450+ planned for 2027, says the organiser",
+     "last": "Last held 26 June 2026"
+    },
+    {
+     "name": "WeAreTech Festival",
+     "city": "London",
+     "people": "Over 400 in person, over 500 online in 2023",
+     "last": "Last held 17 June 2026"
+    },
+    {
+     "name": "W4C Annual Cybersecurity Conference",
+     "city": "Brussels",
+     "people": "300 planned for 2027, says the organiser",
+     "last": "Held in September, day not announced"
+    },
+    {
+     "name": "Womenize! Games & Tech",
+     "city": "Berlin",
+     "people": "170 on site in 2026, says gamesmarket.global",
+     "last": "Last held 3 June 2026"
+    },
+    {
+     "name": "Digital Her Day",
+     "city": "Manchester",
+     "people": "More than 160 in 2026",
+     "last": "Last held 3 February 2026"
+    },
+    {
+     "name": "Women in Tech EMEA Summit",
+     "city": "Berlin",
+     "last": "Last held 29 to 30 October 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which event for women in tech in Europe is the biggest?",
+     "a": "The Perspektywy Women in Tech Summit in Warsaw. The organiser counts over 12,000 participants from 57 countries in 2026."
+    },
+    {
+     "q": "When is the Perspektywy Women in Tech Summit 2027?",
+     "a": "On 16 to 17 June at EXPO XXI in Warsaw. Early bird passes are on sale until 29 December 2026."
+    },
+    {
+     "q": "How do I get a ticket for Women in Tech Sweden 2027?",
+     "a": "Through a raffle, and the organiser has not announced its date yet. The conference is on 21 April at the Stockholm Waterfront Congress Centre."
+    },
+    {
+     "q": "When is SHE Conference 2027?",
+     "a": "The date is not announced as of December 2026. The last edition was on 25 August 2026 at Aker Brygge in Oslo."
+    }
+   ]
+  }
+ ]
+}

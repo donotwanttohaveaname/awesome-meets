@@ -1,0 +1,31 @@
+# Every night: take events that are over off the event guides (tools/build_events.py) and publish.
+# Nothing to take off = no commit. If it fails, GitHub emails the owner of the repo.
+name: Event guides
+on:
+  schedule:
+    - cron: '20 22 * * *'   # 00:20 in Helsinki in winter, 01:20 in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: event-guides
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_events.py
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- blog; then echo 'Nothing has passed since yesterday.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add blog
+          git commit -m 'Event guides: past events taken off'
+          git push
+          # a push made by a workflow does not start a Pages build by itself
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Tell the owner when an article has run out of events
+        run: python3 tools/build_events.py --check

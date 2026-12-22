@@ -1,0 +1,9 @@
+.DS_Store
+_work/
+node_modules/
+
+# design working files (kept off the public site)
+PRODUCT.md
+DESIGN.md
+.impeccable/
+/next/

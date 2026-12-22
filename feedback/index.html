@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFD166">
+  <meta name="am-version" content="3.55">
+  <title>How did it go? | Awesome Meets</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/awesome-meets-logo-180.png">
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=3.55">
+  <link rel="stylesheet" href="../assets/css/site.css?v=3.55">
+  <link rel="stylesheet" href="../assets/css/next.css?v=3.55">
+</head>
+<body class="fb-page nx nx-page nx-feedback">
+
+<header class="site-header nx-header">
+  <div class="container site-header__in">
+    <a class="logo" href="../" aria-label="Awesome Meets, home">
+      <img src="../assets/img/heart.png" alt="" width="30" height="30">
+      <span class="logo__word">Awesome <span>Meets</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="section fb" id="top">
+    <div class="container">
+      <div class="am-wrap fb__wrap">
+
+        <div class="fb__state" id="fbForm" hidden>
+          <h1 id="fbTitle">Thank you!</h1>
+          <p class="fb__lead" id="fbLead"></p>
+
+          <form class="am-card fb__card" id="fbFormEl" novalidate>
+            <div class="fb-cols">
+            <div class="fb-col fb-col--meetup">
+            <div id="fbWhyNot" hidden>
+              <fieldset class="am-q">
+                <legend>What got in the way?</legend>
+                <p class="form__hint">Tick everything that applies.</p>
+                <div class="am-list" id="fbReasons"></div>
+                <div class="fb-other" id="fbOtherBox" hidden>
+                  <label class="sr-only" for="fbOther">What happened?</label>
+                  <input type="text" id="fbOther" name="other" maxlength="250" placeholder="What happened?">
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="fbScore">
+            <fieldset class="am-q">
+              <legend>How likely are you to recommend Awesome Meets to a friend or colleague?</legend>
+              <div class="fb-nps" id="fbNps"></div>
+              <div class="fb-nps__ends"><span>0 = not at all</span><span>10 = absolutely</span></div>
+            </fieldset>
+
+            <div class="am-q">
+              <label class="am-q__label" for="fbWhy">What's the main reason for your score?</label>
+              <textarea id="fbWhy" name="why" maxlength="2000"></textarea>
+            </div>
+
+            <fieldset class="am-q" id="fbCameQ" hidden>
+              <legend>Did all three of you meet?</legend>
+              <div class="am-list">
+                <label class="am-option"><input type="radio" name="came" value="All three of us"><span>Yes, all three of us</span></label>
+                <label class="am-option"><input type="radio" name="came" value="Two of us"><span>Two of us</span></label>
+              </div>
+            </fieldset>
+
+            <div class="am-q fb-share">
+              <label class="am-option" for="fbShare">
+                <input type="checkbox" id="fbShare" name="share">
+                <span>I'm happy for Anna to share this feedback publicly (for example on awesomemeets.com or LinkedIn)</span>
+              </label>
+              <div class="fb-share__more" id="fbPub" hidden>
+                <p class="form__hint">It would be shown with this name, job and company. Change them if you like.</p>
+                <label class="sr-only" for="fbPubName">Full name</label>
+                <input type="text" id="fbPubName" name="pubName" maxlength="120" placeholder="Full name" autocomplete="name">
+                <label class="sr-only" for="fbPubJob">Job title</label>
+                <input type="text" id="fbPubJob" name="pubJob" maxlength="120" placeholder="Job title" autocomplete="organization-title">
+                <label class="sr-only" for="fbPubCompany">Company</label>
+                <input type="text" id="fbPubCompany" name="pubCompany" maxlength="120" placeholder="Company" autocomplete="organization">
+              </div>
+            </div>
+            </div>
+
+            <div class="am-q" id="fbNoteQ" hidden>
+              <label class="am-q__label" for="fbNote">Anything for Anna's eyes only?</label>
+              <p class="form__hint">Only Anna reads this: never shared with your match, never published. About your match, the format, anything.</p>
+              <textarea id="fbNote" name="note" maxlength="2000"></textarea>
+            </div>
+
+            </div>
+            <div class="fb-col fb-col--next">
+            <fieldset class="am-q" id="fbDecQ" hidden>
+              <legend>Would you like to join Awesome Meets in December too?</legend>
+              <p class="form__hint">If yes, I'll match you for December using the answers you gave for November.</p>
+              <div class="am-list">
+                <label class="am-option"><input type="radio" name="december" value="Yes"><span>Yes</span></label>
+                <label class="am-option"><input type="radio" name="december" value="No"><span>No</span></label>
+                <label class="am-option"><input type="radio" name="december" value="Already signed up"><span>Already signed up</span></label>
+              </div>
+            </fieldset>
+
+            <section class="fb-next" id="fbNext" hidden>
+              <h2 class="fb-next__title" id="fbNextTitle">Would you like to join again?</h2>
+              <p class="fb-next__lead" id="fbNextLead">I'll match you using the answers you gave for&nbsp;December.</p>
+              <div class="am-list fb-next__opts" id="fbNextOpts" role="radiogroup" aria-labelledby="fbNextTitle"></div>
+              <label class="fb-next__skip" id="fbSkipBox" hidden><input type="checkbox" id="fbSkip"><span>Skip January this time</span></label>
+            </section>
+
+            <button class="btn btn--primary" type="submit" id="fbSend">Send feedback</button>
+            <p class="form__hint fb__private">Only Anna can read this. Your match does not see your answers.</p>
+            </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="fb__state fb__state--center" id="fbDone" hidden>
+          <h1 id="fbDoneTitle">Thank you!</h1>
+          <p class="fb__lead" id="fbDoneLead" aria-live="polite">Saving your answers…</p>
+          <button class="btn btn--outline" type="button" id="fbResend" hidden>Try again</button>
+          <p class="fb__sign">All the best 🧡<br>Anna<br>Awesome Meets</p>
+        </div>
+
+        <div class="fb__state fb__state--center" id="fbError" hidden>
+          <h1 id="fbErrorTitle">That link is not valid</h1>
+          <p class="fb__lead" id="fbErrorLead">Please reply to my email instead and tell me how it went.</p>
+          <p class="fb__sign">Anna</p>
+        </div>
+
+        <noscript><p class="fb__lead">This page needs JavaScript. If it does not open, please reply to my email instead and tell me how it went. Anna</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-version" style="margin-top:0">Made with ❤️ in between Helsinki and Ghent. © 2026 by <a href="https://fractionalb2bsaasmarketing.com/">Anna Pogrebniak</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js?v=3.55"></script>
+<script src="../assets/js/feedback.js?v=3.55"></script>
+<script src="../assets/js/next.js?v=3.55"></script>
+</body>
+</html>
