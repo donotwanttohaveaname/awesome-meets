@@ -437,6 +437,7 @@ html[data-am-state="open"] .hero--join .am-live__bar, html[data-am-state="open"]
 }
 @media (max-width: 720px) {
   .site-nav a:not(.btn) { display: none; }
+  .has-dock .site-nav a.site-nav__in { display: inline; white-space: nowrap; }
   .hero { padding-block: 52px 48px; }
   .section { padding-block: 52px; }
   .letter { padding: 24px 22px; }
