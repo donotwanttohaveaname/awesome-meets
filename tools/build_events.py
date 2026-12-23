@@ -18,7 +18,7 @@ HOME = ('Helsinki', 'Espoo', 'Vantaa', 'Helsinki region')
 e = html.escape
 AUTHOR = {'@type': 'Person', 'name': 'Anna Pogrebniak', 'url': 'https://www.linkedin.com/in/annapogrebniak/', 'jobTitle': 'Founder of The Awesome Marketers', 'sameAs': ['https://fractionalb2bsaasmarketing.com/']}
 CITY_PAGES = ['Helsinki', 'Espoo', 'Tampere', 'Turku', 'Oulu', 'Jyväskylä', 'Lahti']
-LANDS = {'Iceland': {'code': 'IS', 'city': 'Reykjavík', 'page': 'networking-reykjavik', 'seen': 60}, 'Estonia': {'code': 'EE', 'city': 'Tallinn', 'page': 'networking-tallinn', 'seen': 120}, 'Sweden': {'code': 'SE', 'city': 'Stockholm', 'page': 'networking-stockholm', 'seen': 160}, 'Denmark': {'code': 'DK', 'city': 'Copenhagen', 'page': 'networking-copenhagen', 'seen': 130}, 'Norway': {'code': 'NO', 'city': 'Oslo', 'page': 'networking-oslo', 'seen': 110}, 'Belgium': {'code': 'BE', 'city': 'Ghent', 'page': 'networking-ghent', 'seen': 220, 'new': 'Belgium'}}
+LANDS = {'Iceland': {'code': 'IS', 'city': 'Reykjavík', 'page': 'networking-reykjavik', 'seen': 60, 'near': ['Reykjavík', 'Kópavogur', 'Garðabær', 'Hafnarfjörður']}, 'Estonia': {'code': 'EE', 'city': 'Tallinn', 'page': 'networking-tallinn', 'seen': 120, 'near': ['Tallinn', 'Tartu']}, 'Sweden': {'code': 'SE', 'city': 'Stockholm', 'page': 'networking-stockholm', 'seen': 160, 'near': ['Stockholm', 'Solna', 'Bro', 'Kista', 'Nacka', 'Sundbyberg']}, 'Denmark': {'code': 'DK', 'city': 'Copenhagen', 'page': 'networking-copenhagen', 'seen': 130, 'near': ['Copenhagen', 'Frederiksberg', 'Brøndby', 'Gentofte', 'Hellerup', 'Kastrup', 'Lillerød', 'Kongens Lyngby', 'Lyngby', 'Ballerup', 'Hvidovre']}, 'Norway': {'code': 'NO', 'city': 'Oslo', 'page': 'networking-oslo', 'seen': 110, 'near': ['Oslo', 'Asker', 'Fornebu', 'Gardermoen', 'Kløfta', 'Lillestrøm', 'Lysaker', 'Bærum']}, 'Belgium': {'code': 'BE', 'city': 'Ghent', 'page': 'networking-ghent', 'seen': 220, 'new': 'Belgium'}}
 
 def d(iso):
     return datetime.date.fromisoformat(iso)
@@ -220,7 +220,7 @@ def member(g):
     return '  <section class="ev-said ev-said--member" aria-label="What someone said after an Awesome Meet">\n    <div class="nx-wrap">\n      <figure>\n        <blockquote><p>“%s”</p></blockquote>\n        <figcaption>%s, %s, after meeting a match from Awesome&nbsp;Meets</figcaption>\n      </figure>\n    </div>\n  </section>\n\n' % (r['text'], who['name'], who['role'])
 
 def spot(g, ev, word=' in '):
-    if country(g) != 'Finland' and ev['city'] == (place(g) if 'new' in LANDS[country(g)] else LANDS[country(g)]['city']):
+    if country(g) != 'Finland' and ev['city'] == (place(g) if 'new' in LANDS[country(g)] or whole(g) else LANDS[country(g)]['city']):
         return ''
     return word + e(ev['city'].replace('Helsinki region', 'the Helsinki region'))
 
@@ -243,6 +243,9 @@ def brief(g, evs):
 
 def place(g):
     return g.get('place', 'Finland')
+
+def whole(g):
+    return g.get('place') == country(g)
 
 def town(g):
     return 'city' in g.get('match', {}) or country(g) != 'Finland'
@@ -267,7 +270,8 @@ def inside(g, ev):
         return False
     m = g.get('match', {})
     if g.get('wide'):
-        return True
+        near = LANDS.get(country(g), {}).get('near')
+        return not near or whole(g) or ev['city'] in near
     return ev['city'] in m['city'] if 'city' in m else ev.get('free') is True if m.get('free') else g['key'] in ev['pages']
 
 def pick_of(g, evs):
