@@ -9,7 +9,7 @@ SITE = 'https://awesomemeets.com/'
 TONES = {'y': '#FFD166', 'w': '#FFD166', 'o': '#FF8C42', 'p': '#FF5FA2'}
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'Awesome Meets', 'url': SITE}
-FLAGS = {'Finland': '🇫🇮', 'Sweden': '🇸🇪', 'Belgium': '🇧🇪', 'Iceland': '🇮🇸', 'Denmark': '🇩🇰', 'Norway': '🇳🇴', 'Estonia': '🇪🇪', 'Europe': '🇪🇺'}
+FLAGS = {'Finland': '🇫🇮', 'Sweden': '🇸🇪', 'Belgium': '🇧🇪', 'Iceland': '🇮🇸', 'Denmark': '🇩🇰', 'Norway': '🇳🇴', 'Estonia': '🇪🇪', 'Netherlands': '🇳🇱', 'Ireland': '🇮🇪', 'United Kingdom': '🇬🇧', 'Germany': '🇩🇪', 'Europe': '🇪🇺'}
 shell = (ROOT / 'about/index.html').read_text(encoding='utf-8')
 HEAD_A = shell[:shell.index('<title>')]
 HEAD_B = shell[shell.index('<link rel="icon"'):shell.index('</head>')]

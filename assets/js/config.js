@@ -1,5 +1,5 @@
 window.AM = {
-  version: 'v3.58 · 23 Dec 2026',
+  version: 'v3.59 · 26 Dec 2026',
 
   endpoint: 'https://script.google.com/macros/s/AKfycbxtaKFKri4vSEVKIYB3x26mPwqlUhfttJb2140a12CwglzSUaJkGkIJ9X_Kt9nRFGAW/exec',
 
