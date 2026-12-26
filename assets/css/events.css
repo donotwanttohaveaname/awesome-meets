@@ -193,6 +193,7 @@ html.nx-past .ev-page--o .nx-header .logo img, html.nx-past .ev-page--p .nx-head
 .ev-top h1 { text-wrap: balance; }
 
 .ev-said:not(.ev-said--member) blockquote { font-size: clamp(1.8rem, min(3.7vw, 6.6vh), 3.6rem); }
+.ev-said h2 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.8rem, min(3.7vw, 6.6vh), 3.6rem); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
 .ev-said:not(.ev-said--member) figcaption { margin-top: 10px; font-size: 1rem; }
 .ev-said__what { max-width: 40rem; margin: clamp(14px, 2.8vh, 28px) 0 0; font-size: clamp(1.06rem, 1.35vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
 .ev-said .nx-bars { max-width: 40rem; margin-top: clamp(16px, 3.2vh, 32px); }

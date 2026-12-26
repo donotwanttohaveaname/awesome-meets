@@ -150,8 +150,13 @@ def country(x):
     return x.get('country', 'Finland')
 
 def bars(text, g):
-    promise = 'your match arrives by <span data-am="matchedByLong">the match&nbsp;date</span>.' if country(g) == 'Finland' else 'I’ll email you by <span data-am="matchedByLong">the match&nbsp;date</span> if I’ve found someone&nbsp;nearby.'
-    return '      <div class="nx-bars">\n        <a class="nx-bar nx-bar--tall" href="../../join/" data-show="open" hidden>\n          <span><b>Sign up for the next&nbsp;round</b><small>%s Sign up by <span data-am="closesLong">the cut-off date</span> and %s</small></span>\n          %s\n        </a>\n        <a class="nx-bar nx-bar--tall" href="../../#reply" data-show="waitlist">\n          <span><b>Join the waitlist for <span data-am="label">the next round</span></b><small>%s</small></span>\n          %s\n        </a>\n      </div>' % (text, promise, shell.ARROW, text, shell.ARROW)
+    if country(g) == 'Finland':
+        title = 'Sign up for the next&nbsp;round'
+        small = '%s Sign up by <span data-am="closesLong">the cut-off date</span> and your match arrives by <span data-am="matchedByLong">the match&nbsp;date</span>.' % text
+    else:
+        title = 'Join the&nbsp;community'
+        small = '%s I can’t say yet when someone else near you will join, but once they do, I’ll happily match&nbsp;you.' % text
+    return '      <div class="nx-bars">\n        <a class="nx-bar nx-bar--tall" href="../../join/" data-show="open" hidden>\n          <span><b>%s</b><small>%s</small></span>\n          %s\n        </a>\n        <a class="nx-bar nx-bar--tall" href="../../#reply" data-show="waitlist">\n          <span><b>Join the waitlist for <span data-am="label">the next round</span></b><small>%s</small></span>\n          %s\n        </a>\n      </div>' % (title, small, shell.ARROW, text, shell.ARROW)
 
 def write(path, text):
     f = ROOT / path / 'index.html'
@@ -217,7 +222,7 @@ def year(g, evs):
     return '  <section class="ev-year" id="calendar" aria-labelledby="calTitle">\n    <div class="nx-wrap">\n      <h2 id="calTitle">%ss in %s, month by&nbsp;month</h2>\n      <ol class="ev-mos">\n%s      </ol>\n    </div>\n  </section>\n\n' % (g['noun'][0].upper() + g['noun'][1:], the(place(g)), cells)
 
 def anna(g):
-    return '  <section class="ev-said" aria-label="Anna about networking">\n    <div class="nx-wrap">\n      <figure>\n        <img src="../../assets/img/meetup-anna.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Anna Pogrebniak and another woman smiling at a café table, a glass of mint tea between them.">\n        <div>\n          <blockquote><p>“I built my whole career on&nbsp;networking.”</p></blockquote>\n          <figcaption>Anna Pogrebniak, founder of The Awesome Marketers</figcaption>\n          <p class="ev-said__what">That’s why I run <strong>Awesome&nbsp;Meets</strong>, a monthly round of <span class="ev-keep">one-to-one</span> networking. Tell me what you do and who you’d like to meet. %s the two of you pick a day and a place for a proper&nbsp;conversation.</p>\n%s\n        </div>\n      </figure>\n    </div>\n  </section>\n\n' % ('I’ll find you one person, and' if country(g) == 'Finland' else 'I look for one person near you, and when I find them,', bars('It takes a couple of minutes.', g))
+    return '  <section class="ev-said" aria-labelledby="pitchTitle">\n    <div class="nx-wrap">\n      <figure>\n        <img src="../../assets/img/meetup-anna.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Anna Pogrebniak and another woman smiling at a café table, a glass of mint tea between them.">\n        <div>\n          <h2 id="pitchTitle">When did you last meet someone who isn’t a&nbsp;colleague?</h2>\n          <p class="ev-said__what"><strong>Awesome&nbsp;Meets</strong> is monthly <span class="ev-keep">one-to-one</span> networking. %s for a proper conversation over lunch, coffee or a&nbsp;walk.</p>\n%s\n        </div>\n      </figure>\n    </div>\n  </section>\n\n' % ('Every month I introduce you to someone new' if country(g) == 'Finland' else 'Tell me what you do and who you’d like to meet, and I introduce you to someone new near you', bars('It takes a couple of minutes.', g))
 
 def member(g):
     r = shell.DATA['reviews'][g['review']]
