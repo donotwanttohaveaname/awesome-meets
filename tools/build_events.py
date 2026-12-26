@@ -152,7 +152,7 @@ def country(x):
 def bars(text, g, europe=False):
     if country(g) == 'Finland' and (not europe):
         title = 'Sign up for the next&nbsp;round'
-        small = '%s Sign up by <span data-am="closesLong">the cut-off date</span> and your match arrives by <span data-am="matchedByLong">the match&nbsp;date</span>.' % text
+        small = ('%s Sign up by <span data-am="closesLong">the cut-off date</span> and your match arrives by <span data-am="matchedByLong">the match&nbsp;date</span>.' if g.get('place') == 'Helsinki' else '%s Sign up by <span data-am="closesLong">the cut-off date</span> and I’ll email you by <span data-am="matchedByLong">the match&nbsp;date</span>. In the Helsinki region a match is&nbsp;guaranteed.') % text
     else:
         title = 'Join the&nbsp;community'
         small = '%s I can’t say yet when someone else near you will join, but once they do, I’ll happily match&nbsp;you.' % text
