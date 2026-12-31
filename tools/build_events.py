@@ -313,7 +313,7 @@ def guide(g, everything, live):
         if left:
             help_.append('        <div>\n          <h3>%s</h3>\n          <p>%s</p>\n          <ul>%s</ul>\n        </div>\n' % (e(title), e(line), ''.join(('<li><a href="#%s">%s</a>, %s%s</li>' % (x['id'], e(x['name']), when(x).replace(' ', '&nbsp;'), spot(g, x, ' in&nbsp;')) for x in left))))
     opening = 'There is <mark>1 %s</mark>' % g['noun'] if len(evs) == 1 else 'There are <mark>%d %ss</mark>' % (len(evs), g['noun'])
-    split = ('%d of them are free. ' % free if free > 1 else '') if town(g) else '%d of them are in the Helsinki region. ' % home if free == len(evs) and home > 1 else '%d of them are in the Helsinki region and %d are free. ' % (home, free) if home > 1 and free > 1 else ''
+    split = ('%d of them are free. ' % free if 1 < free < len(evs) else '') if town(g) else '%d of them are in the Helsinki region. ' % home if free == len(evs) and home > 1 else '%d of them are in the Helsinki region and %d are free. ' % (home, free) if home > 1 and free > 1 else ''
     live = [o for o in live if country(o) == country(g)]
     ring = [o for o in live if o['key'] != g['key'] and (not o.get('wide'))]
     at = next((n for n, o in enumerate(live) if o['key'] == g['key']), 0)
@@ -378,8 +378,15 @@ def overview(everything, done):
     url = SITE + 'blog/'
     title, desc = ('Blog: where to meet people | Awesome Meets', 'The Awesome Meets blog: guides to networking, startup and other events where you can meet people in Helsinki, the rest of Finland and nearby countries.')
     graph = [shell.ORG, {'@type': 'Blog', '@id': url, 'url': url, 'name': 'The Awesome Meets blog', 'description': desc, 'isPartOf': {'@id': SITE + '#site'}, 'publisher': {'@id': SITE + '#org'}, 'dateModified': DATA['updated'], 'inLanguage': 'en', 'blogPost': [{'@type': 'BlogPosting', 'headline': g['title'], 'description': g['desc'], 'url': SITE + 'blog/%s/' % g['slug'], 'image': SITE + 'assets/img/og-%s.png' % g['slug'], 'dateModified': DATA['updated'], 'author': AUTHOR, 'datePublished': g['published']} for g, p, n in done]}, {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Awesome Meets', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': url}]}]
-    cards = {}
+    cards, rest = ({}, {})
+    shown = set()
+    for c in {g['country'] for g, p, n in done}:
+        own = sorted([(not g.get('wide'), -n, g['key']) for g, p, n in done if g['country'] == c])
+        shown |= {k for w, n, k in (own if len(own) < 8 else own[:6])}
     for g, p, n in done:
+        if g['key'] not in shown:
+            rest.setdefault(g['country'], []).append((g['title'].split(' 2027')[0].split(':')[0], n, g['slug'], place(g)))
+            continue
         mine = [x for x in everything if inside(g, x)]
         known = {x['id']: short(x) for x in mine}
         named = list(dict.fromkeys((known[i] for i in g['picks'] + g['stars'] if i in known and len(known[i]) <= 26)))[:5 if g.get('wide') else 3]
@@ -391,7 +398,9 @@ def overview(everything, done):
     slug = lambda c: c.lower().replace(' ', '-')
     name = lambda c: '%s&nbsp;%s' % (e(c), shell.FLAGS.get(c, ''))
     menu = '      <nav class="ev-lands" aria-label="Countries">%s</nav>\n' % ''.join(('<a href="#%s">%s</a>' % (slug(c), name(c)) for c in cards)) if len(cards) > 1 else ''
-    sections = ['      <section class="ev-land" id="%s" aria-labelledby="%s-t">\n        <h2 id="%s-t">%s</h2>\n        <ul class="ev-posts">\n%s        </ul>\n      </section>\n' % (slug(c), slug(c), slug(c), name(c), html_) for c, html_ in cards.items()]
+    about = {c: max({x[3] for x in xs}, key=[x[3] for x in xs].count) for c, xs in rest.items()}
+    rest = {c: [(re.sub(' in (the )?%s$' % re.escape(about[c]), '', t), n, u) for t, n, u, where in xs] for c, xs in rest.items()}
+    sections = ['      <section class="ev-land" id="%s" aria-labelledby="%s-t">\n        <h2 id="%s-t">%s</h2>\n        <ul class="ev-posts">\n%s        </ul>\n%s      </section>\n' % (slug(c), slug(c), slug(c), name(c), html_, '        <h3 class="ev-topics__title">More topics in %s</h3>\n        <ul class="ev-topics">%s</ul>\n' % (e(the(about[c])), ''.join(('<li><a href="%s/">%s <span>%d</span></a></li>' % (u, e(t), n) for t, n, u in sorted(rest[c])))) if c in rest else '') for c, html_ in cards.items()]
     body = '<body class="nx nx-page ev-page ev-page--hub">\n%s\n<main>\n  <section class="ev-top" id="top" aria-labelledby="topTitle">\n    <div class="nx-wrap">\n      <h1 id="topTitle">Blog</h1>\n      <p class="nx-answer">Good places to meet people, and which ones are worth leaving your desk&nbsp;for.</p>\n%s%s    </div>\n  </section>\n</main>\n\n' % (shell.header(), menu, ''.join(sections))
     write('blog/', with_assets(shell.head(title, desc, 'blog/', 'y', graph, og_title='The Awesome Meets blog', image='og-blog.png?v=1', alt='Awesome Meets. Blog.')) + body + foot(1))
 

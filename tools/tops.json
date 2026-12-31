@@ -3325,6 +3325,268 @@
      "a": "The date is not announced as of December 2026. The last edition was on 25 August 2026 at Aker Brygge in Oslo."
     }
    ]
+  },
+  {
+   "key": "eu-customer",
+   "slug": "biggest-customer-service-events-europe",
+   "topic": "customer service",
+   "noun": "customer service event",
+   "tone": "y",
+   "title": "The 9 biggest customer service events in Europe in 2027",
+   "desc": "Europe’s nine biggest customer service events in 2027, ranked by attendance, from All4Customer Paris and CCW Berlin to two free shows in London.",
+   "h1": [
+    "The 9 biggest",
+    "customer service events",
+    "in Europe, <mark>2027</mark>"
+   ],
+   "card": "You can walk the exhibition for free at Europe’s four biggest customer service events.",
+   "intro": "I looked at customer service, contact centre and customer experience events in Europe that have a 2027 date and a size on the organiser’s own page. Nine made the list. All4Customer Paris is the biggest, with 15,996 participants in 2026, and CCW Berlin follows with 8,500 visitors. Six of the nine are in Germany or London.",
+   "counted": "Biggest means the number of people the organiser gives, and the line under each event says which year it’s from, if the organiser says so. The Paris and Düsseldorf events also cover marketing and sales, so their figures include people from those fields. I left out awards dinners, fairs for IT support and events that need a personal invitation. Three more events give 350 people each, so I stopped at nine: CCW UK Summit in London, World CX Summit in Paris and Conversational Conference in Utrecht.",
+   "published": "2026-12-31",
+   "ranked": [
+    {
+     "id": "all4customer-paris-cx",
+     "name": "All4Customer Paris",
+     "start": "2027-03-23",
+     "end": "2027-03-25",
+     "city": "Paris",
+     "country": "France",
+     "url": "https://www.all4customer-paris.com/",
+     "text": "Customer relations, marketing and data managers come to compare suppliers and hear talks. In 2026 there were 233 stands and 145 talks. The 2027 theme is AI and people.",
+     "price": "Free badge for professionals",
+     "n": 15996,
+     "people": "15,996 participants in 2026"
+    },
+    {
+     "id": "ccw-berlin",
+     "name": "CCW Berlin",
+     "start": "2027-02-22",
+     "end": "2027-02-25",
+     "city": "Berlin",
+     "country": "Germany",
+     "venue": "Estrel Berlin",
+     "url": "https://www.ccw.eu/",
+     "text": "Contact centre and customer service people have a congress and a trade fair here, in one hotel. The congress has 200 talks, and each day has its own theme. The expo opens a day later.",
+     "price": "Expo free with a code, congress paid",
+     "n": 8500,
+     "people": "8,500 visitors, says the organiser"
+    },
+    {
+     "id": "contact-centre-cx-expo",
+     "name": "Contact Centre & CX Expo",
+     "start": "2027-11-17",
+     "end": "2027-11-18",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Excel London",
+     "url": "https://www.callandcontactcentreexpo.co.uk/",
+     "text": "Contact centre managers compare technology for their teams at Excel London. The organiser lists 120 exhibitors and more than 100 seminar sessions. B2B Marketing Live takes place next to it on the same days.",
+     "price": "Free, registration needed",
+     "n": 3500,
+     "people": "More than 3,500 people, says the organiser"
+    },
+    {
+     "id": "engage-customer-summit",
+     "name": "Engage Customer Summit",
+     "start": "2027-10-06",
+     "end": "2027-10-07",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Evolution London, Battersea",
+     "url": "https://www.engagecustomer.com/",
+     "text": "Senior customer experience and contact centre people fill one large floor in Battersea. There are seven stages with more than 250 speakers, and 150 exhibitors stand between them.",
+     "price": "Free, registration needed",
+     "n": 3000,
+     "people": "More than 3,000 people, says the organiser"
+    },
+    {
+     "id": "sales-service-summit",
+     "name": "Sales Summit and Service Summit",
+     "start": "2027-11-23",
+     "end": "2027-11-24",
+     "city": "Düsseldorf",
+     "country": "Germany",
+     "url": "https://salessummit.eu",
+     "text": "Sales and customer service each have their own summit in Düsseldorf on the same two days. The organiser promises more than 150 speakers and 100 exhibitors. Come if your job touches both sides.",
+     "price": "Paid, see the event page",
+     "n": 1500,
+     "people": "More than 1,500 visitors, sales people included"
+    },
+    {
+     "id": "customer-impact-summit",
+     "name": "Customer Impact Summit",
+     "start": "2027-09-29",
+     "end": "2027-09-30",
+     "city": "Cologne",
+     "country": "Germany",
+     "venue": "Palladium",
+     "url": "https://www.customer-impact-summit.com/",
+     "text": "Heads of customer service meet at the Palladium in Cologne. The programme is sorted by problem, and more than 40 partner companies stand next to the problem they solve.",
+     "price": "Not on sale yet",
+     "lang": "German",
+     "n": 1000,
+     "people": "More than 1,000 service leaders, says the organiser"
+    },
+    {
+     "id": "customer-success-festival-london",
+     "name": "Customer Success Festival London",
+     "start": "2027-06-16",
+     "end": "2027-06-16",
+     "city": "London",
+     "country": "United Kingdom",
+     "venue": "Convene Sancroft, St. Paul's",
+     "url": "https://events.customersuccesscollective.com/location/londonjune/",
+     "text": "This one is for customer success teams in software companies. Talks and live problem-solving sessions deal with renewals and with early signs that a customer will leave. The organiser counts more than 200 companies.",
+     "price": "£595 + tax, £495 each for teams of three",
+     "n": 500,
+     "people": "More than 500 people, says the organiser"
+    },
+    {
+     "id": "kundeservicedagene",
+     "name": "Kundeservicedagene, the customer service days",
+     "start": "2027-05-26",
+     "end": "2027-05-27",
+     "city": "Fornebu",
+     "country": "Norway",
+     "venue": "Scandic Fornebu Hotel",
+     "url": "https://www.tekna.no/kundeservicedagene/",
+     "text": "Norwegian service and contact centre leaders spend two days in a hotel outside Oslo. The talks are about AI, self-service and the work that still needs a person. An award ceremony and an exhibition are part of it.",
+     "price": "Paid, see the event page",
+     "n": 400,
+     "people": "More than 400 in recent years"
+    },
+    {
+     "id": "cxo-milan",
+     "name": "CXO, the Customer Experience Forum",
+     "start": "2027-03-23",
+     "end": "2027-03-23",
+     "city": "Milan",
+     "country": "Italy",
+     "venue": "Nhow Hotel",
+     "url": "https://ikn.it/cxo/",
+     "text": "Italian managers talk about how to turn customer experience scores into business results. There is a hands-on class, and the same pass opens a conference for operations managers next door.",
+     "price": "Standard pass free for company managers",
+     "n": 400,
+     "people": "More than 400 expected in 2027"
+    }
+   ],
+   "more": [
+    {
+     "id": "european-chatbot-summit",
+     "name": "European Chatbot & Agentic AI Summit",
+     "start": "2027-03-16",
+     "end": "2027-03-18",
+     "city": "Edinburgh",
+     "country": "United Kingdom",
+     "venue": "John McIntyre Conference Centre",
+     "url": "https://theeuropeanchatbot.com/",
+     "text": "Conversation designers, service teams and developers meet in Edinburgh to talk about chat assistants and AI agents. The main days are the second and the third, and you can also follow online.",
+     "price": "£400 + VAT",
+     "n": 0
+    },
+    {
+     "id": "kontaktadagen",
+     "name": "Kontaktadagen",
+     "start": "2027-05-20",
+     "end": "2027-05-20",
+     "city": "Stockholm",
+     "country": "Sweden",
+     "venue": "Münchenbryggeriet",
+     "url": "https://www.kontaktadagen.se/",
+     "text": "Swedish customer contact people share the morning talks, then split into customer service and telesales. The day ends with a three-course dinner and industry awards. Members of the association pay less.",
+     "price": "SEK 5,900, or SEK 6,900 with the gala dinner",
+     "lang": "Swedish",
+     "n": 0
+    },
+    {
+     "id": "support-driven-expo",
+     "name": "Support Driven European Expo",
+     "start": "2027-05-24",
+     "end": "2027-05-26",
+     "city": "Prague",
+     "country": "Czech Republic",
+     "url": "https://www.tickettailor.com/events/supportdriven/2554616",
+     "text": "People who run customer support teams get together in Prague from Monday afternoon to Wednesday lunchtime. A university of economics hosts it.",
+     "price": "€500, less if you book early",
+     "n": 0
+    },
+    {
+     "id": "all4customer-cannes",
+     "name": "All4Customer Cannes",
+     "start": "2027-09-21",
+     "end": "2027-09-23",
+     "city": "Cannes",
+     "country": "France",
+     "venue": "Palais des Festivals",
+     "url": "https://www.all4customer-one-to-one.fr/",
+     "text": "Buyers sit down with suppliers of customer experience, marketing and data tools in meetings arranged beforehand. The organiser counts 200 exhibitors and 300 invited buyers, and gives no total. Other visitors apply for accreditation.",
+     "price": "See the event page",
+     "n": 0
+    },
+    {
+     "id": "ccw-europe",
+     "name": "CCW Europe Summit",
+     "start": "2027-10-12",
+     "end": "2027-10-14",
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "venue": "Taets Art and Event Park",
+     "url": "https://europe.customercontactweekdigital.com/events-ccweurope",
+     "text": "Heads of customer service from several countries meet in Amsterdam for three days. The summit moves to a larger venue in 2027.",
+     "price": "€2,399 in-house, €4,199 for suppliers, + VAT",
+     "n": 0
+    },
+    {
+     "id": "caces-europe",
+     "name": "CACES Europe",
+     "start": "2027-11-09",
+     "end": "2027-11-10",
+     "city": "Munich",
+     "country": "Germany",
+     "url": "https://conversationaltechsummit.com/",
+     "text": "Company teams that use chat and voice assistants with real customers tell how it went. Lunch and a reception on the first evening are in the pass.",
+     "price": "€699, suppliers from €1,208",
+     "n": 0
+    }
+   ],
+   "waiting": [
+    {
+     "name": "Pulse Europe",
+     "city": "London in 2026, the city changes",
+     "people": "More than 600 in 2026",
+     "last": "Last held 19 to 20 October 2026"
+    },
+    {
+     "name": "Engage Paris",
+     "city": "Paris",
+     "people": "500 announced for 2026",
+     "last": "Last held 9 June 2026"
+    },
+    {
+     "name": "Customer Contact Congres",
+     "city": "Grimbergen, Belgium",
+     "people": "Hundreds in 2026, says the organiser",
+     "last": "Last held 24 November 2026"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which customer service event in Europe is the biggest?",
+     "a": "All4Customer Paris, with 15,996 participants in 2026. It covers marketing and data as well. The biggest one about customer service alone is CCW Berlin, with 8,500 visitors."
+    },
+    {
+     "q": "When is All4Customer Paris 2027?",
+     "a": "23 to 25 March 2027 at Paris Expo Porte de Versailles. Professionals get a free badge once they register."
+    },
+    {
+     "q": "Which customer service events in Europe are free?",
+     "a": "Contact Centre & CX Expo on 17 to 18 November and Engage Customer Summit on 6 to 7 October are free, both in London. At CCW Berlin the expo is free with a registration code, and the congress is paid."
+    },
+    {
+     "q": "Is there a big customer service event in Scandinavia?",
+     "a": "Kundeservicedagene is on 26 to 27 May at Fornebu, outside Oslo, and has had more than 400 people in recent years. Kontaktadagen in Stockholm is on 20 May."
+    }
+   ]
   }
  ]
 }
