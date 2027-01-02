@@ -1306,3 +1306,16 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx-hearts li { max-width: none; }
   .nx-hearts li::after { display: none; }
 }
+
+.am-on { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.am-on p { flex: none; margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: .78rem; line-height: 24px; color: var(--gray-500); }
+.am-on__view { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.am-on__track { display: flex; width: max-content; animation: am-on 60s linear infinite; }
+.am-on__view:hover .am-on__track, .am-on__view:focus-within .am-on__track { animation-play-state: paused; }
+.am-on ul { list-style: none; display: flex; flex: none; justify-content: space-around; gap: 14px; box-sizing: border-box; margin: 0; padding: 3px 14px 3px 0; }
+.am-on li { margin: 0; flex: none; }
+.am-on a { display: block; height: 24px; border-radius: 5px; overflow: hidden; filter: grayscale(1); opacity: .55; transition: opacity .2s, filter .2s; }
+.am-on a:hover, .am-on a:focus-visible { filter: none; opacity: 1; }
+.am-on img { display: block; height: 24px; width: auto; }
+@keyframes am-on { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .am-on__track { animation: none; } .am-on__view { overflow-x: auto; } .am-on ul + ul { display: none; } }

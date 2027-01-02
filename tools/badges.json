@@ -1,0 +1,12 @@
+[
+ {"name": "neeed", "url": "https://neeed.directory/products/awesome-meets", "img": "https://neeed.directory/badges/neeed-badge-light.svg", "w": 82},
+ {"name": "Launchstag", "url": "https://launchstag.com", "img": "https://launchstag.com/badge-light.svg", "w": 83},
+ {"name": "Sky Launch", "url": "https://skylaun.ch", "img": "https://skylaun.ch/badge/skylaunch-badge-light.svg", "w": 87},
+ {"name": "PaveLaunch", "url": "https://www.pavelaunch.com", "img": "https://www.pavelaunch.com/api/embed?type=featured&theme=light", "w": 96},
+ {"name": "Publish Your SaaS", "url": "https://publishyoursaas.com/listing/awesomemeets-com", "img": "https://publishyoursaas.com/publishyoursaas-badge.svg", "w": 104},
+ {"name": "MakeItLast", "url": "https://www.makeitla.st/", "img": "https://www.makeitla.st/badge/makeitlast-badge-light.svg?v=3", "w": 86},
+ {"name": "IndieTools", "url": "https://www.indietools.app/products/awesome-meets", "img": "https://www.indietools.app/badges/listed-on-indietools-light.png", "w": 81},
+ {"name": "LaunchLeague", "url": "https://launchleague.xyz/product/awesome-meets", "img": "https://cdn.launchleague.xyz/site-images/badges/badge-light.svg", "w": 104},
+ {"name": "LaunchPanda", "url": "https://www.launchpanda.dev/launches", "img": "https://www.launchpanda.dev/images/badges/launchpanda-badge.svg", "w": 106},
+ {"name": "Featured on RankInPublic", "url": "https://rankinpublic.xyz/products/awesomemeets.com", "img": "https://rankinpublic.xyz/api/badges/badge-featured.png?site=awesomemeets.com", "w": 81}
+]
